@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Writing · Niraj Kamal Karunanidhi</title>
+  <meta name="description" content="Visual explainers and posts by Niraj Kamal Karunanidhi: GPUs, transformers, shape grammars, image basics and notes from TU Dresden.">
+  <link rel="stylesheet" href="assets/system.css">
+  <style>
+    /* Page-local: the post index. One ruled row per post, cover in the first
+       of its three columns, words in the other two. */
+    .page-head { padding-block: var(--s8) var(--s7); }
+    .page-head .lead { margin-top: var(--s5); max-width: 46ch; }
+
+    .posts { list-style: none; margin: 0; padding: 0; }
+
+    .post {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      align-items: start;
+      border-top: 1px solid var(--line);
+      padding-block: var(--s5);
+    }
+    .post:first-child { border-top: 0; padding-top: 0; }
+    .post:last-child { padding-bottom: 0; }
+    .post > * { min-width: 0; padding-inline: var(--cell); }
+
+    .cover {
+      display: block;
+      background: var(--paper-2);
+      border: 1px solid var(--line);
+      transition: border-color var(--fast) var(--ease);
+    }
+    a.cover:hover { border-color: var(--accent); }
+    .cover svg { width: 100%; height: auto; }
+    .cover--fig { background: #fdfdfd; }
+    .cover--pic img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+
+    /* cover drawing: ink lines plus the post's one accent */
+    .cover .k { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .cover .f { fill: none; stroke: var(--ink); stroke-width: 1; opacity: 0.32; }
+    .cover .a { fill: var(--accent); stroke: none; }
+    .cover .s { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .cover .n { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1.5; }
+    .cover .i { fill: var(--ink); stroke: none; }
+    .cover text { font-family: var(--mono); font-size: 14px; fill: var(--accent); }
+
+    .post-text h3 a { text-decoration: none; }
+    .post-text h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+    .post-text > p { margin-top: var(--s2); color: var(--ink-2); max-width: 52ch; }
+    .post-text > .post-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--s2) var(--s3);
+      margin-top: var(--s4);
+      font-size: var(--t-meta);
+    }
+    .post-text > .draft-note { margin-top: var(--s4); color: var(--ink-2); }
+
+    /* band name set as a real h2: undo the heading metrics for its second line */
+    h2.band-name { line-height: 1.4; letter-spacing: 0; font-variation-settings: 'wdth' 100; text-wrap: pretty; }
+    h2.band-name b { margin-bottom: var(--s1); }
+
+    @media (max-width: 860px) {
+      .posts { margin-top: var(--s5); }
+      .post { grid-template-columns: 1fr; }
+      .post > * { grid-column: 1 / -1; }
+      .cover { max-width: 340px; }
+      .post-text { margin-top: var(--s4); }
+    }
+
+    /* system.css: .cN sets grid-column-start to a span, so .from2 replaces the
+       span and the item collapses to one column. Restated here until fixed. */
+    @media (min-width: 861px) {
+      .c2.from2 { grid-column: 2 / span 2; }
+      .c3.from2 { grid-column: 2 / span 3; }
+    }
+
+    /* Small screens: the full name does not fit beside four links. */
+    @media (max-width: 560px) {
+      .nav-id span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f4f6f3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Writing · Niraj Kamal Karunanidhi">
+  <meta property="og:description" content="Visual explainers and posts by Niraj Kamal Karunanidhi: GPUs, transformers, shape grammars, image basics and notes from TU Dresden.">
+</head>
+<body>
+<div class="page">
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-id" href="index.html" aria-label="Niraj Kamal Karunanidhi, home">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>
+        <span>Niraj Kamal Karunanidhi</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="work.html">Work</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="writing.html" aria-current="page">Writing</a></li>
+        <li><a href="resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="row page-head">
+        <div class="c3">
+          <h1>Writing</h1>
+          <p class="lead">Visual explainers with few words, and a few longer posts.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual explainers -->
+    <div class="wrap">
+      <section class="band row" aria-labelledby="b-explainers">
+        <h2 class="band-name" id="b-explainers"><b>Explainers</b> Interactive figures, few words</h2>
+        <ol class="c3 flush posts">
+
+          <li class="post">
+            <div class="post-cover">
+              <a class="cover cover--fig" href="blog/gpu-matmul.html" tabindex="-1" aria-hidden="true"><!--cover:gpu-matmul--><svg viewBox="0 0 480 300" role="img" aria-label="Three grids, A, B and C. One row of A and one column of B are filled, and the cell of C where they meet is dark."><text x="18" y="86" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#222222" text-anchor="start">A</text><rect x="18.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="39.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="60.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="81.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="102.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="123.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="18.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="39.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="60.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="81.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="102.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="123.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="18.0" y="142.0" width="18.0" height="18.0" fill="#a9b6f9"/><rect x="39.0" y="142.0" width="18.0" height="18.0" fill="#a9b6f9"/><rect x="60.0" y="142.0" width="18.0" height="18.0" fill="#a9b6f9"/><rect x="81.0" y="142.0" width="18.0" height="18.0" fill="#a9b6f9"/><rect x="102.0" y="142.0" width="18.0" height="18.0" fill="#a9b6f9"/><rect x="123.0" y="142.0" width="18.0" height="18.0" fill="#a9b6f9"/><rect x="18.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="39.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="60.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="81.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="102.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="123.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="18.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="39.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="60.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="81.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="102.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="123.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="18.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="39.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="60.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="81.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="102.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="123.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><text x="181" y="86" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#222222" text-anchor="start">B</text><rect x="181.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="202.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="223.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="244.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="265.0" y="100.0" width="18.0" height="18.0" fill="#ffa9a9"/><rect x="286.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="181.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="202.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="223.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="244.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="265.0" y="121.0" width="18.0" height="18.0" fill="#ffa9a9"/><rect x="286.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="181.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="202.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="223.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="244.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="265.0" y="142.0" width="18.0" height="18.0" fill="#ffa9a9"/><rect x="286.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="181.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="202.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="223.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="244.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="265.0" y="163.0" width="18.0" height="18.0" fill="#ffa9a9"/><rect x="286.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="181.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="202.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="223.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="244.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="265.0" y="184.0" width="18.0" height="18.0" fill="#ffa9a9"/><rect x="286.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="181.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="202.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="223.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="244.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="265.0" y="205.0" width="18.0" height="18.0" fill="#ffa9a9"/><rect x="286.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><text x="344" y="86" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#222222" text-anchor="start">C</text><rect x="344.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="365.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="386.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="407.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="428.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="449.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="344.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="365.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="386.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="407.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="428.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="449.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="344.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="365.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="386.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="407.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="428.0" y="142.0" width="18.0" height="18.0" fill="#222222"/><rect x="449.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="344.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="365.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="386.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="407.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="428.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="449.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="344.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="365.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="386.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="407.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="428.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="449.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="344.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="365.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="386.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="407.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="428.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="449.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><text x="161" y="166.5" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="16" fill="#222222" text-anchor="middle">&#215;</text><text x="324" y="166.5" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="16" fill="#222222" text-anchor="middle">=</text><text x="18" y="249" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#6b6b6b" text-anchor="start">one row</text><text x="181" y="249" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#6b6b6b" text-anchor="start">one column</text><text x="344" y="249" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#6b6b6b" text-anchor="start">one thread</text></svg><!--/cover--></a>
+            </div>
+            <div class="post-text">
+              <h3><a href="blog/gpu-matmul.html">How a GPU multiplies two matrices</a></h3>
+              <p>One matrix product, split into blocks of threads, with the kernel line each thread is running.</p>
+            </div>
+          </li>
+
+          <li class="post">
+            <div class="post-cover">
+              <a class="cover cover--fig" href="blog/transformers.html" tabindex="-1" aria-hidden="true"><!--cover:transformers--><svg viewBox="0 0 480 300" role="img" aria-label="A lower-triangular table of attention weights with its last row solid, beside a stack of layers that alternates attention and MLP."><text x="36" y="72" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#222222" text-anchor="start">attention, N &#215; N</text><rect x="36.0" y="86.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="1.00"/><rect x="66.0" y="86.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="96.0" y="86.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="126.0" y="86.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="156.0" y="86.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="36.0" y="116.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.55"/><rect x="66.0" y="116.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.90"/><rect x="96.0" y="116.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="126.0" y="116.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="156.0" y="116.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="36.0" y="146.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.30"/><rect x="66.0" y="146.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.85"/><rect x="96.0" y="146.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.50"/><rect x="126.0" y="146.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="156.0" y="146.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="36.0" y="176.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.60"/><rect x="66.0" y="176.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.25"/><rect x="96.0" y="176.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.90"/><rect x="126.0" y="176.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.40"/><rect x="156.0" y="176.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="36.0" y="206.0" width="26.0" height="26.0" fill="#4f8ff0" fill-opacity="0.35"/><rect x="66.0" y="206.0" width="26.0" height="26.0" fill="#4f8ff0" fill-opacity="0.50"/><rect x="96.0" y="206.0" width="26.0" height="26.0" fill="#4f8ff0" fill-opacity="1.00"/><rect x="126.0" y="206.0" width="26.0" height="26.0" fill="#4f8ff0" fill-opacity="0.45"/><rect x="156.0" y="206.0" width="26.0" height="26.0" fill="#4f8ff0" fill-opacity="0.70"/><text x="36" y="256" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#6b6b6b" text-anchor="start">last row: the next token</text><text x="300" y="48" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#222222" text-anchor="start">layers</text><rect x="300.0" y="62.0" width="132.0" height="26.0" fill="#a9b6f9"/><text x="310" y="80" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#222222" text-anchor="start">attention</text><rect x="300.0" y="94.0" width="132.0" height="26.0" fill="#ffd0a1"/><text x="310" y="112" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#222222" text-anchor="start">MLP</text><rect x="300.0" y="126.0" width="132.0" height="26.0" fill="#a9b6f9"/><text x="310" y="144" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#222222" text-anchor="start">attention</text><rect x="300.0" y="158.0" width="132.0" height="26.0" fill="#ffd0a1"/><text x="310" y="176" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#222222" text-anchor="start">MLP</text><rect x="300.0" y="190.0" width="132.0" height="26.0" fill="#a9b6f9"/><text x="310" y="208" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#222222" text-anchor="start">attention</text><rect x="300.0" y="222.0" width="132.0" height="26.0" fill="#ffd0a1"/><text x="310" y="240" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#222222" text-anchor="start">MLP</text><circle cx="356" cy="262" r="1.8" fill="#6b6b6b"/><circle cx="366" cy="262" r="1.8" fill="#6b6b6b"/><circle cx="376" cy="262" r="1.8" fill="#6b6b6b"/><path d="M194 219 H288" fill="none" stroke="#666666" stroke-width="0.8"/></svg><!--/cover--></a>
+            </div>
+            <div class="post-text">
+              <h3><a href="blog/transformers.html">How a transformer works</a></h3>
+              <p>One attention block worked by hand, then the model as a sandwich of attention and MLP, and the key and value cache used in decoding.</p>
+            </div>
+          </li>
+
+          <li class="post">
+            <div class="post-cover">
+              <a class="cover cover--fig" href="blog/shape-grammars.html" tabindex="-1" aria-hidden="true"><!--cover:shape-grammars--><svg viewBox="0 0 480 300" role="img" aria-label="A rule that puts a turned square inside a square, and the nest of squares made by applying it six times."><text x="36" y="72" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#222222" text-anchor="start">rule</text><polygon points="36.0,98.0 92.0,98.0 92.0,154.0 36.0,154.0" fill="#c4f2a2"/><path d="M100 126 H126 M120 121 L126 126 L120 131" fill="none" stroke="#666666" stroke-width="0.9"/><polygon points="134.0,98.0 190.0,98.0 190.0,154.0 134.0,154.0" fill="#c4f2a2"/><polygon points="148.2,98.9 189.1,112.2 175.8,153.1 134.9,139.8" fill="#f1e3b5"/><text x="36" y="196" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#6b6b6b" text-anchor="start">match a square,</text><text x="36" y="214" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#6b6b6b" text-anchor="start">add one inside it</text><text x="262" y="44" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#222222" text-anchor="start">applied six times</text><polygon points="252.0,62.0 460.0,62.0 460.0,270.0 252.0,270.0" fill="#c4f2a2"/><polygon points="303.0,62.0 460.0,113.0 409.0,270.0 252.0,219.0" fill="#f1e3b5"/><polygon points="341.5,74.5 447.5,151.5 370.5,257.5 264.5,180.5" fill="#c4f2a2"/><polygon points="367.5,93.4 428.6,177.5 344.5,238.6 283.4,154.5" fill="#f1e3b5"/><polygon points="382.5,114.0 408.0,192.5 329.5,218.0 304.0,139.5" fill="#c4f2a2"/><polygon points="388.7,133.3 388.7,198.7 323.3,198.7 323.3,133.3" fill="#f1e3b5"/><polygon points="388.7,149.3 372.7,198.7 323.3,182.7 339.3,133.3" fill="#7cc642"/></svg><!--/cover--></a>
+            </div>
+            <div class="post-text">
+              <h3><a href="blog/shape-grammars.html">Shape grammars</a></h3>
+              <p>Rules that replace one shape with another, applied one step at a time until a pattern appears.</p>
+            </div>
+          </li>
+
+          <li class="post">
+            <div class="post-cover">
+              <a class="cover cover--fig" href="blog/cv-basics.html" tabindex="-1" aria-hidden="true"><!--cover:cv-basics--><svg viewBox="0 0 480 300" role="img" aria-label="A grey disc drawn as a grid of pixels. A three by three window on the image maps to one filled cell of a smaller output grid."><text x="34" y="48" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#222222" text-anchor="start">image</text><rect x="34.0" y="62.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="54.0" y="62.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="74.0" y="62.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="94.0" y="62.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="114.0" y="62.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="134.0" y="62.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="154.0" y="62.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="174.0" y="62.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="194.0" y="62.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="34.0" y="82.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="54.0" y="82.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="74.0" y="82.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="94.0" y="82.0" width="18.0" height="18.0" fill="#bdbdb7"/><rect x="114.0" y="82.0" width="18.0" height="18.0" fill="#bdbdb7"/><rect x="134.0" y="82.0" width="18.0" height="18.0" fill="#bdbdb7"/><rect x="154.0" y="82.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="174.0" y="82.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="194.0" y="82.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="34.0" y="102.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="54.0" y="102.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="74.0" y="102.0" width="18.0" height="18.0" fill="#bdbdb7"/><rect x="94.0" y="102.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="114.0" y="102.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="134.0" y="102.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="154.0" y="102.0" width="18.0" height="18.0" fill="#bdbdb7"/><rect x="174.0" y="102.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="194.0" y="102.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="34.0" y="122.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="54.0" y="122.0" width="18.0" height="18.0" fill="#bdbdb7"/><rect x="74.0" y="122.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="94.0" y="122.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="114.0" y="122.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="134.0" y="122.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="154.0" y="122.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="174.0" y="122.0" width="18.0" height="18.0" fill="#bdbdb7"/><rect x="194.0" y="122.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="34.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="54.0" y="142.0" width="18.0" height="18.0" fill="#bdbdb7"/><rect x="74.0" y="142.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="94.0" y="142.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="114.0" y="142.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="134.0" y="142.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="154.0" y="142.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="174.0" y="142.0" width="18.0" height="18.0" fill="#bdbdb7"/><rect x="194.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="34.0" y="162.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="54.0" y="162.0" width="18.0" height="18.0" fill="#bdbdb7"/><rect x="74.0" y="162.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="94.0" y="162.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="114.0" y="162.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="134.0" y="162.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="154.0" y="162.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="174.0" y="162.0" width="18.0" height="18.0" fill="#bdbdb7"/><rect x="194.0" y="162.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="34.0" y="182.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="54.0" y="182.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="74.0" y="182.0" width="18.0" height="18.0" fill="#bdbdb7"/><rect x="94.0" y="182.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="114.0" y="182.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="134.0" y="182.0" width="18.0" height="18.0" fill="#8d8d88"/><rect x="154.0" y="182.0" width="18.0" height="18.0" fill="#bdbdb7"/><rect x="174.0" y="182.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="194.0" y="182.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="34.0" y="202.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="54.0" y="202.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="74.0" y="202.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="94.0" y="202.0" width="18.0" height="18.0" fill="#bdbdb7"/><rect x="114.0" y="202.0" width="18.0" height="18.0" fill="#bdbdb7"/><rect x="134.0" y="202.0" width="18.0" height="18.0" fill="#bdbdb7"/><rect x="154.0" y="202.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="174.0" y="202.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="194.0" y="202.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="34.0" y="222.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="54.0" y="222.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="74.0" y="222.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="94.0" y="222.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="114.0" y="222.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="134.0" y="222.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="154.0" y="222.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="174.0" y="222.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="194.0" y="222.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="132.0" y="80.0" width="62.0" height="62.0" fill="#35b8a8" fill-opacity="0.38"/><text x="202" y="92" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#6b6b6b" text-anchor="start">3 &#215; 3</text><text x="296" y="68" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#222222" text-anchor="start">output</text><rect x="296.0" y="82.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="316.0" y="82.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="336.0" y="82.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="356.0" y="82.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="376.0" y="82.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="396.0" y="82.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="416.0" y="82.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="296.0" y="102.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="316.0" y="102.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="336.0" y="102.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="356.0" y="102.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="376.0" y="102.0" width="18.0" height="18.0" fill="#35b8a8"/><rect x="396.0" y="102.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="416.0" y="102.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="296.0" y="122.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="316.0" y="122.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="336.0" y="122.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="356.0" y="122.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="376.0" y="122.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="396.0" y="122.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="416.0" y="122.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="296.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="316.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="336.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="356.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="376.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="396.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="416.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="296.0" y="162.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="316.0" y="162.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="336.0" y="162.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="356.0" y="162.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="376.0" y="162.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="396.0" y="162.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="416.0" y="162.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="296.0" y="182.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="316.0" y="182.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="336.0" y="182.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="356.0" y="182.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="376.0" y="182.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="396.0" y="182.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="416.0" y="182.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="296.0" y="202.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="316.0" y="202.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="336.0" y="202.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="356.0" y="202.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="376.0" y="202.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="396.0" y="202.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="416.0" y="202.0" width="18.0" height="18.0" fill="#ececE6"/><path d="M194.0 111.0 L373.0 111.0" fill="none" stroke="#666666" stroke-width="0.8"/><text x="296" y="240" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#6b6b6b" text-anchor="start">one sum per position</text></svg><!--/cover--></a>
+            </div>
+            <div class="post-text">
+              <h3><a href="blog/cv-basics.html">Computer vision basics: pixels and convolution</a></h3>
+              <p>What a convolution does to a picture, shown one pixel and one 3 by 3 kernel at a time.</p>
+            </div>
+          </li>
+
+          <li class="post">
+            <div class="post-cover">
+              <a class="cover cover--pic" href="blog/driving-talk.html" tabindex="-1" aria-hidden="true"><img src="assets/talks/driving/plan-4-optimised.jpg" loading="lazy" alt=""></a>
+            </div>
+            <div class="post-text">
+              <h3><a href="blog/driving-talk.html">Driving the autonomous future</a></h3>
+              <p>A lecture on how a self-driving car works, in five steps, with the slides and a model of the junction.</p>
+            </div>
+          </li>
+
+          <li class="post">
+            <div class="post-cover">
+              <a class="cover cover--pic" href="blog/humanscapes.html" tabindex="-1" aria-hidden="true"><img src="assets/research/humanscapes/building.jpg" loading="lazy" alt=""></a>
+            </div>
+            <div class="post-text">
+              <h3><a href="blog/humanscapes.html">Humanscapes Habitat</a></h3>
+              <p>Thirteen months of measurements in occupied apartments in Auroville, with the damping and time lag of the roof and walls.</p>
+            </div>
+          </li>
+
+          <li class="post">
+            <div class="post-cover">
+              <a class="cover cover--pic" href="blog/campus-sustainability.html" tabindex="-1" aria-hidden="true"><img src="assets/projects/campus-sustainability/lab-test-bench.jpg" loading="lazy" alt=""></a>
+            </div>
+            <div class="post-text">
+              <h3><a href="blog/campus-sustainability.html">Campus Sustainability Challenge</a></h3>
+              <p>Three low-cost ways to sense whether a washroom, a hostel room or a library table is in use.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <!-- Germany -->
+    <div class="wrap">
+      <section class="band row" aria-labelledby="b-germany">
+        <h2 class="band-name" id="b-germany"><b>From Germany</b> DAAD research exchange, TU Dresden, 2020</h2>
+        <ol class="c3 flush posts">
+
+          <li class="post">
+            <div class="post-cover">
+              <a class="cover" href="dresden.html" tabindex="-1" aria-hidden="true">
+                <svg viewBox="0 0 280 160">
+                  <path class="s" stroke-width="1.25" d="M70 52h150M70 48v8M220 48v8"/>
+                  <rect class="k" x="40" y="36" width="30" height="96"/>
+                  <rect class="k" x="70" y="64" width="150" height="68"/>
+                  <path class="f" d="M51 48h8v14h-8zM51 72h8v14h-8zM51 96h8v14h-8z"/>
+                  <path class="f" d="M82 76h12v14H82zM104 76h12v14h-12zM126 76h12v14h-12zM148 76h12v14h-12zM170 76h12v14h-12zM192 76h12v14h-12zM82 104h12v14H82zM104 104h12v14h-12zM126 104h12v14h-12zM170 104h12v14h-12zM192 104h12v14h-12z"/>
+                  <rect class="a" x="148" y="104" width="12" height="28"/>
+                  <path class="k" d="M20 132h240"/>
+                </svg>
+              </a>
+            </div>
+            <div class="post-text">
+              <h3><a href="dresden.html">Projects from Germany</a></h3>
+              <p>Projects from the 2020 DAAD research exchange at TU Dresden.</p>
+            </div>
+          </li>
+
+          <li class="post">
+            <div class="post-cover">
+              <a class="cover" href="https://watchout.iitr.ac.in/2020/12/summer-diaries-TU-Dresden" rel="noopener" tabindex="-1" aria-hidden="true">
+                <svg viewBox="0 0 280 160">
+                  <path class="k" d="M16 62h248M16 72h248"/>
+                  <path class="k" d="M24 114a20 20 0 0 1 40 0M72 114a20 20 0 0 1 40 0M120 114a20 20 0 0 1 40 0M168 114a20 20 0 0 1 40 0M216 114a20 20 0 0 1 40 0"/>
+                  <path class="f" d="M24 72v52M64 72v52M72 72v52M112 72v52M120 72v52M160 72v52M168 72v52M208 72v52M216 72v52M256 72v52"/>
+                  <path class="s" d="M16 125h248"/>
+                  <path class="s" stroke-width="1.25" opacity="0.6" stroke-dasharray="14 10" d="M16 135h248M28 144h236"/>
+                </svg>
+              </a>
+            </div>
+            <div class="post-text">
+              <h3><a href="https://watchout.iitr.ac.in/2020/12/summer-diaries-TU-Dresden" rel="noopener">Summer 2020 diaries: TU Dresden</a></h3>
+              <p>An account of the summer research exchange at TU Dresden, written for Watch Out at IIT Roorkee.</p>
+              <p class="post-status"><span class="chip">Published</span> <span>December 2020, in Watch Out, IIT Roorkee. Opens on watchout.iitr.ac.in.</span></p>
+            </div>
+          </li>
+
+        </ol>
+      </section>
+    </div>
+
+    <!-- Existing posts to migrate -->
+    <div class="wrap">
+      <section class="band row" aria-labelledby="b-earlier">
+        <h2 class="band-name" id="b-earlier"><b>Earlier posts</b> Written for the current site</h2>
+        <ol class="c3 flush posts">
+
+          <li class="post">
+            <div class="post-cover">
+              <div class="cover" aria-hidden="true">
+                <svg viewBox="0 0 280 160">
+                  <path class="f" d="M70 40L140 40M70 40L140 80M70 40L140 120M70 80L140 40M70 80L140 80M70 80L140 120M70 120L140 40M70 120L140 80M70 120L140 120M140 40L210 80M140 80L210 80M140 120L210 80"/>
+                  <circle class="n" cx="70" cy="40" r="9"/><circle class="n" cx="70" cy="80" r="9"/><circle class="n" cx="70" cy="120" r="9"/>
+                  <circle class="n" cx="140" cy="40" r="9"/><circle class="n" cx="140" cy="80" r="9"/><circle class="n" cx="140" cy="120" r="9"/>
+                  <circle class="a" cx="210" cy="80" r="10"/>
+                </svg>
+              </div>
+            </div>
+            <div class="post-text">
+              <h3>Contributing to PyTorch Foundation's Certification Training Course</h3>
+              <p>How I designed seven hands-on PyTorch labs for the PyTorch Foundation certification course during my internship at IBM Research.</p>
+              <p class="post-status"><span class="chip">To migrate</span> <span>Published 21 October 2025, a 15 minute read.</span></p>
+            </div>
+          </li>
+
+        </ol>
+      </section>
+    </div>
+
+    <div class="wrap">
+      <div class="band band--tight row">
+        <div class="c3 from2">
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap row">
+      <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
+      <div><b>Site</b><ul><li><a href="work.html">Work</a></li><li><a href="research.html">Research</a></li><li><a href="writing.html">Writing</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="dresden.html">TU Dresden projects</a></li><li><a href="https://nirajkamalk.com/">Architecture archive</a></li><li><a href="system.html">Design system</a></li></ul></div>
+      <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="resume.html">Resume</a></li></ul></div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

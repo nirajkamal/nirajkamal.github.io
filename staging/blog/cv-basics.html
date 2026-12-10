@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Computer vision basics: pixels and convolution · Niraj Kamal Karunanidhi</title>
+  <meta name="description" content="Pixels, convolution, kernels, edges, stride, padding and pooling, computed on one 12 by 12 image.">
+  <link rel="stylesheet" href="../assets/system.css">
+  <style>
+    /* Post theme: ochre accent, pixel-grid motif, signed weights in valley blue and mountain red. */
+    :root {
+      --g: clamp(150px, 30vh, 230px);   /* side of a standard grid panel */
+      --g1: clamp(220px, 46vh, 400px);  /* the numbered grid in section 1 */
+      --g4: clamp(120px, 26vh, 190px);  /* four-up panels in section 4 */
+      --g5: clamp(180px, 36vh, 300px);  /* two-up panels in section 5 */
+      --m: 92px;                        /* 3 by 3 mini grid */
+    }
+
+    .cover { align-self: end; }
+    .cover svg { width: min(100%, 168px); }
+
+    .scrolly .stage { overflow: auto; }
+    .sec-title { font-size: var(--t-h2); margin-bottom: var(--s7); }
+
+    /* figure layout */
+    .fig {
+      display: grid;
+      gap: var(--s3) var(--s5);
+      padding: var(--s4);
+      justify-content: center;
+      align-items: start;
+    }
+    .fig--pixels { grid-template-columns: minmax(0, var(--g1)) minmax(0, 210px); align-items: center; }
+    .fig--conv { grid-template-columns: minmax(0, var(--g)) auto minmax(0, var(--g)); grid-template-areas: 'in mid out'; }
+    .fig--kernels { grid-template-columns: minmax(0, var(--g)) auto minmax(0, var(--g)); grid-template-areas: 'in mid out'; }
+    .fig--edges { grid-template-columns: repeat(4, minmax(0, var(--g4))); gap: var(--s3) var(--s4); }
+    .fig--size { grid-template-columns: repeat(2, minmax(0, var(--g5))); grid-template-areas: 'in out' 'f f'; }
+    [data-a='in'] { grid-area: in; }
+    [data-a='mid'] { grid-area: mid; }
+    [data-a='out'] { grid-area: out; }
+    [data-a='f'] { grid-area: f; }
+
+    .panel { min-width: 0; transition: opacity var(--slow) var(--ease); }
+    .panel.is-dim { opacity: 0.2; }
+    .plabel {
+      display: block;
+      margin-bottom: var(--s1);
+      font-size: var(--t-small);
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* the motif: crisp cell grids */
+    .grid { width: 100%; height: auto; }
+    .grid .px { shape-rendering: crispEdges; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .grid .px--empty { fill: var(--paper); }
+    .grid .px--zero { fill: var(--paper); stroke: var(--line-strong); stroke-dasharray: 2 2; }
+    .grid .num { font-family: var(--mono); text-anchor: middle; dominant-baseline: central; }
+    .grid .mark-under { fill: none; stroke: var(--paper); stroke-width: 5; vector-effect: non-scaling-stroke; }
+    .grid .mark { fill: none; stroke: var(--accent); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+    .grid .dot { fill: var(--accent); stroke: var(--paper); stroke-width: 1; vector-effect: non-scaling-stroke; }
+
+    .calc { display: flex; align-items: flex-start; gap: 6px; }
+    .mini { width: var(--m); }
+    .mini .plabel { margin: var(--s1) 0 0; text-align: center; }
+    .mini--k { width: 120px; margin-inline: auto; }
+    .op { width: 12px; height: var(--m); display: grid; place-items: center; color: var(--ink-2); }
+    .readout {
+      margin-top: var(--s2);
+      min-height: 1.6em;
+      font-family: var(--mono);
+      font-size: var(--t-small);
+      color: var(--ink);
+    }
+    .formula { font-family: var(--mono); font-size: var(--t-small); line-height: 1.6; text-align: center; }
+    .formula span { display: block; }
+
+    .stage .trace { font-size: 0.8rem; }
+
+    /* controls under a figure */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--s2) var(--s5);
+      padding: var(--s2) var(--s3);
+      border-top: 1px solid var(--line);
+      background: var(--paper);
+      font-size: var(--t-meta);
+    }
+    .seg { display: flex; align-items: center; gap: var(--s1); }
+    .seg-name { margin-right: var(--s2); color: var(--ink-2); }
+    .seg button {
+      min-width: 40px;
+      min-height: 40px;
+      padding: 0 var(--s3);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: var(--t-meta);
+      cursor: pointer;
+      transition: background var(--fast) var(--ease), color var(--fast) var(--ease), transform var(--fast) var(--ease);
+    }
+    .seg button:hover { background: var(--paper-3); }
+    .seg button:active { transform: scale(0.96); }
+    .seg button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .seg button[disabled] { opacity: 0.35; pointer-events: none; }
+    .slider { display: flex; align-items: center; gap: var(--s3); flex: 1; min-width: 0; min-height: 40px; }
+    .slider input[type='range'] { flex: 1; min-width: 80px; height: 40px; }
+    .slider output { font-family: var(--mono); font-size: var(--t-small); min-width: 3.5em; text-align: right; }
+
+    @media (max-width: 1100px) {
+      .fig--conv { grid-template-columns: repeat(2, minmax(0, var(--g))); grid-template-areas: 'in out' 'mid mid'; }
+      .fig--conv [data-a='mid'] { justify-self: center; }
+      .fig--conv { --g: clamp(140px, 22vh, 190px); }
+      #s2 figcaption { display: none; }
+    }
+
+    @media (max-height: 700px) and (min-width: 861px) {
+      .stage figcaption { display: none; }
+    }
+
+    /* Phones: the figure sticks under the nav and, with its controls, takes at
+       most 40% of the screen height; the steps scroll in the space under it. */
+    :root { --vh: 1vh; }
+    @supports (height: 1svh) { :root { --vh: 1svh; } }
+
+    @media (max-width: 860px) {
+      :root {
+        --row: 47px;                                    /* one row of controls: 40 px buttons */
+        --g1: calc(var(--vh) * 40 - 86px);              /* s1: label, grid, player */
+        --g: calc(var(--vh) * 40 - 133px);              /* s3: label, grids, kernels, player */
+        --g2: calc(var(--vh) * 13.5);                   /* s2: image and output */
+        --m: calc(var(--vh) * 9.5);                     /* s2: patch, kernel, products */
+        --g4: calc(var(--vh) * 40 - 133px);             /* s4: four in a row, width decides */
+        --g5: calc(var(--vh) * 40 - 168px);             /* s5: label, grids, formula, two rows of controls */
+      }
+      .cover svg { width: 112px; }
+      /* no scroll container inside the page: a finger on the figure scrolls the page */
+      .scrolly .stage { overflow: hidden; }
+      .fig { touch-action: pan-y pinch-zoom; }
+      .stage figcaption { display: none; }
+      .fig { padding: var(--s2); gap: var(--s2); }
+      .plabel { font-size: 0.75rem; line-height: 16px; margin-bottom: 2px; }
+
+      /* 1: the image, with the colour pixel beside it */
+      .fig--pixels { grid-template-columns: minmax(0, var(--g1)) minmax(0, 1fr); gap: var(--s3); justify-content: start; }
+      .fig--pixels #rgbPanel .plabel { white-space: normal; }
+
+      /* 2: image, output and the sum on one row, the nine products under them */
+      .fig--conv {
+        grid-template-columns: minmax(0, var(--g2)) minmax(0, var(--g2)) minmax(0, 1fr);
+        grid-template-areas: 'in out sum' 'mid mid mid';
+        justify-content: start;
+      }
+      .fig--conv [data-a='mid'] { display: contents; }
+      .fig--conv [data-a='mid'] > .plabel { display: none; }
+      .fig--conv .calc { grid-area: mid; justify-content: center; }
+      .fig--conv .readout { grid-area: sum; align-self: center; margin: 0; min-height: 0; font-size: 0.75rem; white-space: nowrap; }
+      .fig--conv .mini .plabel { margin: 2px 0 0; }
+      #s2 .trace { display: none; }
+
+      /* 3: image, kernel, output on one row */
+      .fig--kernels { grid-template-columns: minmax(0, var(--g)) 72px minmax(0, var(--g)); grid-template-areas: 'in mid out'; }
+      .fig--kernels [data-a='mid'] { align-self: center; }
+      .mini--k { width: 72px; }
+      .mini--k .plabel { margin: 2px 0 0; }
+
+      /* 4: four panels on one row */
+      .fig--edges { grid-template-columns: repeat(4, minmax(0, var(--g4))); gap: var(--s2); }
+
+      /* 5: input and output on one row, the formula under them */
+      .fig--size { grid-template-columns: 1.3fr 1fr; grid-template-areas: 'in out' 'f f'; gap: var(--s1) var(--s2); }
+      .fig--size .grid { display: block; width: var(--g5); max-width: 100%; }
+      .formula { margin: 0; font-size: 0.6875rem; line-height: 16px; }
+      /* the grids are about 115 px here: lighter outlines so the image stays visible */
+      .fig--size .grid .mark { stroke-width: 1.5; }
+      .fig--size .grid .mark-under { stroke-width: 3; }
+
+      /* controls: one row each, buttons stay 40 px */
+      .stage .player { padding: 3px var(--s2); }
+      .controls { flex-wrap: nowrap; justify-content: space-between; gap: var(--s2); padding: 3px var(--s2); font-size: var(--t-small); }
+      .seg-name { margin-right: 2px; }
+      .seg button { padding: 0 var(--s2); font-size: var(--t-small); }
+      .seg--wide { flex: 1; }
+      .seg--wide button { flex: 1; padding: 0 var(--s1); }
+
+      /* Kit.scrolly activates the step nearest the middle of the space under
+         the figure, so a step only needs to be about half that space tall */
+      .sec-title { margin-bottom: var(--s5); }
+      .scrolly .steps { padding: var(--s5) var(--cell) var(--s6); }
+      .scrolly .step { min-height: calc(var(--vh) * 30); }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f4f6f3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Computer vision basics: pixels and convolution · Niraj Kamal Karunanidhi">
+  <meta property="og:description" content="Pixels, convolution, kernels, edges, stride, padding and pooling, computed on one 12 by 12 image.">
+</head>
+<body>
+<div class="page">
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-id" href="../index.html" aria-label="Niraj Kamal Karunanidhi, home">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>
+        <span>Niraj Kamal Karunanidhi</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../work.html">Work</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../writing.html" aria-current="page">Writing</a></li>
+        <li><a href="../resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Title block -->
+    <div class="wrap">
+      <div class="row post-head">
+        <div class="c2">
+          <p class="post-kind">Visual explainer · part 1</p>
+          <h1>Computer vision basics: pixels and convolution</h1>
+          <p class="lead">An image is a grid of numbers. A kernel of nine weights, moved across the grid, gives blur, sharpening and edges.</p>
+          <p class="post-meta">About 5 minutes</p>
+        </div>
+        <div class="c2 cover cover--own">
+          <svg id="cover" class="grid" role="img" aria-label="The 12 by 12 greyscale image used on this page: a bright disc on a dark gradient"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. Pixels are numbers -->
+    <div class="wrap">
+      <section class="scrolly" id="s1">
+        <figure class="figure stage">
+          <div class="fig fig--pixels">
+            <div class="panel">
+              <span class="plabel">Image, 12 × 12</span>
+              <svg id="g1" class="grid" role="img" aria-label="A 12 by 12 greyscale image drawn as cells"></svg>
+            </div>
+            <div class="panel" id="rgbPanel">
+              <span class="plabel">One colour pixel: red, green, blue</span>
+              <svg id="rgb" class="grid" role="img" aria-label="An orange pixel split into its red, green and blue values"></svg>
+            </div>
+          </div>
+          <div id="p1"></div>
+          <figcaption>Step forward to print the value stored in each cell.</figcaption>
+        </figure>
+        <div class="steps">
+          <h2 class="sec-title">Pixels are numbers</h2>
+          <div class="step">
+            <span class="step-n">1.1</span>
+            <h3>A small picture</h3>
+            <p>Twelve cells by twelve, each one a single shade of grey.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">1.2</span>
+            <h3>Every cell holds a number</h3>
+            <p>0 is black, 255 is white, and the greys sit between.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">1.3</span>
+            <h3>Colour is three numbers</h3>
+            <p>A colour pixel stores one value each for red, green and blue.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. Convolution -->
+    <div class="wrap">
+      <section class="scrolly" id="s2">
+        <figure class="figure stage">
+          <div class="fig fig--conv">
+            <div class="panel" data-a="in">
+              <span class="plabel">Image, 12 × 12</span>
+              <svg id="in2" class="grid" role="img" aria-label="The image with the current 3 by 3 window outlined"></svg>
+            </div>
+            <div class="panel" data-a="mid">
+              <span class="plabel">At this position</span>
+              <div class="calc">
+                <div class="mini"><svg id="patch2" class="grid" role="img" aria-label="The nine image values under the window"></svg><span class="plabel">Patch</span></div>
+                <span class="op" aria-hidden="true">×</span>
+                <div class="mini"><svg id="k2" class="grid" role="img" aria-label="The sharpen kernel"></svg><span class="plabel">Kernel</span></div>
+                <span class="op" aria-hidden="true">=</span>
+                <div class="mini"><svg id="prod2" class="grid" role="img" aria-label="The nine products"></svg><span class="plabel">Products</span></div>
+              </div>
+              <p class="readout" id="sum2"></p>
+            </div>
+            <div class="panel" data-a="out">
+              <span class="plabel">Output, 10 × 10</span>
+              <svg id="out2" class="grid" role="img" aria-label="The output grid, filled in up to the current position"></svg>
+            </div>
+          </div>
+          <pre class="trace" id="code2"></pre>
+          <div id="p2"></div>
+          <figcaption>Step one position at a time, or press play to sweep the whole image.</figcaption>
+        </figure>
+        <div class="steps">
+          <h2 class="sec-title">Convolution</h2>
+          <div class="step">
+            <span class="step-n">2.1</span>
+            <h3>A kernel is nine weights</h3>
+            <p>Lay it over a 3&nbsp;×&nbsp;3 patch of the image.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">2.2</span>
+            <h3>Multiply, add, write</h3>
+            <p>Nine products make one sum, and the sum fills one output cell.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">2.3</span>
+            <h3>Slide and repeat</h3>
+            <p>The window fits in 10 places per side, so the output is 10&nbsp;×&nbsp;10.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. Same loop, different kernels -->
+    <div class="wrap">
+      <section class="scrolly" id="s3">
+        <figure class="figure stage">
+          <div class="fig fig--kernels">
+            <div class="panel" data-a="in">
+              <span class="plabel">Image, 12 × 12</span>
+              <svg id="in3" class="grid" role="img" aria-label="The input image"></svg>
+            </div>
+            <div class="panel" data-a="mid">
+              <div class="mini mini--k"><svg id="k3" class="grid" role="img"></svg><span class="plabel" id="k3name">Kernel</span></div>
+            </div>
+            <div class="panel" data-a="out">
+              <span class="plabel" id="out3label">Output, 10 × 10</span>
+              <svg id="out3" class="grid" role="img"></svg>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="seg seg--wide" id="kbtns" role="group" aria-label="Kernel"></div>
+          </div>
+          <div id="p3"></div>
+          <figcaption>Pick a kernel. In the output, blue is negative and red is positive.</figcaption>
+        </figure>
+        <div class="steps">
+          <h2 class="sec-title">Kernels</h2>
+          <div class="step">
+            <span class="step-n">3.1</span>
+            <h3>Box blur</h3>
+            <p>Equal weights average the patch, so detail softens.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">3.2</span>
+            <h3>Sharpen</h3>
+            <p>A heavy centre minus its neighbours exaggerates differences.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">3.3</span>
+            <h3>Sobel x</h3>
+            <p>Negative weights on the left and positive on the right. It responds to change from left to right.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">3.4</span>
+            <h3>Sobel y</h3>
+            <p>The same kernel turned by a quarter. It responds to change from top to bottom.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. Edges -->
+    <div class="wrap">
+      <section class="scrolly" id="s4">
+        <figure class="figure stage">
+          <div class="fig fig--edges">
+            <div class="panel" id="e0">
+              <span class="plabel">Sobel x</span>
+              <svg id="gx4" class="grid" role="img" aria-label="Sobel x response"></svg>
+            </div>
+            <div class="panel" id="e1">
+              <span class="plabel">Sobel y</span>
+              <svg id="gy4" class="grid" role="img" aria-label="Sobel y response"></svg>
+            </div>
+            <div class="panel" id="e2">
+              <span class="plabel">Magnitude</span>
+              <svg id="mag4" class="grid" role="img" aria-label="Gradient magnitude"></svg>
+            </div>
+            <div class="panel" id="e3">
+              <span class="plabel">Edges</span>
+              <svg id="edge4" class="grid" role="img" aria-label="Binary edge map"></svg>
+            </div>
+          </div>
+          <div class="controls">
+            <label class="slider">
+              <span class="seg-name">Threshold</span>
+              <input type="range" id="thr" min="0" max="100" step="1" value="40">
+              <output id="thrOut"></output>
+            </label>
+          </div>
+          <div id="p4"></div>
+          <figcaption>Magnitude is <code>sqrt(gx² + gy²)</code>. A cell is an edge when its magnitude is above the threshold.</figcaption>
+        </figure>
+        <div class="steps">
+          <h2 class="sec-title">Edges</h2>
+          <div class="step">
+            <span class="step-n">4.1</span>
+            <h3>Change from left to right</h3>
+            <p>Sobel x is large on the sides of the disc.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">4.2</span>
+            <h3>Change from top to bottom</h3>
+            <p>Sobel y is large on its top and bottom.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">4.3</span>
+            <h3>Gradient magnitude</h3>
+            <p>The gradient magnitude keeps the size of the change and drops its direction.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">4.4</span>
+            <h3>Threshold</h3>
+            <p>Drag the threshold to change the edge map.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 5. Stride, padding, pooling -->
+    <div class="wrap">
+      <section class="scrolly" id="s5">
+        <figure class="figure stage">
+          <div class="fig fig--size">
+            <div class="panel" data-a="in">
+              <span class="plabel" id="in5label">Input</span>
+              <svg id="in5" class="grid" role="img" aria-label="The input, with a dot at the centre of every window position"></svg>
+            </div>
+            <div class="panel" data-a="out">
+              <span class="plabel" id="out5label">Output</span>
+              <svg id="out5" class="grid" role="img" aria-label="The output at the same cell scale"></svg>
+            </div>
+            <p class="formula" data-a="f"><span>out = floor((n + 2p − k) / s) + 1</span><span id="f5"></span></p>
+          </div>
+          <div class="controls">
+            <div class="seg" id="padBtns" role="group" aria-label="Padding"><span class="seg-name">Padding</span></div>
+            <div class="seg" id="strideBtns" role="group" aria-label="Stride"><span class="seg-name">Stride</span></div>
+          </div>
+          <div id="p5"></div>
+          <figcaption>Each dot is the centre of one window position. Change padding and stride to resize the output.</figcaption>
+        </figure>
+        <div class="steps">
+          <h2 class="sec-title">Output size</h2>
+          <div class="step">
+            <span class="step-n">5.1</span>
+            <h3>No padding shrinks the output</h3>
+            <p>A window cannot centre on the outermost cells.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">5.2</span>
+            <h3>Padding keeps the size</h3>
+            <p>A border of zeros gives every cell a full window.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">5.3</span>
+            <h3>Stride skips positions</h3>
+            <p>Moving two cells at a time halves each side.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">5.4</span>
+            <h3>Max pool keeps the largest</h3>
+            <p>Each 2&nbsp;×&nbsp;2 block becomes one cell holding its maximum.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Closing notes -->
+    <div class="wrap">
+      <div class="band row">
+        <div class="band-name"><b>Notes</b></div>
+        <div class="c3 prose">
+          <p>The loop above does not flip the kernel, which strictly makes it cross-correlation. Most vision libraries do the same and still call it convolution.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap row">
+      <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
+      <div><b>Site</b><ul><li><a href="../work.html">Work</a></li><li><a href="../research.html">Research</a></li><li><a href="../writing.html">Writing</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="../dresden.html">TU Dresden projects</a></li><li><a href="https://nirajkamalk.com/">Architecture archive</a></li><li><a href="../system.html">Design system</a></li></ul></div>
+      <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="../resume.html">Resume</a></li></ul></div>
+    </div>
+  </footer>
+</div>
+
+<script src="../assets/kit.js"></script>
+<script>
+/* pure:start  (no DOM in this block; it is unit-tested in Node) */
+var CV = (function () {
+  'use strict';
+
+  /* A bright disc on a left-to-right gradient, 4 by 4 supersampled so the
+     rim has in-between values. Deterministic integers in 0..255. */
+  function makeImage(n) {
+    var cx = n * 0.56, cy = n * 0.46, r = n * 0.29;
+    var img = [];
+    for (var y = 0; y < n; y++) {
+      var row = [];
+      for (var x = 0; x < n; x++) {
+        var bg = 40 + Math.round((x * 90) / (n - 1));
+        var inside = 0;
+        for (var sy = 0; sy < 4; sy++) {
+          for (var sx = 0; sx < 4; sx++) {
+            var dx = x + (sx + 0.5) / 4 - cx;
+            var dy = y + (sy + 0.5) / 4 - cy;
+            if (dx * dx + dy * dy <= r * r) inside++;
+          }
+        }
+        row.push(Math.round(bg + (235 - bg) * (inside / 16)));
+      }
+      img.push(row);
+    }
+    return img;
+  }
+
+  function pad(img, p) {
+    if (!p) return img;
+    var w = img[0].length + 2 * p;
+    var out = [];
+    var y, x;
+    for (y = 0; y < img.length + 2 * p; y++) {
+      var row = [];
+      for (x = 0; x < w; x++) {
+        var v = img[y - p];
+        row.push(v !== undefined && v[x - p] !== undefined ? v[x - p] : 0);
+      }
+      out.push(row);
+    }
+    return out;
+  }
+
+  function outSize(n, k, s, p) {
+    return Math.floor((n + 2 * p - k) / s) + 1;
+  }
+
+  function patch(img, y, x, k) {
+    var out = [];
+    for (var j = 0; j < k; j++) out.push(img[y + j].slice(x, x + k));
+    return out;
+  }
+
+  /* The kernel is not flipped (cross-correlation, as in most vision libraries). */
+  function convolve(img, k, stride, p, scale) {
+    stride = stride || 1;
+    p = p || 0;
+    if (scale === undefined) scale = 1;
+    var src = pad(img, p);
+    var kh = k.length, kw = k[0].length;
+    var oh = Math.floor((src.length - kh) / stride) + 1;
+    var ow = Math.floor((src[0].length - kw) / stride) + 1;
+    var out = [];
+    for (var y = 0; y < oh; y++) {
+      var row = [];
+      for (var x = 0; x < ow; x++) {
+        var sum = 0;
+        for (var j = 0; j < kh; j++) {
+          for (var i = 0; i < kw; i++) {
+            sum += src[y * stride + j][x * stride + i] * k[j][i];
+          }
+        }
+        row.push(sum * scale);
+      }
+      out.push(row);
+    }
+    return out;
+  }
+
+  function magnitude(gx, gy) {
+    return gx.map(function (row, y) {
+      return row.map(function (v, x) {
+        return Math.sqrt(v * v + gy[y][x] * gy[y][x]);
+      });
+    });
+  }
+
+  function threshold(m, t) {
+    return m.map(function (row) {
+      return row.map(function (v) {
+        return v > t ? 1 : 0;
+      });
+    });
+  }
+
+  function maxPool(img, size, stride) {
+    stride = stride || size;
+    var oh = Math.floor((img.length - size) / stride) + 1;
+    var ow = Math.floor((img[0].length - size) / stride) + 1;
+    var out = [];
+    for (var y = 0; y < oh; y++) {
+      var row = [];
+      for (var x = 0; x < ow; x++) {
+        var best = -Infinity;
+        for (var j = 0; j < size; j++) {
+          for (var i = 0; i < size; i++) {
+            best = Math.max(best, img[y * stride + j][x * stride + i]);
+          }
+        }
+        row.push(best);
+      }
+      out.push(row);
+    }
+    return out;
+  }
+
+  function maxAbs(m) {
+    var best = 0;
+    m.forEach(function (row) {
+      row.forEach(function (v) {
+        best = Math.max(best, Math.abs(v));
+      });
+    });
+    return best;
+  }
+
+  var KERNELS = [
+    { name: 'Box blur', k: [[1, 1, 1], [1, 1, 1], [1, 1, 1]], scale: 1 / 9, label: '1/9', tint: 3, signed: false },
+    { name: 'Sharpen', k: [[0, -1, 0], [-1, 5, -1], [0, -1, 0]], scale: 1, tint: 5, signed: false },
+    { name: 'Sobel x', k: [[-1, 0, 1], [-2, 0, 2], [-1, 0, 1]], scale: 1, tint: 2, signed: true },
+    { name: 'Sobel y', k: [[-1, -2, -1], [0, 0, 0], [1, 2, 1]], scale: 1, tint: 2, signed: true }
+  ];
+
+  return {
+    makeImage: makeImage,
+    pad: pad,
+    outSize: outSize,
+    patch: patch,
+    convolve: convolve,
+    magnitude: magnitude,
+    threshold: threshold,
+    maxPool: maxPool,
+    maxAbs: maxAbs,
+    KERNELS: KERNELS
+  };
+})();
+/* pure:end */
+
+(function () {
+  'use strict';
+
+  var S = Kit.svg;
+  var E = Kit.el;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var N = 12;
+  var C = 30; // cell side in viewBox units
+  var IMG = CV.makeImage(N);
+  var INK = '#16211e';
+  var INK3 = '#74817c';
+  var PAPER = '#f4f6f3';
+  var BASE = [233, 237, 232];   // --paper-2
+  var RED = [200, 64, 43];      // --mountain, positive
+  var BLUE = [43, 98, 200];     // --valley, negative
+  var PHONE = window.matchMedia('(max-width: 860px)');
+  function fs(wide, phone) { return PHONE.matches ? phone : wide; }
+
+  function grey(v) {
+    v = Kit.clamp(Math.round(v), 0, 255);
+    return 'rgb(' + v + ',' + v + ',' + v + ')';
+  }
+
+  function inkOnGrey(v) {
+    return Kit.clamp(v, 0, 255) > 125 ? INK : PAPER;
+  }
+
+  function signedFill(v, max) {
+    var t = max ? Math.min(1, Math.abs(v) / max) : 0;
+    var c = v < 0 ? BLUE : RED;
+    return 'rgb(' + c.map(function (x, i) { return Math.round(BASE[i] + (x - BASE[i]) * t); }).join(',') + ')';
+  }
+
+  function inkOnSigned(v, max) {
+    return max && Math.abs(v) / max > 0.55 ? PAPER : INK;
+  }
+
+  function fmt(v) {
+    var r = Math.round(v);
+    return (r < 0 ? '−' : '') + Math.abs(r);
+  }
+
+  /* Draw a 2D array as cells.
+   * o.fill(v,y,x)  cell colour          o.text(v,y,x)  string or null
+   * o.ink(v,y,x)   text colour          o.font         text size in units
+   * o.cell         cell side in units   o.view         [w,h] of the frame in units
+   * o.ox, o.oy     offset in units      o.skip(v,y,x)  true = draw as empty
+   * o.cls(v,y,x)   extra class          o.marks        [{x,y,w,h}] outlines in cells
+   * o.after(svg)   draw overlays */
+  function drawGrid(svg, data, o) {
+    o = o || {};
+    var c = o.cell || C;
+    var rows = data.length, cols = data[0].length;
+    var view = o.view || [cols * c, rows * c];
+    var ox = o.ox || 0, oy = o.oy || 0;
+    svg.replaceChildren();
+    svg.setAttribute('viewBox', '-3 -3 ' + (view[0] + 6) + ' ' + (view[1] + 6));
+    for (var y = 0; y < rows; y++) {
+      for (var x = 0; x < cols; x++) {
+        var v = data[y][x];
+        var empty = o.skip && o.skip(v, y, x);
+        var extra = o.cls ? o.cls(v, y, x) : '';
+        var rect = S('rect', {
+          x: ox + x * c, y: oy + y * c, width: c, height: c,
+          class: 'px' + (empty ? ' px--empty' : '') + (extra ? ' ' + extra : '')
+        });
+        if (!empty && !extra) rect.setAttribute('fill', o.fill(v, y, x));
+        svg.appendChild(rect);
+        if (!empty && o.text) {
+          var t = o.text(v, y, x);
+          if (t !== null && t !== undefined) {
+            svg.appendChild(S('text', {
+              x: ox + (x + 0.5) * c, y: oy + (y + 0.5) * c,
+              class: 'num', 'font-size': o.font || 11,
+              fill: o.ink ? o.ink(v, y, x) : INK, text: t
+            }));
+          }
+        }
+      }
+    }
+    (o.marks || []).forEach(function (m) {
+      ['mark-under', 'mark'].forEach(function (cls) {
+        svg.appendChild(S('rect', {
+          x: ox + m.x * c, y: oy + m.y * c, width: m.w * c, height: m.h * c, class: cls
+        }));
+      });
+    });
+    if (o.after) o.after(svg);
+  }
+
+  function drawKernel(svg, K) {
+    drawGrid(svg, K.k, {
+      fill: function (w) { return signedFill(w, K.tint); },
+      ink: function (w) { return inkOnSigned(w, K.tint); },
+      text: function (w) { return K.label ? K.label : fmt(w); },
+      font: fs(11, 13)
+    });
+  }
+
+  function wire(sectionId, playerId, count, render, map, interval) {
+    var p = Kit.player($(playerId), { count: count, onStep: render, interval: interval || 1600 });
+    Kit.scrolly($(sectionId), function (i) {
+      p.pause();
+      p.go(map ? map[i] : i);
+    });
+    return p;
+  }
+
+  /* cover: the same image, as the title-block motif */
+  drawGrid($('cover'), IMG, { fill: grey });
+
+  /* ---- 1. pixels are numbers ------------------------------------------ */
+  (function () {
+    var g1 = $('g1');
+    var panel = $('rgbPanel');
+    var rgb = [226, 138, 36];
+    var svg = $('rgb');
+    svg.setAttribute('viewBox', '-3 -3 216 50');
+    svg.appendChild(S('rect', { x: 0, y: 0, width: 44, height: 44, class: 'px', fill: 'rgb(' + rgb.join(',') + ')' }));
+    svg.appendChild(S('text', { x: 58, y: 22, class: 'num', 'font-size': 14, fill: INK, text: '=' }));
+    rgb.forEach(function (v, i) {
+      var ch = [0, 0, 0];
+      ch[i] = v;
+      var x = 72 + i * 46;
+      svg.appendChild(S('rect', { x: x, y: 0, width: 44, height: 44, class: 'px', fill: 'rgb(' + ch.join(',') + ')' }));
+      svg.appendChild(S('text', { x: x + 22, y: 22, class: 'num', 'font-size': 13, fill: PAPER, text: String(v) }));
+    });
+
+    function render(step) {
+      drawGrid(g1, IMG, {
+        fill: grey,
+        ink: inkOnGrey,
+        text: step >= 1 ? function (v) { return String(v); } : null,
+        font: fs(11, 13.5)
+      });
+      panel.classList.toggle('is-dim', step < 2);
+    }
+
+    wire('s1', 'p1', 3, render);
+  })();
+
+  /* ---- 2. convolution --------------------------------------------------- */
+  (function () {
+    var K = CV.KERNELS[1];
+    var OUT = CV.convolve(IMG, K.k, 1, 0, K.scale);
+    var OW = OUT[0].length;
+    var pmax = 255 * K.tint;
+    var code = Kit.trace($('code2'), [
+      'for y in range(H - 2):',
+      '    for x in range(W - 2):',
+      '        patch = img[y:y+3, x:x+3]',
+      '        out[y, x] = (patch * k).sum()'
+    ].join('\n'));
+
+    drawKernel($('k2'), K);
+
+    function render(pos) {
+      var y = Math.floor(pos / OW), x = pos % OW;
+      var pt = CV.patch(IMG, y, x, 3);
+      var prod = pt.map(function (row, j) {
+        return row.map(function (v, i) { return v * K.k[j][i]; });
+      });
+      drawGrid($('in2'), IMG, { fill: grey, marks: [{ x: x, y: y, w: 3, h: 3 }] });
+      drawGrid($('patch2'), pt, { fill: grey, ink: inkOnGrey, text: fmt, font: fs(10, 13) });
+      drawGrid($('prod2'), prod, {
+        fill: function (v) { return signedFill(v, pmax); },
+        ink: function (v) { return inkOnSigned(v, pmax); },
+        text: fmt,
+        font: fs(9, 11.5)
+      });
+      drawGrid($('out2'), OUT, {
+        fill: grey,
+        skip: function (v, yy, xx) { return yy * OW + xx > pos; },
+        marks: [{ x: x, y: y, w: 1, h: 1 }]
+      });
+      $('sum2').textContent = 'out[' + y + ', ' + x + '] = ' + fmt(OUT[y][x]);
+      code.on([x === 0 ? 1 : 2, 3, 4]);
+    }
+
+    wire('s2', 'p2', OW * OUT.length, render, [0, 23, OW * OUT.length - 1], Kit.reduced ? 900 : 180);
+  })();
+
+  /* ---- 3. same loop, different kernels -------------------------------- */
+  (function () {
+    var player;
+    var buttons = CV.KERNELS.map(function (K, i) {
+      var b = E('button', { type: 'button', 'aria-pressed': 'false', text: K.name });
+      b.addEventListener('click', function () {
+        player.pause();
+        player.go(i);
+      });
+      $('kbtns').appendChild(b);
+      return b;
+    });
+
+    drawGrid($('in3'), IMG, { fill: grey });
+
+    function render(ki) {
+      var K = CV.KERNELS[ki];
+      var out = CV.convolve(IMG, K.k, 1, 0, K.scale);
+      var max = CV.maxAbs(out);
+      drawKernel($('k3'), K);
+      $('k3').setAttribute('aria-label', K.name + ' kernel');
+      $('k3name').textContent = K.name;
+      drawGrid($('out3'), out, {
+        fill: K.signed ? function (v) { return signedFill(v, max); } : grey
+      });
+      $('out3').setAttribute('aria-label', 'The image after ' + K.name);
+      $('out3label').textContent = K.signed ? 'Output, signed' : 'Output, 10 × 10';
+      buttons.forEach(function (b, i) {
+        b.setAttribute('aria-pressed', i === ki ? 'true' : 'false');
+      });
+    }
+
+    player = wire('s3', 'p3', CV.KERNELS.length, render);
+  })();
+
+  /* ---- 4. edges --------------------------------------------------------- */
+  (function () {
+    var GX = CV.convolve(IMG, CV.KERNELS[2].k);
+    var GY = CV.convolve(IMG, CV.KERNELS[3].k);
+    var MAG = CV.magnitude(GX, GY);
+    var smax = Math.max(CV.maxAbs(GX), CV.maxAbs(GY));
+    var mmax = CV.maxAbs(MAG);
+    var thr = $('thr');
+    var player;
+    var T = Math.round(mmax * 0.4);
+    thr.max = Math.ceil(mmax);
+    thr.value = T;
+
+    function signed(v) { return signedFill(v, smax); }
+
+    function render(step) {
+      drawGrid($('gx4'), GX, { fill: signed });
+      drawGrid($('gy4'), GY, { fill: signed });
+      drawGrid($('mag4'), MAG, { fill: function (v) { return grey((v / mmax) * 255); } });
+      drawGrid($('edge4'), CV.threshold(MAG, T), { fill: function (v) { return grey(v * 255); } });
+      for (var k = 0; k < 4; k++) $('e' + k).classList.toggle('is-dim', k > step);
+      $('thrOut').textContent = String(T);
+    }
+
+    thr.addEventListener('input', function () {
+      T = parseInt(thr.value, 10);
+      player.pause();
+      player.go(3);
+    });
+
+    player = wire('s4', 'p4', 4, render);
+  })();
+
+  /* ---- 5. padding, stride, max pool ------------------------------------ */
+  (function () {
+    var BOX = CV.KERNELS[0];
+    var PRESET = [{ p: 0, s: 1 }, { p: 1, s: 1 }, { p: 1, s: 2 }];
+    var st = { p: 0, s: 1 };
+    var pooling = false;
+    var FRAME = [(N + 2) * C, (N + 2) * C];
+    var padBtns = [], strideBtns = [];
+
+    function addBtn(host, list, key, value) {
+      var b = E('button', { type: 'button', 'aria-pressed': 'false', text: String(value) });
+      b.addEventListener('click', function () {
+        st[key] = value;
+        draw();
+      });
+      host.appendChild(b);
+      list.push({ b: b, value: value });
+    }
+    [0, 1].forEach(function (v) { addBtn($('padBtns'), padBtns, 'p', v); });
+    [1, 2, 3].forEach(function (v) { addBtn($('strideBtns'), strideBtns, 's', v); });
+
+    function paintBtns() {
+      padBtns.forEach(function (o) {
+        o.b.setAttribute('aria-pressed', !pooling && o.value === st.p ? 'true' : 'false');
+        o.b.disabled = pooling;
+      });
+      strideBtns.forEach(function (o) {
+        o.b.setAttribute('aria-pressed', !pooling && o.value === st.s ? 'true' : 'false');
+        o.b.disabled = pooling;
+      });
+    }
+
+    function drawConv() {
+      var p = st.p, s = st.s;
+      var out = CV.convolve(IMG, BOX.k, s, p, BOX.scale);
+      var size = out.length;
+      var src = CV.pad(IMG, p);
+      var last = src.length - 1;
+      var off = (1 - p) * C;
+      function isPad(y, x) { return p > 0 && (y === 0 || x === 0 || y === last || x === last); }
+
+      drawGrid($('in5'), src, {
+        view: FRAME, ox: off, oy: off,
+        fill: grey,
+        cls: function (v, y, x) { return isPad(y, x) ? 'px--zero' : ''; },
+        /* on a phone a cell is about 8 px wide: the dashed cells stand for the zeros */
+        text: function (v, y, x) { return isPad(y, x) && !PHONE.matches ? '0' : null; },
+        ink: function () { return INK3; },
+        font: 12,
+        marks: [{ x: 0, y: 0, w: 3, h: 3 }],
+        after: function (svg) {
+          for (var y = 0; y < size; y++) {
+            for (var x = 0; x < size; x++) {
+              svg.appendChild(S('circle', { cx: off + (x * s + 1.5) * C, cy: off + (y * s + 1.5) * C, r: 4, class: 'dot' }));
+            }
+          }
+        }
+      });
+      var o2 = ((N + 2 - size) / 2) * C;
+      drawGrid($('out5'), out, { view: FRAME, ox: o2, oy: o2, fill: grey });
+      $('in5label').textContent = 'Input, 12 × 12, padding ' + p;
+      $('out5label').textContent = 'Output, ' + size + ' × ' + size;
+      $('f5').textContent = '= floor((12 + 2·' + p + ' − 3) / ' + s + ') + 1 = ' + CV.outSize(N, 3, s, p);
+    }
+
+    function drawPool() {
+      var out = CV.maxPool(IMG, 2, 2);
+      drawGrid($('in5'), IMG, {
+        view: FRAME, ox: C, oy: C,
+        fill: grey,
+        after: function (svg) {
+          var i, y, x;
+          for (i = 0; i <= N / 2; i++) {
+            ['mark-under', 'mark'].forEach(function (cls) {
+              svg.appendChild(S('line', { x1: C + i * 2 * C, y1: C, x2: C + i * 2 * C, y2: C + N * C, class: cls }));
+              svg.appendChild(S('line', { x1: C, y1: C + i * 2 * C, x2: C + N * C, y2: C + i * 2 * C, class: cls }));
+            });
+          }
+          for (y = 0; y < out.length; y++) {
+            for (x = 0; x < out.length; x++) {
+              var found = false;
+              for (var j = 0; j < 2 && !found; j++) {
+                for (i = 0; i < 2 && !found; i++) {
+                  if (IMG[y * 2 + j][x * 2 + i] === out[y][x]) {
+                    found = true;
+                    svg.appendChild(S('circle', { cx: C + (x * 2 + i + 0.5) * C, cy: C + (y * 2 + j + 0.5) * C, r: 5, class: 'dot' }));
+                  }
+                }
+              }
+            }
+          }
+        }
+      });
+      drawGrid($('out5'), out, {
+        view: FRAME, ox: C, oy: C, cell: 2 * C,
+        fill: grey, ink: inkOnGrey,
+        text: function (v) { return String(v); },
+        font: fs(17, 28)
+      });
+      $('in5label').textContent = 'Input, 12 × 12, blocks of 2 × 2';
+      $('out5label').textContent = 'Max pool output, ' + out.length + ' × ' + out.length;
+      $('f5').textContent = '= floor((12 + 2·0 − 2) / 2) + 1 = ' + CV.outSize(N, 2, 2, 0);
+    }
+
+    function draw() {
+      if (pooling) drawPool();
+      else drawConv();
+      paintBtns();
+    }
+
+    function render(step) {
+      pooling = step === 3;
+      if (!pooling) st = { p: PRESET[step].p, s: PRESET[step].s };
+      draw();
+    }
+
+    wire('s5', 'p5', 4, render);
+  })();
+})();
+</script>
+</body>
+</html>

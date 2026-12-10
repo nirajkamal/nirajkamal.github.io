@@ -1,0 +1,741 @@
+<!doctype html>
+<!--
+  Living design system page. It documents assets/system.css with live samples.
+  Token values shown on the page are read from the stylesheet by the script at
+  the bottom, so the page stays true when a token changes. The text inside each
+  [data-token] element is only the fallback for when scripts are off.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design system · Niraj Kamal Karunanidhi</title>
+  <meta name="description" content="The site's design system, shown live: colour, type, the four-column grid, spacing, components and post theming.">
+  <link rel="stylesheet" href="assets/system.css">
+  <style>
+    /* Page-local helpers for documenting the system. Nothing here is a new
+       component for the site; it only lays out samples. */
+    .page-head { padding-block: var(--s8) var(--s7); }
+    .page-head .lead { margin-top: var(--s5); max-width: 46ch; }
+    .page-head .post-meta { margin-top: var(--s5); }
+
+    .toc { font-size: var(--t-meta); align-self: end; }
+    .toc b { display: block; font-weight: 600; margin-bottom: var(--s3); }
+    .toc ol { list-style: none; margin: 0; padding: 0; }
+    .toc li + li { margin-top: var(--s1); }
+    .toc a { color: var(--ink-2); text-decoration: none; }
+    .toc a:hover { color: var(--accent); text-decoration: underline; }
+
+    section.band { scroll-margin-top: 60px; }
+
+    /* band name set as a real h2: undo the heading metrics for its second line */
+    h2.band-name { line-height: 1.4; letter-spacing: 0; font-variation-settings: 'wdth' 100; text-wrap: pretty; }
+    h2.band-name b { margin-bottom: var(--s1); }
+
+    .doc > * + * { margin-top: var(--s4); }
+    .doc p { max-width: 62ch; }
+    .doc h3 { margin-top: var(--s7); }
+    .doc h3:first-child { margin-top: 0; }
+    .doc h3 + * { margin-top: var(--s4); }
+    .first-flat .entry:first-child > * { padding-top: 0; }
+    .last-flat .entry:last-child > * { padding-bottom: 0; }
+
+    /* token rows: swatch, name and value, role */
+    .tokens { list-style: none; margin: 0; padding: 0; }
+    .token {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 13rem) minmax(0, 1fr);
+      gap: var(--s1) var(--s5);
+      align-items: center;
+      padding-block: var(--s3);
+      border-top: 1px solid var(--line);
+    }
+    .token:first-child { border-top: 0; }
+    .token-name { font-family: var(--mono); font-size: var(--t-meta); }
+    .token-val { display: block; font-family: var(--mono); font-size: var(--t-small); color: var(--ink-2); overflow-wrap: anywhere; }
+    .token-role { font-size: var(--t-meta); color: var(--ink-2); }
+    .swatch { width: 56px; height: 40px; background: var(--c); border: 1px solid var(--line-strong); }
+    .swatch--line { position: relative; background: var(--paper); border-color: var(--line); }
+    .swatch--line::after { content: ''; position: absolute; left: 8px; right: 8px; top: 50%; border-top: 1px solid var(--c); }
+    .swatch--on { display: grid; place-items: center; background: var(--accent); color: var(--c); font-weight: 600; font-size: var(--t-meta); }
+
+    .token--space { grid-template-columns: 4.5rem 4.5rem minmax(0, 1fr); padding-block: var(--s2); }
+    .token--plain { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); }
+    .space-bar { display: block; height: 12px; width: var(--w); background: var(--ink); }
+
+    /* type samples */
+    .t-h1 { font-size: var(--t-h1); font-weight: 600; line-height: 1.02; letter-spacing: -0.025em; font-variation-settings: 'wdth' 108; }
+    .t-h2 { font-size: var(--t-h2); font-weight: 600; line-height: 1.1; letter-spacing: -0.015em; font-variation-settings: 'wdth' 108; }
+    .t-h3 { font-size: var(--t-h3); font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; font-variation-settings: 'wdth' 108; }
+    .t-meta { font-size: var(--t-meta); }
+    .type-key { font-family: var(--mono); font-size: var(--t-meta); }
+    .widths { list-style: none; margin: var(--s5) 0 0; padding: 0; }
+    .widths li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: baseline; gap: var(--s4); padding-block: var(--s2); border-top: 1px solid var(--line); }
+    .widths .w { font-size: var(--t-h3); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .widths .k { font-size: var(--t-small); color: var(--ink-2); }
+    .wdth-ctl { display: flex; align-items: center; gap: var(--s4); margin-top: var(--s3); }
+    .wdth-ctl input { flex: 1; max-width: 320px; }
+    .wdth-ctl output { font-family: var(--mono); font-size: var(--t-small); color: var(--ink-2); min-width: 5.5em; }
+    #wdth-sample { font-size: var(--t-h2); font-weight: 600; line-height: 1.1; white-space: nowrap; overflow: hidden; }
+
+    /* grid demonstration: these sit directly on the page's own four columns */
+    .gcell { margin-top: var(--s3); }
+    .gcell.gfirst { margin-top: var(--s7); }
+    .gbar {
+      display: block;
+      padding: var(--s2) var(--s3);
+      background: color-mix(in srgb, var(--accent) 9%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+      font-family: var(--mono);
+      font-size: var(--t-small);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gfig { margin-top: var(--s5); }
+    .crease .paper { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+    .crease .m { fill: none; stroke: var(--mountain); stroke-width: 2.5; stroke-dasharray: 18 6 3 6; }
+    .crease .v { fill: none; stroke: var(--valley); stroke-width: 2.5; stroke-dasharray: 12 8; }
+
+    /* component specimens */
+    .spec { border-top: 1px solid var(--line); padding-block: var(--s6); }
+    .spec:first-child { border-top: 0; padding-top: 0; }
+    .spec:last-child { padding-bottom: 0; }
+    .spec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s4); margin-bottom: var(--s5); }
+    .spec-head code { font-size: var(--t-small); color: var(--ink-2); }
+    .spec-note { margin-top: var(--s4); font-size: var(--t-meta); color: var(--ink-2); max-width: 62ch; }
+    .sample-scroll { overflow-x: auto; }
+    .demo-nav .nav { position: static; }
+    .demo-nav .nav .wrap { width: auto; min-width: 0; }
+    .demo-band { border-bottom: 1px solid var(--line); }
+    .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+    .demo-entries { border-block: 1px solid var(--line); }
+    .demo-fig { max-width: 560px; }
+    .demo-steps { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); max-width: 560px; }
+    .demo-steps .step { min-height: 0; }
+
+    .fig-ink { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+    .fig-fine { fill: none; stroke: var(--ink); stroke-width: 1; opacity: 0.3; }
+    .fig-acc { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+    .fig-t { font-family: var(--mono); font-size: 16px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+    .fig-t.is-label { fill: var(--ink-2); text-anchor: end; }
+    .fig-t.is-acc { fill: var(--accent); }
+    .cell { fill: var(--paper); stroke: var(--ink); stroke-width: 1.25; }
+    .cell.is-done { fill: color-mix(in srgb, var(--accent) 20%, var(--paper)); }
+    .cell-cur { fill: none; stroke: var(--accent); stroke-width: 3; }
+
+    /* post theming tiles: three columns on the page grid, ruled by the guides */
+    .themes { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: var(--s6); }
+    .theme { padding-inline: var(--cell); min-width: 0; }
+    .theme > * + * { margin-top: var(--s4); }
+    .theme .post-kind { margin-bottom: 0; }
+    .theme h3 a { text-decoration: none; }
+    .theme input[type='range'] { display: block; width: 100%; max-width: 220px; }
+    .theme-key { display: flex; align-items: center; gap: var(--s3); font-family: var(--mono); font-size: var(--t-small); color: var(--ink-2); }
+    .theme-key i { width: 20px; height: 20px; background: var(--accent); flex: none; }
+
+    @media (max-width: 860px) {
+      .toc { align-self: start; }
+      .toc ol { columns: 2; }
+      .token { grid-template-columns: 56px minmax(0, 1fr); }
+      .token .token-role { grid-column: 2; }
+      .token--space { grid-template-columns: 4.5rem 4.5rem minmax(0, 1fr); }
+      .token--space .space-bar { max-width: 100%; }
+      .token--plain { grid-template-columns: minmax(0, 1fr); }
+      .token--plain .token-role { grid-column: 1; }
+      .row > .gcell { margin-top: var(--s2); }
+      .row > .gcell.gfirst { margin-top: var(--s6); }
+      .row > .gfig { margin-top: var(--s5); }
+      .themes { grid-template-columns: 1fr; }
+      .theme + .theme { margin-top: var(--s6); padding-top: var(--s6); border-top: 1px solid var(--line); }
+      .first-flat .entry-head { padding-bottom: var(--s2); }
+    }
+
+    /* system.css: .cN sets grid-column-start to a span, so .from2 replaces the
+       span and the item collapses to one column. Restated here until fixed. */
+    @media (min-width: 861px) {
+      .c2.from2 { grid-column: 2 / span 2; }
+      .c3.from2 { grid-column: 2 / span 3; }
+    }
+
+    /* Small screens: the full name does not fit beside four links. */
+    @media (max-width: 560px) {
+      .nav-id span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .demo-steps { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f4f6f3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Design system · Niraj Kamal Karunanidhi">
+  <meta property="og:description" content="The site's design system, shown live: colour, type, the four-column grid, spacing, components and post theming.">
+</head>
+<body>
+<div class="page">
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-id" href="index.html" aria-label="Niraj Kamal Karunanidhi, home">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>
+        <span>Niraj Kamal Karunanidhi</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="work.html">Work</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="row page-head">
+        <div class="c3">
+          <h1>Design system</h1>
+          <p class="lead">Everything in <code>assets/system.css</code>, shown live. The values on this page are read from the stylesheet, so it stays correct when a token changes.</p>
+          <p class="post-meta">Draft v1, for review</p>
+        </div>
+        <nav class="c1 toc" aria-label="On this page">
+          <b>On this page</b>
+          <ol>
+            <li><a href="#idea">The idea</a></li>
+            <li><a href="#colour">Colour</a></li>
+            <li><a href="#type">Type</a></li>
+            <li><a href="#grid">Grid</a></li>
+            <li><a href="#spacing">Spacing</a></li>
+            <li><a href="#components">Components</a></li>
+            <li><a href="#theming">Post theming</a></li>
+            <li><a href="#rules">Rules</a></li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- The idea -->
+    <div class="wrap">
+      <section class="band row" id="idea" aria-labelledby="h-idea">
+        <h2 class="band-name" id="h-idea"><b>The idea</b></h2>
+        <div class="c3">
+          <p class="lead" style="max-width: 52ch; color: var(--ink);">The site is one flat sheet: paper and ink for the page, mat green as the one accent, four columns with visible guide lines, and pictures in hairline frames with a title block beside them.</p>
+          <p class="lead" style="max-width: 52ch; margin-top: var(--s4);">Figures and embedded interactions follow a second file, <code>assets/figure.css</code>: filled pastel shapes, hairline guides, number badges and mono labels. Posts do not change the accent.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Colour -->
+    <div class="wrap">
+      <section class="band row" id="colour" aria-labelledby="h-colour">
+        <h2 class="band-name" id="h-colour"><b>Colour</b> Fourteen tokens</h2>
+        <div class="c3 doc">
+          <h3>Paper and ink</h3>
+          <ul class="tokens">
+            <li class="token"><span class="swatch" style="--c: var(--paper)"></span><span><span class="token-name">--paper</span><span class="token-val" data-token="--paper">#f4f6f3</span></span><span class="token-role">Page background, captions, the player bar.</span></li>
+            <li class="token"><span class="swatch" style="--c: var(--paper-2)"></span><span><span class="token-name">--paper-2</span><span class="token-val" data-token="--paper-2">#e9ede8</span></span><span class="token-role">Figure background.</span></li>
+            <li class="token"><span class="swatch" style="--c: var(--paper-3)"></span><span><span class="token-name">--paper-3</span><span class="token-val" data-token="--paper-3">#dde3dc</span></span><span class="token-role">Hover fill on player buttons.</span></li>
+            <li class="token"><span class="swatch" style="--c: var(--ink)"></span><span><span class="token-name">--ink</span><span class="token-val" data-token="--ink">#16211e</span></span><span class="token-role">Text, button outlines, the code trace background.</span></li>
+            <li class="token"><span class="swatch" style="--c: var(--ink-2)"></span><span><span class="token-name">--ink-2</span><span class="token-val" data-token="--ink-2">#4a5853</span></span><span class="token-role">Secondary text: leads, meta lines, captions.</span></li>
+            <li class="token"><span class="swatch" style="--c: var(--ink-3)"></span><span><span class="token-name">--ink-3</span><span class="token-val" data-token="--ink-3">#74817c</span></span><span class="token-role">A third level of text. Defined, not yet used by any component.</span></li>
+          </ul>
+
+          <h3>Lines</h3>
+          <ul class="tokens">
+            <li class="token"><span class="swatch swatch--line" style="--c: var(--line)"></span><span><span class="token-name">--line</span><span class="token-val" data-token="--line">rgba(22, 33, 30, 0.16)</span></span><span class="token-role">Guide lines, band rules, row rules, figure borders.</span></li>
+            <li class="token"><span class="swatch swatch--line" style="--c: var(--line-strong)"></span><span><span class="token-name">--line-strong</span><span class="token-val" data-token="--line-strong">rgba(22, 33, 30, 0.42)</span></span><span class="token-role">Chip and player button borders, link underlines.</span></li>
+          </ul>
+
+          <h3>Accent</h3>
+          <ul class="tokens">
+            <li class="token"><span class="swatch" style="--c: var(--mat)"></span><span><span class="token-name">--mat</span><span class="token-val" data-token="--mat">#1d5c49</span></span><span class="token-role">Cutting-mat green, the one site accent.</span></li>
+            <li class="token"><span class="swatch" style="--c: var(--mat-deep)"></span><span><span class="token-name">--mat-deep</span><span class="token-val" data-token="--mat-deep">#154536</span></span><span class="token-role">A darker mat. Defined, not yet used by any component.</span></li>
+            <li class="token"><span class="swatch" style="--c: var(--accent)"></span><span><span class="token-name">--accent</span><span class="token-val" data-token="--accent">#1d5c49</span></span><span class="token-role">What components actually read. It defaults to <code>--mat</code>, and a post may override it.</span></li>
+            <li class="token"><span class="swatch swatch--on" style="--c: var(--on-accent)">Aa</span><span><span class="token-name">--on-accent</span><span class="token-val" data-token="--on-accent">#f4f6f3</span></span><span class="token-role">Text on a solid accent, as on the solid button.</span></li>
+          </ul>
+
+          <h3>Figures only</h3>
+          <p>These two follow the crease-pattern convention and appear inside figures, never as decoration. The one exception is the draft note, which borrows mountain red because it is removed before publishing.</p>
+          <ul class="tokens">
+            <li class="token"><span class="swatch" style="--c: var(--mountain)"></span><span><span class="token-name">--mountain</span><span class="token-val" data-token="--mountain">#c8402b</span></span><span class="token-role">Mountain folds in figures.</span></li>
+            <li class="token"><span class="swatch" style="--c: var(--valley)"></span><span><span class="token-name">--valley</span><span class="token-val" data-token="--valley">#2b62c8</span></span><span class="token-role">Valley folds in figures.</span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- Type -->
+    <div class="wrap">
+      <section class="band row" id="type" aria-labelledby="h-type">
+        <h2 class="band-name" id="h-type"><b>Type</b> Archivo, with IBM Plex Mono for code</h2>
+        <div class="c3 flush">
+          <ul class="entries first-flat" id="type-scale">
+            <li class="entry">
+              <div class="entry-head"><p class="type-key">--t-h1</p><p class="entry-meta"><span class="mono px">58px</span> here. Page titles.</p></div>
+              <div class="entry-body"><p class="t-h1 sample">Drafting sheet</p></div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="type-key">--t-h2</p><p class="entry-meta"><span class="mono px">28px</span>. Section headings in prose.</p></div>
+              <div class="entry-body"><p class="t-h2 sample">Four columns with visible guides</p></div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="type-key">--t-h3</p><p class="entry-meta"><span class="mono px">21px</span>. Entry titles and band names.</p></div>
+              <div class="entry-body"><p class="t-h3 sample">How a GPU multiplies two matrices</p></div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="type-key">--t-lead</p><p class="entry-meta"><span class="mono px">21px</span>. One lead paragraph under a title.</p></div>
+              <div class="entry-body"><p class="lead sample">What the reader will be able to picture by the end.</p></div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="type-key">--t-body</p><p class="entry-meta"><span class="mono px">17px</span>. Running text, line height 1.55.</p></div>
+              <div class="entry-body"><p class="sample">Body text is Archivo at its normal width. Prose columns stop at about 64 characters so a line never runs the full width of the sheet.</p></div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="type-key">--t-meta</p><p class="entry-meta"><span class="mono px">14px</span>. Navigation, buttons, meta lines.</p></div>
+              <div class="entry-body"><p class="t-meta sample muted">Mercedes-Benz R&amp;D, 2022 to 2024</p></div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="type-key">--t-small</p><p class="entry-meta"><span class="mono px">13px</span>. Captions, chips, draft notes.</p></div>
+              <div class="entry-body"><p class="small sample muted">Caption: what is drawn and how to drive it.</p></div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><h3>Width axis</h3><p class="entry-meta">Archivo is variable in width from 62 to 125. Body text sits at 100 and headings, the nav name and band names at 108.</p></div>
+              <div class="entry-body">
+                <p id="wdth-sample" style="font-variation-settings: 'wdth' 108;">Four columns, one accent</p>
+                <div class="wdth-ctl">
+                  <input type="range" id="wdth" min="62" max="125" step="1" value="108" aria-label="Width axis">
+                  <output id="wdth-out" for="wdth">wdth 108</output>
+                </div>
+                <ul class="widths">
+                  <li><span class="k"><span class="mono">62</span> narrowest</span><span class="w" style="font-variation-settings: 'wdth' 62;">Mountain and valley</span></li>
+                  <li><span class="k"><span class="mono">100</span> body</span><span class="w" style="font-variation-settings: 'wdth' 100;">Mountain and valley</span></li>
+                  <li><span class="k"><span class="mono">108</span> headings</span><span class="w" style="font-variation-settings: 'wdth' 108;">Mountain and valley</span></li>
+                  <li><span class="k"><span class="mono">125</span> widest</span><span class="w" style="font-variation-settings: 'wdth' 125;">Mountain and valley</span></li>
+                </ul>
+              </div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><h3>Mono</h3><p class="entry-meta">IBM Plex Mono, in three places only.</p></div>
+              <div class="entry-body">
+                <ul class="tokens">
+                  <li class="token token--plain"><span class="token-name">y[i] = a * x[i] + y[i];</span><span class="token-role">Code, inline or in a trace.</span></li>
+                  <li class="token token--plain"><span class="token-name">[B, T, C]</span><span class="token-role">Tensor shapes, usually with <code>.dim</code>.</span></li>
+                  <li class="token token--plain"><span class="token-name">24px, 0.42, 140ms</span><span class="token-role">Measurements and token values, as on this page.</span></li>
+                </ul>
+                <p class="spec-note">Not for labels, dates, navigation or anything that is simply small.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- Grid -->
+    <div class="wrap">
+      <section class="band row" id="grid" aria-labelledby="h-grid">
+        <h2 class="band-name" id="h-grid"><b>Grid</b> Four columns, guides showing</h2>
+        <div class="c3 doc">
+          <p>The dashed lines running down this page are the guides: <code>.guides</code> draws them once per page. Every <code>.row</code> is the same four columns, and each child keeps <code>--cell</code> of padding so text never touches a guide. A band puts its name in column 1 and its content in columns 2 to 4, as this section does.</p>
+          <ul class="tokens">
+            <li class="token token--plain"><span><span class="token-name">--page</span><span class="token-val" data-measure="page">1200px</span></span><span class="token-role">Width of the sheet at this window size. It is capped at 1200px.</span></li>
+            <li class="token token--plain"><span><span class="token-name">column</span><span class="token-val" data-measure="col">300px</span></span><span class="token-role">One of four. Below 860px the grid folds to a single column and only the outer rules remain.</span></li>
+            <li class="token token--plain"><span><span class="token-name">--cell</span><span class="token-val" data-resolve="--cell">24px</span></span><span class="token-role">Padding inside each column.</span></li>
+            <li class="token token--plain"><span><span class="token-name">--gutter</span><span class="token-val" data-resolve="--gutter">40px</span></span><span class="token-role">Smallest margin between the sheet and the window edge.</span></li>
+          </ul>
+        </div>
+
+        <!-- live spans, sitting on the page's own columns -->
+        <div class="c1 gcell gfirst"><span class="gbar">.c1</span></div>
+        <div class="c1 gcell gfirst"><span class="gbar">.c1</span></div>
+        <div class="c1 gcell gfirst"><span class="gbar">.c1</span></div>
+        <div class="c1 gcell gfirst"><span class="gbar">.c1</span></div>
+
+        <div class="gcell"><span class="gbar">.band-name</span></div>
+        <div class="c3 gcell"><span class="gbar">.c3, the content of a band</span></div>
+
+        <div class="c2 gcell"><span class="gbar">.c2</span></div>
+        <div class="c2 gcell"><span class="gbar">.c2</span></div>
+
+        <div class="c2 from2 gcell"><span class="gbar">.c2.from2, starting at column 2</span></div>
+
+        <div class="c4 flush gcell"><span class="gbar">.c4.flush, no cell padding, edge to edge</span></div>
+
+        <figure class="figure c4 flush gfig">
+          <svg class="crease" viewBox="0 0 1200 200" role="img" aria-label="A strip of paper with fifteen parallel creases, alternating mountain and valley, as for a pleat">
+            <rect class="paper" x="40" y="30" width="1120" height="140"/>
+            <path class="m" d="M110 30v140M250 30v140M390 30v140M530 30v140M670 30v140M810 30v140M950 30v140M1090 30v140"/>
+            <path class="v" d="M180 30v140M320 30v140M460 30v140M600 30v140M740 30v140M880 30v140M1020 30v140"/>
+          </svg>
+          <figcaption>A figure may span columns. This one is <code>.figure.c4.flush</code> and runs across all four, on the guides. It is also the one place red and blue belong: mountain folds dash-dot, valley folds dashed.</figcaption>
+        </figure>
+      </section>
+    </div>
+
+    <!-- Spacing -->
+    <div class="wrap">
+      <section class="band row" id="spacing" aria-labelledby="h-spacing">
+        <h2 class="band-name" id="h-spacing"><b>Spacing</b> Nine steps on a 4px base</h2>
+        <div class="c3 doc">
+          <ul class="tokens">
+            <li class="token token--space"><span class="token-name">--s1</span><span class="token-val" data-token="--s1">4px</span><span class="space-bar" style="--w: var(--s1)"></span></li>
+            <li class="token token--space"><span class="token-name">--s2</span><span class="token-val" data-token="--s2">8px</span><span class="space-bar" style="--w: var(--s2)"></span></li>
+            <li class="token token--space"><span class="token-name">--s3</span><span class="token-val" data-token="--s3">12px</span><span class="space-bar" style="--w: var(--s3)"></span></li>
+            <li class="token token--space"><span class="token-name">--s4</span><span class="token-val" data-token="--s4">16px</span><span class="space-bar" style="--w: var(--s4)"></span></li>
+            <li class="token token--space"><span class="token-name">--s5</span><span class="token-val" data-token="--s5">24px</span><span class="space-bar" style="--w: var(--s5)"></span></li>
+            <li class="token token--space"><span class="token-name">--s6</span><span class="token-val" data-token="--s6">32px</span><span class="space-bar" style="--w: var(--s6)"></span></li>
+            <li class="token token--space"><span class="token-name">--s7</span><span class="token-val" data-token="--s7">48px</span><span class="space-bar" style="--w: var(--s7)"></span></li>
+            <li class="token token--space"><span class="token-name">--s8</span><span class="token-val" data-token="--s8">72px</span><span class="space-bar" style="--w: var(--s8)"></span></li>
+            <li class="token token--space"><span class="token-name">--s9</span><span class="token-val" data-token="--s9">112px</span><span class="space-bar" style="--w: var(--s9)"></span></li>
+          </ul>
+          <p>Bands are padded by <code>--s8</code> above and below, <code>--s7</code> on small screens and for <code>.band--tight</code>. Rows inside a band are padded by <code>--s5</code>.</p>
+
+          <h3>Shape and motion</h3>
+          <ul class="tokens">
+            <li class="token token--plain"><span><span class="token-name">--radius</span><span class="token-val" data-token="--radius">4px</span></span><span class="token-role">Buttons and player buttons. Chips are fully round. Figures and rows are square.</span></li>
+            <li class="token token--plain"><span><span class="token-name">--fast</span><span class="token-val" data-token="--fast">140ms</span></span><span class="token-role">Hover and press feedback.</span></li>
+            <li class="token token--plain"><span><span class="token-name">--slow</span><span class="token-val" data-token="--slow">420ms</span></span><span class="token-role">A scrolly step fading in or out.</span></li>
+            <li class="token token--plain"><span><span class="token-name">--ease</span><span class="token-val" data-token="--ease">cubic-bezier(0.2, 0.7, 0.2, 1)</span></span><span class="token-role">The one easing curve.</span></li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- Components -->
+    <div class="wrap">
+      <section class="band row" id="components" aria-labelledby="h-components">
+        <h2 class="band-name" id="h-components"><b>Components</b> Each one live, with its class names</h2>
+        <div class="c3">
+
+          <div class="spec">
+            <div class="spec-head"><h3>Navigation</h3><code>.nav .nav-id .nav-links a[aria-current='page']</code></div>
+            <div class="sample-scroll demo-nav">
+              <div class="nav">
+                <div class="wrap">
+                  <a class="nav-id" href="index.html" aria-label="Niraj Kamal Karunanidhi, home">
+                    <svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>
+                    <span>Niraj Kamal Karunanidhi</span>
+                  </a>
+                  <ul class="nav-links">
+                    <li><a href="work.html">Work</a></li>
+                    <li><a href="research.html">Research</a></li>
+                    <li><a href="writing.html" aria-current="page">Writing</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <p class="spec-note">Sticky at the top of every page, 60px tall. The current page gets a 2px accent underline. This sample marks Writing as current; the real bar on this page marks nothing.</p>
+          </div>
+
+          <div class="spec">
+            <div class="spec-head"><h3>Band</h3><code>.band .band--tight .band--first .row .band-name .c1 to .c4 .from2 .flush</code></div>
+            <div class="band band--tight row demo-band">
+              <div class="band-name"><b>Band name</b> Optional second line</div>
+              <div class="c3"><p>One horizontal section, ruled at the top. The name sits in column 1 and the content in columns 2 to 4.</p></div>
+            </div>
+          </div>
+
+          <div class="spec">
+            <div class="spec-head"><h3>Entry rows</h3><code>.entries .entry .entry-head .entry-meta .entry-body</code></div>
+            <ul class="entries demo-entries">
+              <li class="entry">
+                <div class="entry-head"><h3><a href="work.html">Software development engineer</a></h3><p class="entry-meta">Mercedes-Benz R&amp;D, 2022 to 2024</p></div>
+                <div class="entry-body"><p>One or two sentences on the role, in plain words. Employer work appears here only when it is published or was given as a talk.</p><div class="chips"><span class="chip">PyTorch</span><span class="chip">Computer vision</span><span class="chip">Robotics</span></div></div>
+              </li>
+              <li class="entry">
+                <div class="entry-head"><h3><a href="work.html">AI research intern</a></h3><p class="entry-meta">IBM Research, May to Aug 2025</p></div>
+                <div class="entry-body"><p>Contributed to PyTorch and to IBM's foundation models stack, working on attention mechanisms.</p></div>
+              </li>
+            </ul>
+            <p class="spec-note">Lists are ruled rows, one third for the heading and two thirds for the body. They are not boxed cards.</p>
+          </div>
+
+          <div class="spec">
+            <div class="spec-head"><h3>Chips</h3><code>.chips .chip</code></div>
+            <div class="chips"><span class="chip">PyTorch</span><span class="chip">CUDA</span><span class="chip">Computer vision</span><span class="chip">Draft</span></div>
+          </div>
+
+          <div class="spec">
+            <div class="spec-head"><h3>Buttons</h3><code>.btn .btn--solid .btn[disabled]</code></div>
+            <div class="demo-row">
+              <button class="btn" type="button">Default</button>
+              <button class="btn btn--solid" type="button">Solid</button>
+              <button class="btn" type="button" disabled>Disabled</button>
+              <button class="btn btn--solid" type="button" disabled>Solid, disabled</button>
+            </div>
+            <p class="spec-note">44px tall. One solid button per view at most; it is the only filled accent on a page.</p>
+          </div>
+
+          <div class="spec">
+            <div class="spec-head"><h3>Figure with caption</h3><code>.figure figcaption .caption</code></div>
+            <figure class="figure demo-fig">
+              <svg viewBox="0 0 560 220" role="img" aria-label="A grid of four rows and eight columns with its height and width marked">
+                <path class="fig-fine" d="M160 50v120M200 50v120M240 50v120M280 50v120M320 50v120M360 50v120M400 50v120M120 80h320M120 110h320M120 140h320"/>
+                <rect class="fig-ink" x="120" y="50" width="320" height="120"/>
+                <path class="fig-acc" d="M120 34h320M120 28v12M440 28v12M100 50v120M94 50h12M94 170h12"/>
+                <text class="fig-t is-acc" x="280" y="20">8</text>
+                <text class="fig-t is-acc" x="80" y="110">4</text>
+              </svg>
+              <figcaption>The figure sits on <code>--paper-2</code> inside a hairline. The caption says what is drawn: a matrix of shape <span class="dim">[4, 8]</span>.</figcaption>
+            </figure>
+          </div>
+
+          <div class="spec">
+            <div class="spec-head"><h3>Shape annotation</h3><code>.dim</code></div>
+            <p>Token embeddings <span class="dim">[B, T, C]</span> go in, attention weights <span class="dim">[B, H, T, T]</span> come out, and the image is <span class="dim">224 x 224 x 3</span>.</p>
+            <p class="spec-note">Mono, slightly smaller than the text around it, in the accent, and never broken across lines.</p>
+          </div>
+
+          <div class="spec">
+            <div class="spec-head"><h3>Code trace and step player</h3><code>.trace .ln .ln.is-on</code><code>.player</code><code>Kit.trace(pre, source)</code><code>Kit.player(host, opts)</code></div>
+            <figure class="figure">
+              <svg id="saxpy-fig" viewBox="0 0 640 210" role="img" aria-label="Two arrays, x and y, of four values each. The step player moves an index across them and updates y."></svg>
+              <pre class="trace" id="saxpy-code"></pre>
+              <div id="saxpy-player"></div>
+              <figcaption>One piece of state, the step. The player sets it, and one render function redraws the figure and moves the highlighted line. Nothing plays until you press play.</figcaption>
+            </figure>
+            <p class="spec-note">The trace is the only dark surface. Its text colours and the amber line marker are written directly in the stylesheet, not as tokens; the marker can be changed per post with <code>--trace-mark</code>.</p>
+          </div>
+
+          <div class="spec">
+            <div class="spec-head"><h3>Scrolly steps</h3><code>.scrolly .steps .step .step.is-active .step-n .stage</code></div>
+            <div class="demo-steps">
+              <div class="step is-active"><span class="step-n">1</span><h3>The active step</h3><p>One short sentence.</p></div>
+              <div class="step"><span class="step-n">2</span><h3>A waiting step</h3><p>One short sentence.</p></div>
+            </div>
+            <p class="spec-note">Shown still here. In a post the steps scroll past a sticky figure and the one nearest the middle of the window becomes active. See <code>blog/_template.html</code>.</p>
+          </div>
+
+          <div class="spec">
+            <div class="spec-head"><h3>Draft note</h3><code>.draft-note</code></div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- Post theming -->
+    <div class="wrap">
+      <section class="band row" id="theming" aria-labelledby="h-theming">
+        <h2 class="band-name" id="h-theming"><b>Post theming</b> One variable per post</h2>
+        <div class="c3 flush">
+          <div class="doc" style="padding-inline: var(--cell);">
+            <p>A post sets <code>--accent</code> in its own <code>&lt;style&gt;</code> and may add one motif. The three samples below are the same markup with a different accent each. The kind line, link hover, shape annotation, solid button and slider follow it. Paper, ink, type and spacing stay put.</p>
+          </div>
+          <div class="themes">
+            <div class="theme" style="--accent: #5b4bb5;">
+              <p class="post-kind">Visual explainer</p>
+              <h3><a href="blog/transformers.html">How a transformer works</a></h3>
+              <p class="muted">Attention weights <span class="dim">[T, T]</span></p>
+              <p><button class="btn btn--solid" type="button">Solid button</button></p>
+              <input type="range" min="0" max="10" value="4" aria-label="Sample slider, first accent">
+              <p class="theme-key"><i></i><span>--accent <span data-accent>#5b4bb5</span></span></p>
+            </div>
+            <div class="theme" style="--accent: #1f6f8b;">
+              <p class="post-kind">Visual explainer</p>
+              <h3><a href="blog/cv-basics.html">Computer vision basics: pixels and convolution</a></h3>
+              <p class="muted">Kernel <span class="dim">3 x 3</span></p>
+              <p><button class="btn btn--solid" type="button">Solid button</button></p>
+              <input type="range" min="0" max="10" value="6" aria-label="Sample slider, second accent">
+              <p class="theme-key"><i></i><span>--accent <span data-accent>#1f6f8b</span></span></p>
+            </div>
+            <div class="theme" style="--accent: #7d6218;">
+              <p class="post-kind">Visual explainer</p>
+              <h3><a href="blog/shape-grammars.html">Shape grammars</a></h3>
+              <p class="muted">Rotation <span class="dim">45 deg</span></p>
+              <p><button class="btn btn--solid" type="button">Solid button</button></p>
+              <input type="range" min="0" max="10" value="3" aria-label="Sample slider, third accent">
+              <p class="theme-key"><i></i><span>--accent <span data-accent>#7d6218</span></span></p>
+            </div>
+          </div>
+          <div style="padding-inline: var(--cell); margin-top: var(--s6);">
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Rules -->
+    <div class="wrap">
+      <section class="band row" id="rules" aria-labelledby="h-rules">
+        <h2 class="band-name" id="h-rules"><b>Rules</b> They apply on every page</h2>
+        <div class="c3 flush">
+          <ol class="entries first-flat last-flat">
+            <li class="entry"><div class="entry-head"><h3>Few words</h3></div><div class="entry-body"><p>The figure explains. The text only names what changed.</p></div></li>
+            <li class="entry"><div class="entry-head"><h3>One accent</h3></div><div class="entry-body"><p>Mat green on the site, one colour of its own per post. Red and blue only inside figures.</p></div></li>
+            <li class="entry"><div class="entry-head"><h3>Mono for code and measurements</h3></div><div class="entry-body"><p>Code, tensor shapes and measured values. Nothing else.</p></div></li>
+            <li class="entry"><div class="entry-head"><h3>No motion on first render</h3></div><div class="entry-body"><p>Things move when the reader scrolls or clicks, and reduced-motion settings are honoured.</p></div></li>
+            <li class="entry"><div class="entry-head"><h3>Sentence case</h3></div><div class="entry-body"><p>No all-caps labels, no emoji, no arrows appended to links.</p></div></li>
+            <li class="entry"><div class="entry-head"><h3>Inside the columns</h3></div><div class="entry-body"><p>Content sits inside the four columns. Only figures may span them.</p></div></li>
+          </ol>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap row">
+      <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
+      <div><b>Site</b><ul><li><a href="work.html">Work</a></li><li><a href="research.html">Research</a></li><li><a href="writing.html">Writing</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="dresden.html">TU Dresden projects</a></li><li><a href="https://nirajkamalk.com/">Architecture archive</a></li><li><a href="system.html">Design system</a></li></ul></div>
+      <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="resume.html">Resume</a></li></ul></div>
+    </div>
+  </footer>
+</div>
+
+<script src="assets/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+
+  function all(sel, from) {
+    return Array.prototype.slice.call((from || document).querySelectorAll(sel));
+  }
+
+  function px(n) {
+    return Math.round(n * 10) / 10 + 'px';
+  }
+
+  /* Resolve a length expression such as var(--gutter) to pixels. */
+  var probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;height:0;left:0;top:0';
+  document.body.appendChild(probe);
+
+  function resolve(expr) {
+    probe.style.width = expr;
+    return probe.getBoundingClientRect().width;
+  }
+
+  /* ---- token readouts: everything printed comes from the stylesheet ---- */
+  function readTokens() {
+    var cs = window.getComputedStyle(root);
+
+    all('[data-token]').forEach(function (node) {
+      var v = cs.getPropertyValue(node.getAttribute('data-token')).trim();
+      if (v) node.textContent = v;
+    });
+
+    all('[data-resolve]').forEach(function (node) {
+      node.textContent = px(resolve('var(' + node.getAttribute('data-resolve') + ')'));
+    });
+
+    all('#type-scale .entry').forEach(function (row) {
+      var sample = row.querySelector('.sample');
+      var out = row.querySelector('.px');
+      if (sample && out) out.textContent = px(parseFloat(window.getComputedStyle(sample).fontSize));
+    });
+
+    var wrap = document.querySelector('main .wrap');
+    var page = wrap ? wrap.getBoundingClientRect().width : 0;
+    var folded = window.matchMedia('(max-width: 860px)').matches;
+    all('[data-measure]').forEach(function (node) {
+      var kind = node.getAttribute('data-measure');
+      if (kind === 'page') node.textContent = px(page);
+      if (kind === 'col') node.textContent = folded ? px(page) + ', one column' : px(page / 4);
+    });
+
+    all('[data-accent]').forEach(function (node) {
+      var tile = node.closest('.theme');
+      var v = tile ? window.getComputedStyle(tile).getPropertyValue('--accent').trim() : '';
+      if (v) node.textContent = v;
+    });
+  }
+
+  var queued = false;
+  window.addEventListener('resize', function () {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(function () {
+      queued = false;
+      readTokens();
+    });
+  });
+  readTokens();
+
+  /* ---- Archivo width axis ---- */
+  var wdth = document.getElementById('wdth');
+  var wdthSample = document.getElementById('wdth-sample');
+  var wdthOut = document.getElementById('wdth-out');
+  wdth.addEventListener('input', function () {
+    wdthSample.style.fontVariationSettings = "'wdth' " + wdth.value;
+    wdthOut.textContent = 'wdth ' + wdth.value;
+  });
+
+  /* ---- code trace wired to a step player ---- */
+  if (!window.Kit) return;
+
+  var X = [1, 2, 3, 4];
+  var Y = [10, 10, 10, 10];
+  var A = 2;
+  var CELL_W = 72;
+  var CELL_H = 48;
+  var LEFT = 250;
+
+  var fig = document.getElementById('saxpy-fig');
+  var xCells = [];
+  var yCells = [];
+  var yTexts = [];
+
+  function rowOf(label, values, top, cells, texts) {
+    fig.appendChild(Kit.svg('text', { class: 'fig-t is-label', x: LEFT - 20, y: top + CELL_H / 2, text: label }));
+    values.forEach(function (v, k) {
+      var x = LEFT + k * CELL_W;
+      var rect = Kit.svg('rect', { class: 'cell', x: x, y: top, width: CELL_W, height: CELL_H });
+      var text = Kit.svg('text', { class: 'fig-t', x: x + CELL_W / 2, y: top + CELL_H / 2, text: String(v) });
+      fig.appendChild(rect);
+      fig.appendChild(text);
+      cells.push(rect);
+      if (texts) texts.push(text);
+    });
+  }
+
+  fig.appendChild(Kit.svg('text', { class: 'fig-t is-label', x: 150, y: 105, text: 'a = ' + A }));
+  rowOf('x', X, 36, xCells, null);
+  rowOf('y', Y, 126, yCells, yTexts);
+  /* outlines for the current element, added last so no cell covers them */
+  var curX = Kit.svg('rect', { class: 'cell-cur', x: LEFT, y: 36, width: CELL_W, height: CELL_H });
+  var curY = Kit.svg('rect', { class: 'cell-cur', x: LEFT, y: 126, width: CELL_W, height: CELL_H });
+  var marker = Kit.svg('text', { class: 'fig-t is-acc', x: LEFT, y: 18, text: 'i' });
+  fig.appendChild(curX);
+  fig.appendChild(curY);
+  fig.appendChild(marker);
+
+  var code = Kit.trace(document.getElementById('saxpy-code'), [
+    'void saxpy(int n, float a, float *x, float *y) {',
+    '  for (int i = 0; i < n; i++)',
+    '    y[i] = a * x[i] + y[i];',
+    '}'
+  ].join('\n'));
+
+  /* Two steps per element: the loop head, then the assignment. */
+  function render(step) {
+    var i = Math.floor(step / 2);
+    var assigned = step % 2 === 1;
+
+    X.forEach(function (_, k) {
+      var done = k < i || (k === i && assigned);
+      yCells[k].setAttribute('class', 'cell' + (done ? ' is-done' : ''));
+      yTexts[k].textContent = String(done ? A * X[k] + Y[k] : Y[k]);
+    });
+
+    curX.setAttribute('x', LEFT + i * CELL_W);
+    curY.setAttribute('x', LEFT + i * CELL_W);
+    marker.setAttribute('x', LEFT + i * CELL_W + CELL_W / 2);
+    marker.textContent = 'i = ' + i;
+    code.on(assigned ? 3 : 2);
+  }
+
+  Kit.player(document.getElementById('saxpy-player'), {
+    count: X.length * 2,
+    interval: 800,
+    onStep: render,
+    label: function (step) {
+      return 'i = ' + Math.floor(step / 2);
+    }
+  });
+  render(0);
+})();
+</script>
+</body>
+</html>

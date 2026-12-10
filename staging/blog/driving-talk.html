@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Driving the autonomous future · Niraj Kamal Karunanidhi</title>
+  <meta name="description" content="A lecture on how a self-driving car works: the five steps of the stack, modular and end-to-end designs, and testing in simulation.">
+  <link rel="stylesheet" href="../assets/system.css">
+  <link rel="stylesheet" href="../assets/figure.css">
+  <style>
+    .head { position: relative; z-index: 1; padding: var(--s8) var(--cell) var(--s6); }
+    .head .kind { font-size: var(--t-meta); font-weight: 500; color: var(--accent); margin-bottom: var(--s3); }
+    .head h1 { max-width: 16ch; }
+    .head .lead { margin-top: var(--s5); max-width: 48ch; }
+    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); margin: var(--s6) 0 0; font-size: var(--t-meta); }
+    .facts div { border-top: 1px solid var(--line-strong); padding-top: var(--s3); padding-right: var(--s4); }
+    .facts dt { color: var(--ink-3); font-size: var(--t-small); }
+    .facts dd { margin: var(--s1) 0 0; }
+
+    .sec { position: relative; z-index: 1; padding: var(--s7) 0; border-top: 1px solid var(--line); }
+    .sec h2 { padding-inline: var(--cell); font-size: var(--t-section); letter-spacing: -0.025em; }
+    .sec .intro { padding-inline: var(--cell); margin-top: var(--s3); max-width: 60ch; color: var(--ink-2); }
+
+    /* one street scene; each of the five steps adds a layer to it. Marks follow assets/figure.css:
+       filled shapes carry the weight, hairlines guide, labels sit at the thing they name. */
+    .stage { margin: var(--s6) 0 0; }
+    .stage-pic { position: relative; }
+    #scene3d { display: none; aspect-ratio: 16 / 9; }
+    #scene3d canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+    #scene3d canvas:active { cursor: grabbing; }
+    .stage.is-3d #scene3d { display: block; }
+    .stage.is-3d #scene { display: none; }
+    .turn { display: none; position: absolute; right: var(--s3); top: var(--s3); align-items: center; gap: var(--s3); font-family: var(--mono); font-size: var(--t-small); color: var(--f-muted); }
+    .stage.is-3d .turn { display: flex; }
+    .turn button { min-height: 32px; padding: 0 var(--s3); border: 0; border-radius: 999px; background: var(--f-pill); color: var(--f-ink); font: inherit; cursor: pointer; }
+    #scene { display: block; width: 100%; height: auto; }
+    #scene .ground { fill: var(--f-card); }
+    #scene .road { fill: #fff; }
+    #scene .faint { stroke-opacity: 0.35; }
+    #scene .blocked rect { fill: var(--f-box); }
+    #scene .pin { fill: var(--f-cream); }
+    #scene .route { fill: var(--f-g4); fill-opacity: 0.55; }
+    #scene .cone { fill: var(--f-g1); fill-opacity: 0.3; }
+    #scene .seen rect { fill: var(--f-g2); fill-opacity: 0.55; }
+    #scene .will { fill: none; stroke: var(--f-g2); stroke-width: 12; stroke-linecap: round; stroke-opacity: 0.6; }
+    #scene .will.strong { stroke: var(--f-s2); stroke-opacity: 0.75; }
+    #scene .plan { fill: none; stroke: var(--f-red); stroke-width: 7; stroke-linecap: round; }
+    #scene .stop { fill: var(--f-ink); }
+    #scene .tick circle { fill: var(--f-ink); }
+    #scene .ego { fill: var(--f-red); }
+    #scene .other { fill: var(--f-blue); }
+    #scene .layer { opacity: 0; transition: opacity 240ms ease-out; }
+    #stage[data-step="1"] .l-per,
+    #stage[data-step="2"] .l-per, #stage[data-step="2"] .l-loc,
+    #stage[data-step="3"] .l-per, #stage[data-step="3"] .l-loc, #stage[data-step="3"] .l-pred,
+    #stage[data-step="4"] .l-loc, #stage[data-step="4"] .l-pred, #stage[data-step="4"] .l-mission, #stage[data-step="4"] .l-plan,
+    #stage[data-step="5"] .l-loc, #stage[data-step="5"] .l-pred, #stage[data-step="5"] .l-plan, #stage[data-step="5"] .l-ctrl { opacity: 1; }
+
+    .step-note { display: grid; grid-template-columns: 1fr 2fr; gap: var(--s5); padding: var(--s5) var(--s4); border-top: 1px solid var(--f-panel-line); background: var(--f-panel); min-height: 8.5rem; }
+    .step-note h3 { font-size: var(--t-h2); line-height: 1.15; }
+    .step-note p { color: var(--ink-2); max-width: 58ch; }
+
+    #frames img { display: block; width: 100%; height: auto; background: var(--surface); }
+    .tree { margin-top: var(--s5); }
+    .tree .way { border-color: var(--f-panel-line); background: var(--f-panel); }
+    .way .chips-list { margin: var(--s3) 0 0; padding: 0 var(--s4) var(--s4); list-style: none; }
+    .way .chips-list li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); padding-block: var(--s2); border-top: 0; grid-template-columns: none; }
+    .chips-list span { padding: var(--s2) var(--s3); border-radius: 6px; background: var(--f-ink); color: #fff; font-size: var(--t-meta); font-weight: 500; }
+    .chips-list i { padding: var(--s2) var(--s3); border-radius: 6px; background: var(--f-pill); font-style: normal; font-family: var(--mono); font-size: var(--t-small); color: var(--f-ink); }
+    .tree-note { margin: var(--s4) var(--cell) 0; max-width: 64ch; color: var(--ink-2); }
+
+
+    /* the article: prose, then the slides it talks about */
+    .prose { margin: var(--s5) var(--cell) 0; max-width: 62ch; font-size: 1.0625rem; line-height: 1.6; }
+    .sec h2 + .prose { margin-top: var(--s4); }
+    .slides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s5); }
+    .slides.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .slides.one { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+    .slides.one .slide { grid-column: 1; }
+    .slide { margin: 0; border: 1px solid var(--line-strong); background: var(--surface); display: flex; flex-direction: column; }
+    .slide a { display: block; }
+    .slide img, .slide video { display: block; width: 100%; height: auto; }
+    .slide.clip video { aspect-ratio: 16 / 9; object-fit: contain; background: #111; flex: 1; }
+    .slide figcaption { margin-top: auto; padding: var(--s2) var(--s3); border-top: 1px solid var(--line); background: var(--paper); font-size: var(--t-small); line-height: 1.4; color: var(--ink-2); }
+    .slide figcaption span { display: block; font-family: var(--mono); color: var(--ink-3); }
+    .sec .stage { margin-top: var(--s5); }
+    .tree { margin-top: var(--s5); }
+
+    /* history: three dates on one rule */
+    .dates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); margin: var(--s6) 0 0; padding: 0; list-style: none; }
+    .dates li { border-top: 1px solid var(--ink); padding: var(--s3) var(--s4) 0 0; }
+    .dates b { display: block; font-size: var(--t-h2); font-weight: 600; letter-spacing: -0.02em; }
+    .dates span { color: var(--ink-2); font-size: var(--t-meta); }
+
+    /* two ways to build the stack, side by side */
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); margin-top: var(--s6); }
+    .way { border: 1px solid var(--line-strong); background: var(--paper); }
+    .way svg { display: block; width: 100%; height: auto; background: var(--surface); border-bottom: 1px solid var(--line); }
+    .way svg text { font-size: 15px; fill: #16211e; }
+    .way svg text.inv { fill: #f4f6f3; }
+    .way h3 { padding: var(--s4) var(--s4) 0; font-size: var(--t-h3); }
+    .way ul { margin: var(--s3) 0 0; padding: 0 var(--s4) var(--s4); list-style: none; font-size: var(--t-meta); }
+    .way li { display: grid; grid-template-columns: 4.5ch 1fr; gap: var(--s3); padding-block: var(--s3); border-top: 1px solid var(--line); }
+    .way li b { font-weight: 500; color: var(--ink-3); font-size: var(--t-small); }
+
+    .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s6); }
+    .nums div { border: 1px solid var(--line-strong); padding: var(--s4); background: var(--paper); }
+    .nums b { display: block; font-size: clamp(1.6rem, 1rem + 2vw, 2.6rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
+    .nums p { margin-top: var(--s3); font-size: var(--t-meta); color: var(--ink-2); }
+
+    .film { margin: var(--s6) 0 0; border: 1px solid var(--line-strong); background: var(--ink); aspect-ratio: 16 / 9; }
+    .film iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .film-note { padding: var(--s3) var(--cell) 0; font-size: var(--t-meta); color: var(--ink-2); }
+
+    .sources { margin: var(--s5) var(--cell) 0; padding: 0; list-style: none; columns: 2; column-gap: var(--s6); font-size: var(--t-meta); color: var(--ink-2); }
+    .sources li { padding-block: var(--s2); border-top: 1px solid var(--line); break-inside: avoid; }
+    .sec .draft-note { margin: var(--s4) var(--cell) 0; max-width: 70ch; }
+
+    @media (prefers-reduced-motion: reduce) { #scene .layer { transition: none; } }
+
+    @media (max-width: 860px) {
+      .head, .sec h2, .sec .intro, .film-note { padding-inline: 0; }
+      .facts { grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s2); }
+      .step-note { grid-template-columns: 1fr; gap: var(--s2); min-height: 13rem; }
+      .pair, .nums, .dates { grid-template-columns: 1fr; }
+      .sources { margin-inline: 0; columns: 1; }
+      .prose { margin-inline: 0; }
+      .slides, .slides.three, .slides.one { grid-template-columns: 1fr; }
+      .tree-note { margin-inline: 0; }
+      .sec .draft-note { margin-inline: 0; }
+    }
+
+    @media (max-width: 560px) {
+      .nav-id span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f4f6f3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Driving the autonomous future · Niraj Kamal Karunanidhi">
+  <meta property="og:description" content="A lecture on how a self-driving car works: the five steps of the stack, modular and end-to-end designs, and testing in simulation.">
+</head>
+<body>
+<div class="page">
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-id" href="../index.html" aria-label="Niraj Kamal Karunanidhi, home">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>
+        <span>Niraj Kamal Karunanidhi</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../work.html">Work</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../writing.html" aria-current="page">Writing</a></li>
+        <li><a href="../resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="head head--fig">
+        <div class="head-text">
+        <p class="kind">Lecture</p>
+        <h1>Driving the autonomous future</h1>
+        <p class="lead">How a self-driving car works, in five steps, with the slides from the talk.</p>
+        </div>
+        <figure class="head-fig slide"><a href="../assets/talks/driving/slides/s01.jpg"><img src="../assets/talks/driving/slides/s01.jpg" width="1260" height="680" fetchpriority="high" alt="Slide 1 of the lecture: The opening slide"></a><figcaption>The opening slide.</figcaption></figure>
+        <dl class="facts">
+          <div><dt>Given</dt><dd>Twice at Cognizance, IIT Roorkee, and once remotely from Georgia Tech</dd></div>
+          <div><dt>First given</dt><dd>March 2024, as an alumni tech talk</dd></div>
+          <div><dt>Slides</dt><dd>68, revised September 2025</dd></div>
+          <div><dt>Recording</dt><dd><a href="#recording">Watch part 2</a></dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="sec" aria-labelledby="hist-h">
+      <div class="wrap">
+        <h2 id="hist-h">History of self-driving</h2>
+        <p class="prose">Self-driving has been around since 1986, when Ernst Dickmanns ran Project Prometheus on the best computers of the day. The DARPA challenges came next, and the first commercial cars with level 1 and level 2 assistance arrived in 2012.</p>
+        <div class="slides three">
+          <figure class="slide"><a href="../assets/talks/driving/slides/s12.jpg"><img src="../assets/talks/driving/slides/s12.jpg" width="1260" height="680" loading="lazy" alt="Slide 12 of the lecture: Project Prometheus, 1986"></a><figcaption>Project Prometheus, 1986. <span>Project Prometheus</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s13.jpg"><img src="../assets/talks/driving/slides/s13.jpg" width="1260" height="680" loading="lazy" alt="Slide 13 of the lecture: From Prometheus to the first commercial cars"></a><figcaption>From Prometheus to the first commercial cars. <span>caranddriver.com</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s14.jpg"><img src="../assets/talks/driving/slides/s14.jpg" width="1260" height="680" loading="lazy" alt="Slide 14 of the lecture: The six levels of autonomy"></a><figcaption>The six levels of autonomy. <span>SAE International</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="five-h">
+      <div class="wrap">
+        <h2 id="five-h">Five steps</h2>
+        <p class="prose">A self-driving stack answers five questions in order. The model below is the junction from my planning slides. Step through it, and drag it to turn it.</p>
+        <div class="slides one">
+          <figure class="slide"><a href="../assets/talks/driving/slides/s15.jpg"><img src="../assets/talks/driving/slides/s15.jpg" width="1260" height="680" loading="lazy" alt="Slide 15 of the lecture: Perception, localization and scene representation, prediction, planning and decision making, control"></a><figcaption>Perception, localization and scene representation, prediction, planning and decision making, control. <span>after Prof. Arjun Jain</span></figcaption></figure>
+        </div>
+        <figure class="stage fig-panel" id="stage" data-step="1">
+          <div class="stage-pic"><div id="scene3d" aria-hidden="true"></div><img id="scene" src="../assets/talks/driving/plan-4-optimised.jpg" width="960" height="540" alt="A road junction seen from above on a grid. Cells off the road are filled rose. A light blue corridor follows the road, and coloured paths show where the red car and three blue cars will go."><p class="turn">Drag to turn<button type="button" id="scene-reset">Reset view</button></p></div>
+          <div class="fig-pills" role="tablist" aria-label="The five steps">
+            <button type="button" role="tab" id="st1" aria-controls="step-note" aria-selected="true" data-step="1"><b>1</b>Perception</button>
+            <button type="button" role="tab" id="st2" aria-controls="step-note" aria-selected="false" tabindex="-1" data-step="2"><b>2</b>Localization</button>
+            <button type="button" role="tab" id="st3" aria-controls="step-note" aria-selected="false" tabindex="-1" data-step="3"><b>3</b>Prediction</button>
+            <button type="button" role="tab" id="st4" aria-controls="step-note" aria-selected="false" tabindex="-1" data-step="4"><b>4</b>Planning</button>
+            <button type="button" role="tab" id="st5" aria-controls="step-note" aria-selected="false" tabindex="-1" data-step="5"><b>5</b>Control</button>
+          </div>
+          <div class="step-note" id="step-note" role="tabpanel" aria-live="polite" aria-labelledby="st1">
+            <h3 id="step-q">What is around me?</h3>
+            <p id="step-p">Cameras, radar and lidar each see part of the scene. Cameras are weaker at judging distance ahead, radar at judging position sideways. Fusing them gives one set of objects.</p>
+          </div>
+          <figcaption class="fig-legend"><span><i style="background:var(--f-red)"></i>the self-driving car</span><span><i style="background:var(--f-blue)"></i>other cars</span><span><i style="background:#9a6987"></i>occupied, not drivable</span><span><i style="background:#a1cfdf"></i>mission corridor</span><span><i style="background:linear-gradient(90deg,#7fd4f6,#3f6fe0,#7a3fe0,#b0186a);width:44px"></i>trajectory, now to later</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="per-h">
+      <div class="wrap">
+        <h2 id="per-h">Perception</h2>
+        <p class="prose">The first step is to see. The difficult cases are the ones that the training data did not cover: odd vehicles, a car carrying cars, signs that need reading.</p>
+        <div class="slides two">
+          <figure class="slide"><a href="../assets/talks/driving/slides/s17.jpg"><img src="../assets/talks/driving/slides/s17.jpg" width="1260" height="680" loading="lazy" alt="Slide 17 of the lecture: A night street, half hidden"></a><figcaption>A night street, half hidden. <span>Karpathy's talk, 2021</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s18.jpg"><img src="../assets/talks/driving/slides/s18.jpg" width="1260" height="680" loading="lazy" alt="Slide 18 of the lecture: Vehicles that fit no class"></a><figcaption>Vehicles that fit no class. <span>Karpathy's talk, 2021</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s19.jpg"><img src="../assets/talks/driving/slides/s19.jpg" width="1260" height="680" loading="lazy" alt="Slide 19 of the lecture: "Is that one car, four cars, two cars?""></a><figcaption>"Is that one car, four cars, two cars?" <span>Karpathy's talk, 2019</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s20.jpg"><img src="../assets/talks/driving/slides/s20.jpg" width="1260" height="680" loading="lazy" alt="Slide 20 of the lecture: Signs that have to be read, not recognised"></a><figcaption>Signs that have to be read, not recognised. <span>Karpathy's talk, 2019</span></figcaption></figure>
+        </div>
+        <p class="prose">Therefore the data is prepared in a loop: deploy, find where the model is inaccurate, collect more of those cases, label, train and test again.</p>
+        <div class="slides one">
+          <figure class="slide"><a href="../assets/talks/driving/slides/s21.jpg"><img src="../assets/talks/driving/slides/s21.jpg" width="1260" height="680" loading="lazy" alt="Slide 21 of the lecture: The data engine"></a><figcaption>The data engine. <span>Karpathy's talk, 2019</span></figcaption></figure>
+        </div>
+        <p class="prose">The car sees with three kinds of sensor.</p>
+        <div class="slides three">
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/cameras.mp4" poster="../assets/talks/driving/clips/cameras.jpg" muted loop playsinline preload="none" aria-label="Cameras"></video><figcaption>Cameras. <span>Waymo Driver, perception handbook</span></figcaption></figure>
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/radar.mp4" poster="../assets/talks/driving/clips/radar.jpg" muted loop playsinline preload="none" aria-label="Radar"></video><figcaption>Radar. <span>Waymo Driver, perception handbook</span></figcaption></figure>
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/lidar.mp4" poster="../assets/talks/driving/clips/lidar.jpg" muted loop playsinline preload="none" aria-label="Lidar"></video><figcaption>Lidar. <span>Waymo Driver, perception handbook</span></figcaption></figure>
+        </div>
+        <p class="prose">No single sensor is enough. Cameras have less accuracy along the direction of travel, radar has less accuracy sideways, and fusing them increases accuracy. Some stacks use many cameras and nothing else.</p>
+        <div class="slides two">
+          <figure class="slide"><a href="../assets/talks/driving/slides/s25.jpg"><img src="../assets/talks/driving/slides/s25.jpg" width="1260" height="680" loading="lazy" alt="Slide 25 of the lecture: Sensor fusion, and the vision-only alternative"></a><figcaption>Sensor fusion, and the vision-only alternative. <span>Waymo Driver, perception handbook; Karpathy's talk</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s26.jpg"><img src="../assets/talks/driving/slides/s26.jpg" width="1260" height="680" loading="lazy" alt="Slide 26 of the lecture: One fusion architecture, sensor by sensor"></a><figcaption>One fusion architecture, sensor by sensor. <span>Illuri Sandeep, Medium</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="loc-h">
+      <div class="wrap">
+        <h2 id="loc-h">Localization and scene representation</h2>
+        <p class="prose">The car places itself on a map and builds a representation of the scene in which it can plan. An HD map is optional, and is used for the higher-level features.</p>
+        <div class="slides two">
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/fusion-localization.mp4" poster="../assets/talks/driving/clips/fusion-localization.jpg" muted loop playsinline preload="none" aria-label="Fused objects placed on the map"></video><figcaption>Fused objects placed on the map. <span>Waymax</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s30.jpg"><img src="../assets/talks/driving/slides/s30.jpg" width="1260" height="680" loading="lazy" alt="Slide 30 of the lecture: The scene as the car holds it"></a><figcaption>The scene as the car holds it.</figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s31.jpg"><img src="../assets/talks/driving/slides/s31.jpg" width="1260" height="680" loading="lazy" alt="Slide 31 of the lecture: Sensor view plus HD map"></a><figcaption>Sensor view plus HD map.</figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s32.jpg"><img src="../assets/talks/driving/slides/s32.jpg" width="1260" height="680" loading="lazy" alt="Slide 32 of the lecture: An occupancy map of the scene"></a><figcaption>An occupancy map of the scene. <span>Elluswamy's talk, CVPR 2023, Tesla</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="pred-h">
+      <div class="wrap">
+        <h2 id="pred-h">Prediction</h2>
+        <p class="prose">Everything that moves gets a forecast: where it is likely to be over the next few seconds.</p>
+        <div class="slides two">
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/prediction-b.mp4" poster="../assets/talks/driving/clips/prediction-b.jpg" muted loop playsinline preload="none" aria-label="Predicted paths of the vehicles around the car"></video><figcaption>Predicted paths of the vehicles around the car. <span>Nvidia Drive Labs</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s35.jpg"><img src="../assets/talks/driving/slides/s35.jpg" width="1260" height="680" loading="lazy" alt="Slide 35 of the lecture: Predictions drawn into the scene"></a><figcaption>Predictions drawn into the scene. <span>dailymail.co.uk</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="plan-h">
+      <div class="wrap">
+        <h2 id="plan-h">Planning and decision making</h2>
+        <p class="prose">The planner chooses a manoeuvre, sideways and lengthways.</p>
+        <div class="pair tree">
+          <div class="way">
+            <h3>Sideways</h3>
+            <ul class="chips-list">
+              <li><span>Going straight</span></li>
+              <li><span>Changing lane</span><i>left</i><i>right</i></li>
+              <li><span>Turning</span><i>left</i><i>right</i></li>
+              <li><span>Swerving</span><i>left</i><i>right</i></li>
+            </ul>
+          </div>
+          <div class="way">
+            <h3>Lengthways</h3>
+            <ul class="chips-list">
+              <li><span>Driving forward</span><i>braking</i><i>cruising</i><i>accelerating</i></li>
+              <li><span>Standing still</span></li>
+              <li><span>Reversing</span><i>braking</i><i>cruising</i><i>accelerating</i></li>
+            </ul>
+          </div>
+        </div>
+        <p class="tree-note">The main planner picks one manoeuvre from each list. Beneath it a reflex layer, collision prevention and emergency braking, holds the safety bounds whatever the planner decides.</p>
+        <p class="prose">Then it has to find a path. These four slides are the example I use. The rose areas are occupancy: the cells that cannot be driven on. Within the drivable area, the mission plan narrows down where to drive. Then the car navigates by the trajectories of the other actors.</p>
+        <figure class="stage fig-panel" id="frames">
+          <div class="stage-pic"><img id="frame-img" src="../assets/talks/driving/plan-1-grid.jpg" width="960" height="540" alt="A road junction seen from above on a grid: cells off the road are filled purple, a red car and three blue cars sit on the free cells."></div>
+          <div class="fig-pills" role="group" aria-label="The four frames">
+            <button type="button" aria-pressed="true" data-i="0"><b>1</b>Space</button>
+            <button type="button" aria-pressed="false" data-i="1"><b>2</b>Mission</button>
+            <button type="button" aria-pressed="false" data-i="2"><b>3</b>Others</button>
+            <button type="button" aria-pressed="false" data-i="3"><b>4</b>Trajectory</button>
+          </div>
+          <div class="step-note" aria-live="polite">
+            <h3 id="frame-q">Define the planning space</h3>
+            <p id="frame-p">The rose areas are occupancy: the cells that cannot be driven on. What is left is the drivable area.</p>
+          </div>
+        </figure>
+        <div class="slides two">
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/planning.mp4" poster="../assets/talks/driving/clips/planning.jpg" muted loop playsinline preload="none" aria-label="A planner at work in simulation"></video><figcaption>A planner at work in simulation. <span>Realtime Robotics</span></figcaption></figure>
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/localization-planning.mp4" poster="../assets/talks/driving/clips/localization-planning.jpg" muted loop playsinline preload="none" aria-label="Localization and planning together"></video><figcaption>Localization and planning together.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="two-h">
+      <div class="wrap">
+        <h2 id="two-h">Modular and end-to-end</h2>
+        <p class="prose">The five steps can be five separate systems, or one network trained from sensors to controls.</p>
+        <div class="pair">
+          <div class="way">
+            <svg viewBox="0 0 560 150" role="img" aria-label="Five boxes in a row joined by arrows: perception, localization, prediction, planning, control.">
+              <g fill="#16211e"><rect x="16" y="55" width="92" height="40"/><rect x="124" y="55" width="92" height="40"/><rect x="232" y="55" width="92" height="40"/><rect x="340" y="55" width="92" height="40"/><rect x="448" y="55" width="92" height="40"/></g>
+              <g fill="#f4f6f3" text-anchor="middle" style="font-size:13px"><text class="inv" x="62" y="80">Perceive</text><text class="inv" x="170" y="80">Localize</text><text class="inv" x="278" y="80">Predict</text><text class="inv" x="386" y="80">Plan</text><text class="inv" x="494" y="80">Control</text></g>
+              <g stroke="#16211e" stroke-width="1.5"><path d="M108 75h16"/><path d="M216 75h16"/><path d="M324 75h16"/><path d="M432 75h16"/></g>
+            </svg>
+            <h3>Modular</h3>
+            <ul>
+              <li><b>For</b><span>Rules for a place and its laws can be written in.</span></li>
+              <li><b>For</b><span>Teams can work on one stage each, and behaviour is predictable and easy to debug.</span></li>
+              <li><b>Against</b><span>Rules run out, and an error in one stage cascades into the next, often ending in a hand-over to the driver.</span></li>
+            </ul>
+          </div>
+          <div class="way">
+            <svg viewBox="0 0 560 150" role="img" aria-label="Sensor data and a map feed one large box, the end-to-end network, which outputs controls.">
+              <rect x="16" y="34" width="110" height="34" fill="#e9ede8" stroke="#16211e"/><rect x="16" y="84" width="110" height="34" fill="#e9ede8" stroke="#16211e"/>
+              <text x="71" y="56" text-anchor="middle" style="font-size:13px">Sensor data</text><text x="71" y="106" text-anchor="middle" style="font-size:13px">Map</text>
+              <rect x="170" y="24" width="250" height="104" fill="#16211e"/><text class="inv" x="295" y="81" text-anchor="middle" style="font-size:14px">End-to-end network</text>
+              <rect x="454" y="59" width="92" height="34" fill="#e9ede8" stroke="#16211e"/><text x="500" y="81" text-anchor="middle" style="font-size:13px">Controls</text>
+              <g stroke="#16211e" stroke-width="1.5" fill="none"><path d="M126 51l44 14M126 101l44-14M420 76h34"/></g>
+            </svg>
+            <h3>End-to-end</h3>
+            <ul>
+              <li><b>For</b><span>Easier to implement and get onto the road.</span></li>
+              <li><b>For</b><span>Very little computation.</span></li>
+              <li><b>Against</b><span>Hard to debug, can be unpredictable, and a new rule cannot simply be added.</span></li>
+            </ul>
+          </div>
+        <div class="slides two">
+          <figure class="slide"><a href="../assets/talks/driving/slides/s51.jpg"><img src="../assets/talks/driving/slides/s51.jpg" width="1260" height="680" loading="lazy" alt="Slide 51 of the lecture: End-to-end with interpretable outputs"></a><figcaption>End-to-end with interpretable outputs. <span>Wayve</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s52.jpg"><img src="../assets/talks/driving/slides/s52.jpg" width="1260" height="680" loading="lazy" alt="Slide 52 of the lecture: An end-to-end variational model"></a><figcaption>An end-to-end variational model. <span>Amini et al., ICRA 2019</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="safe-h">
+      <div class="wrap">
+        <h2 id="safe-h">Safety and simulation</h2>
+        <p class="prose">Real roads cannot supply enough miles, or enough near-accidents, to prove a car is safe. Millions of cars of a model are driven every day, so the system has to be right almost every time.</p>
+        <div class="nums">
+          <div><b>11 billion miles</b><p>What RAND estimates a fleet must drive to show it is 20% better than human drivers.</p></div>
+          <div><b>518 years</b><p>How long that takes 100 cars driving day and night at 25 miles per hour, by the same estimate.</p></div>
+          <div><b>Adversarial scenarios</b><p>So simulators generate the rare cases on purpose: other agents are steered until they cause an accident, and the planner is improved against them.</p></div>
+        </div>
+        <div class="slides two">
+          <figure class="slide"><a href="../assets/talks/driving/slides/s55.jpg"><img src="../assets/talks/driving/slides/s55.jpg" width="1260" height="680" loading="lazy" alt="Slide 55 of the lecture: Real miles against simulated miles"></a><figcaption>Real miles against simulated miles. <span>Waymo</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s57.jpg"><img src="../assets/talks/driving/slides/s57.jpg" width="1260" height="680" loading="lazy" alt="Slide 57 of the lecture: A simulator with every sensor view"></a><figcaption>A simulator with every sensor view. <span>Nvidia DriveSim</span></figcaption></figure>
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/simulation.mp4" poster="../assets/talks/driving/clips/simulation.jpg" muted loop playsinline preload="none" aria-label="One scenario, many variations"></video><figcaption>One scenario, many variations. <span>Nvidia, Foretellix</span></figcaption></figure>
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/scenarios.mp4" poster="../assets/talks/driving/clips/scenarios.jpg" muted loop playsinline preload="none" aria-label="Scenario variants generated from one specification"></video><figcaption>Scenario variants generated from one specification. <span>Nvidia, Foretellix</span></figcaption></figure>
+        </div>
+        <p class="prose">Rare cases are generated on purpose as adversarial scenarios. Other agents are mutated until they challenge the system under test or cause an accident, and the planner is improved against them.</p>
+        <div class="slides two">
+          <figure class="slide"><a href="../assets/talks/driving/slides/s60.jpg"><img src="../assets/talks/driving/slides/s60.jpg" width="1260" height="680" loading="lazy" alt="Slide 60 of the lecture: STRIVE: adversarial and solution scenarios"></a><figcaption>STRIVE: adversarial and solution scenarios. <span>Nvidia STRIVE</span></figcaption></figure>
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/adversarial.mp4" poster="../assets/talks/driving/clips/adversarial.jpg" muted loop playsinline preload="none" aria-label="An adversarial agent in simulation"></video><figcaption>An adversarial agent in simulation. <span>Nvidia STRIVE</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s62.jpg"><img src="../assets/talks/driving/slides/s62.jpg" width="1260" height="680" loading="lazy" alt="Slide 62 of the lecture: Mutation testing: three generated accidents"></a><figcaption>Mutation testing: three generated accidents. <span>Nvidia STRIVE</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s63.jpg"><img src="../assets/talks/driving/slides/s63.jpg" width="1260" height="680" loading="lazy" alt="Slide 63 of the lecture: Where we are now: a level 4 driving system"></a><figcaption>Where we are now: a level 4 driving system. <span>Waymo</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="recording" aria-labelledby="recording-h">
+      <div class="wrap">
+        <h2 id="recording-h">Recording</h2>
+        <div class="film"><iframe src="https://www.youtube-nocookie.com/embed/lkFTjTieIGk" title="Recording of the lecture, part 2" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        <p class="film-note">Part 2 of the lecture at IIT Roorkee. <a href="https://www.youtube.com/watch?v=lkFTjTieIGk">Open on YouTube</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap row">
+      <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
+      <div><b>Site</b><ul><li><a href="../work.html">Work</a></li><li><a href="../research.html">Research</a></li><li><a href="../writing.html">Writing</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="../dresden.html">TU Dresden projects</a></li><li><a href="https://nirajkamalk.com/">Architecture archive</a></li><li><a href="../system.html">Design system</a></li></ul></div>
+      <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="../resume.html">Resume</a></li></ul></div>
+    </div>
+  </footer>
+</div>
+
+<script type="module" src="../assets/talks/driving/scene3d.js"></script>
+<script>
+(function () {
+  'use strict';
+  var steps = [["What is around me?", "Cameras, radar and lidar each see part of the scene. Cameras are weaker at judging distance ahead, radar at judging position sideways. Fusing them gives one set of objects."], ["Where am I, and where can I not go?", "The car places itself on a map and turns the scene into an occupancy grid. The rose cells are occupied: it cannot drive there."], ["What will the others do?", "Each of the other cars gets a predicted trajectory, coloured from now, in light blue, to later, in purple."], ["Where should I drive?", "Inside the drivable cells, the mission plan narrows down where to drive: the light blue corridor. Then the car plans its own path around where the others will be."], ["How do I do it?", "Steering, throttle and brake follow the planned path, corrected many times a second."]];
+  var stage = document.getElementById('stage');
+  var tabs = Array.prototype.slice.call(stage.querySelectorAll('[role="tab"]'));
+  var note = document.getElementById('step-note');
+  function go(i, focus) {
+    i = (i + tabs.length) % tabs.length;
+    stage.setAttribute('data-step', i + 1);
+    tabs.forEach(function (t, k) {
+      t.setAttribute('aria-selected', k === i ? 'true' : 'false');
+      t.tabIndex = k === i ? 0 : -1;
+    });
+    document.getElementById('step-q').textContent = steps[i][0];
+    document.getElementById('step-p').textContent = steps[i][1];
+    note.setAttribute('aria-labelledby', tabs[i].id);
+    if (focus) tabs[i].focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { go(i, false); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { go(i + 1, true); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { go(i - 1, true); e.preventDefault(); }
+    });
+  });
+  var frames = [
+    ['plan-1-grid.jpg', 'A road junction seen from above on a grid: cells off the road are filled purple, a red car and three blue cars sit on the free cells.', 'Define the planning space', 'The rose areas are occupancy: the cells that cannot be driven on. What is left is the drivable area.'],
+    ['plan-2-mission.jpg', 'The same junction with a light blue band covering the road the car should follow.', 'Mission plan, after localization', 'Within the drivable area, the mission plan narrows down where to drive: the light blue corridor.'],
+    ['plan-3-local.jpg', 'The junction with coloured paths drawn ahead of the blue cars, shaded by time step.', 'Local plan, after prediction', 'Each of the other cars gets a predicted path. The colour runs from now, in light blue, to later, in purple.'],
+    ['plan-4-optimised.jpg', 'The junction with a path for the red car added, bending between the predicted paths of the others.', 'Optimise the trajectory for safety', 'The red car navigates by the trajectories of the other actors: its path stays clear of where they will be, when they will be there.']
+  ];
+  var fbox = document.getElementById('frames');
+  if (fbox) {
+    var fb = Array.prototype.slice.call(fbox.querySelectorAll('button[data-i]'));
+    frames.forEach(function (f) { new Image().src = '../assets/talks/driving/' + f[0]; });
+    fb.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = frames[Number(b.getAttribute('data-i'))];
+        fb.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        var img = document.getElementById('frame-img');
+        img.src = '../assets/talks/driving/' + f[0]; img.alt = f[1];
+        document.getElementById('frame-q').textContent = f[2];
+        document.getElementById('frame-p').textContent = f[3];
+      });
+    });
+  }
+  var clips = Array.prototype.slice.call(document.querySelectorAll('.clip video'));
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !('IntersectionObserver' in window)) {
+    clips.forEach(function (v) { v.controls = true; });
+  } else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.play().catch(function () {}); } else { e.target.pause(); } });
+    }, { threshold: 0.4 });
+    clips.forEach(function (v) { io.observe(v); });
+  }
+  // driving-talk.html#s4 opens on the fourth step, so a step can be linked
+  var m = /^#s([1-5])$/.exec(location.hash);
+  if (m) go(Number(m[1]) - 1, false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How a transformer works · Niraj Kamal Karunanidhi</title>
+  <meta name="description" content="One attention block worked by hand with small numbers, then attention and the MLP stacked into a model, the difference between encoder and decoder, and prefill and decode with the key and value cache.">
+  <link rel="stylesheet" href="../assets/system.css">
+  <link rel="stylesheet" href="../assets/figure.css">
+  <style>
+    .head { position: relative; z-index: 1; padding: var(--s8) var(--cell) var(--s6); }
+    .head .kind { font-size: var(--t-meta); font-weight: 500; color: var(--accent); margin-bottom: var(--s3); }
+    .head h1 { max-width: 16ch; }
+    .head .lead { margin-top: var(--s5); max-width: 48ch; }
+    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); margin: var(--s6) 0 0; font-size: var(--t-meta); }
+    .facts div { border-top: 1px solid var(--line-strong); padding-top: var(--s3); padding-right: var(--s4); }
+    .facts dt { color: var(--ink-3); font-size: var(--t-small); }
+    .facts dd { margin: var(--s1) 0 0; }
+    .facts .m, .prose .m, .step-note .m, .sources .m { font-family: var(--mono); font-size: 0.92em; white-space: nowrap; }
+
+    .sec { position: relative; z-index: 1; padding: var(--s7) 0; border-top: 1px solid var(--line); }
+    .sec h2 { padding-inline: var(--cell); font-size: var(--t-section); letter-spacing: -0.025em; }
+    .sec h3 { margin: var(--s7) var(--cell) 0; font-size: var(--t-h2); line-height: 1.15; }
+    .sec h2 + h3 { margin-top: var(--s5); }
+    .prose { margin: var(--s5) var(--cell) 0; max-width: 62ch; font-size: 1.0625rem; line-height: 1.6; }
+    .sec h2 + .prose, .sec h3 + .prose { margin-top: var(--s4); }
+    .sec .draft-note { margin: var(--s4) var(--cell) 0; max-width: 70ch; }
+    .sources { margin: var(--s5) var(--cell) 0; padding: 0; list-style: none; columns: 2; column-gap: var(--s6); font-size: var(--t-meta); color: var(--ink-2); }
+    .sources li { padding-block: var(--s2); border-top: 1px solid var(--line); break-inside: avoid; }
+
+    /* Figures. Marks follow assets/figure.css: filled cells carry the weight, no outlines on
+       coloured marks, mono for numbers and shapes, a label at the thing it names.
+       A matrix is a block of filled cells with its number written in each cell.
+       A product sits at the corner of the two matrices that make it: the left one gives
+       the row, the one above gives the column. */
+    .stage { margin: var(--s5) 0 0; }
+    .fig-two { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); }
+    .fig-two > * + * { border-left: 1px solid var(--f-panel-line); }
+    .fig-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .fig-pair > * + * { border-left: 1px solid var(--f-panel-line); }
+    .sheet-wrap { container-type: inline-size; padding: var(--s4); min-width: 0; }
+    .sheet-wrap + .sheet-wrap { padding-top: 0; }
+    .sheet-wrap > h3, .part > h3 { margin: 0 0 var(--s3); font-size: var(--t-meta); font-weight: 600; color: var(--f-ink); }
+    .part { padding: var(--s4); min-width: 0; }
+
+    .sheet {
+      --lw: 44px; --umax: 40px;
+      --u: min(var(--umax), calc((100cqw - var(--lw)) / var(--cols)));
+      display: grid;
+      grid-template-columns: var(--lw) repeat(var(--cols), var(--u));
+      grid-auto-rows: var(--u);
+      font-family: var(--mono);
+      font-size: max(9px, calc(var(--u) * 0.33));
+      color: var(--f-ink);
+    }
+    .sheet.mini { --lw: 30px; --umax: 24px; }
+    .sheet.wide { --umax: 56px; }
+    .sheet.mini .lab.start { padding-top: 1px; }
+    .sheet.mini .lab.end { padding-bottom: 2px; }
+    .sheet.nolab { --lw: 0px; }
+
+    .r-x { --role: var(--f-cream); --role-s: #e6c35f; }
+    .r-w { --role: var(--f-box); --role-s: var(--f-divider); }
+    .r-q { --role: var(--f-g3); --role-s: var(--f-s3); }
+    .r-k { --role: var(--f-g4); --role-s: var(--f-s4); }
+    .r-v { --role: var(--f-g1); --role-s: var(--f-s1); }
+    .r-s { --role: var(--f-g2); --role-s: var(--f-s2); }
+    .r-o { --role: var(--f-g5); --role-s: var(--f-s5); }
+    .r-m { --role: var(--f-g6); --role-s: var(--f-s6); }
+
+    .c { display: grid; place-items: center; min-width: 0; margin: 0; padding: 0; border: 1px solid var(--f-panel); border-radius: 0; background: var(--role); color: var(--f-ink); font: inherit; line-height: 1; letter-spacing: -0.02em; }
+    button.c { cursor: pointer; }
+    button.c:focus-visible { outline: 2px solid var(--f-sel); outline-offset: -1px; position: relative; z-index: 1; }
+    .c.dense { font-size: max(9px, calc(var(--u) * 0.27)); letter-spacing: -0.04em; }
+    .c.on { background: var(--role-s); font-weight: 600; }
+    .c.pick { background: var(--role-s); font-weight: 700; box-shadow: inset 0 0 0 2px var(--f-ink); }
+    .c.faint { background: color-mix(in srgb, var(--role) 36%, #fff); color: var(--f-muted); }
+    .c.ghost { background: var(--f-card); color: transparent; }
+    .c.skip { background: var(--f-pill); color: transparent; }
+    .c.mask { background: var(--f-pill); color: var(--f-muted); }
+
+    .lab { align-self: center; font-size: 12px; line-height: 1.25; color: var(--f-muted); white-space: nowrap; }
+    .lab b { font-weight: 500; color: var(--f-ink); }
+    .lab.end { align-self: end; padding-bottom: 4px; }
+    .lab.start { align-self: start; padding-top: 5px; }
+    .lab.mid { justify-self: center; text-align: center; }
+    .rl { align-self: center; justify-self: end; padding-right: 6px; font-size: 12px; color: var(--f-muted); white-space: nowrap; }
+    .ch { align-self: end; justify-self: center; padding-bottom: 3px; font-size: 11px; color: var(--f-muted); white-space: nowrap; }
+    .rl.is-anchor, .ch.is-anchor { color: var(--f-ink); font-weight: 600; }
+    .rl.is-new { color: var(--f-ink); }
+    .op { align-self: end; justify-self: end; display: inline-flex; align-items: center; gap: 6px; margin: 0 6px 6px 0; padding: 3px 10px 3px 4px; border-radius: 999px; background: var(--f-pill); font-family: var(--font); font-size: 12px; font-weight: 500; color: var(--f-ink); white-space: nowrap; }
+    .op.below { align-self: start; justify-self: start; margin: 7px 0 0; }
+    .op.left { justify-self: start; }
+    .bdg { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--f-badge); color: #fff; font-family: var(--font); font-size: 11.5px; font-weight: 700; line-height: 1; }
+    .bdg.cell { align-self: center; justify-self: center; }
+    .arrow { align-self: center; justify-self: center; font-family: var(--font); font-size: 15px; color: var(--f-ink); }
+    .rule { align-self: center; height: 0; border-top: 1px solid var(--f-divider); }
+
+    /* the length of a row or a column: a hairline bracket with its count */
+    .dim { font-family: var(--mono); font-size: 11px; line-height: 1; color: var(--f-ink); white-space: nowrap; }
+    .dim.h { align-self: end; display: grid; justify-items: center; gap: 2px; margin: 0 1px 3px; }
+    .dim.h::after { content: ''; justify-self: stretch; height: 4px; border: 1px solid var(--f-hair); border-bottom: 0; }
+    .dim.v { align-self: stretch; justify-self: end; width: 4px; margin: 1px 3px 1px 0; border: 1px solid var(--f-hair); border-right: 0; }
+    .dimt { align-self: center; justify-self: end; padding-right: 10px; font-size: 11px; line-height: 1; color: var(--f-ink); white-space: nowrap; }
+    .dimt.sub { color: var(--f-muted); }
+    .sumc { align-self: center; justify-self: start; padding-left: 3px; font-size: 11px; color: var(--f-muted); white-space: nowrap; }
+    .sumc.on { color: var(--f-ink); font-weight: 600; }
+
+    /* play: steps through the pills of a figure */
+    .fig-pills button.play { min-width: 5.75rem; padding: 0 var(--s4) 0 var(--s3); border: 1px solid var(--f-ink); border-radius: 0; background: var(--f-panel); }
+    .fig-pills button.play i { flex: none; box-sizing: border-box; width: 10px; height: 12px; border-style: solid; border-color: transparent transparent transparent var(--f-ink); border-width: 6px 0 6px 10px; }
+    .fig-pills button.play.is-on i { border-color: var(--f-ink); border-width: 0 3px; }
+
+    /* a short boxed aside */
+    .why { margin: var(--s5) var(--cell) 0; max-width: 62ch; padding: var(--s4); border: 1px solid var(--line-strong); font-size: var(--t-meta); line-height: 1.55; color: var(--ink-2); }
+    .why b { display: block; margin-bottom: var(--s2); color: var(--ink, var(--f-ink)); font-weight: 600; }
+
+    .step-note { padding: var(--s5) var(--s4); background: var(--f-panel); min-width: 0; }
+    .step-note h3 { margin: 0; font-size: var(--t-h3); line-height: 1.2; }
+    .step-note p { margin-top: var(--s3); color: var(--ink-2); max-width: 52ch; }
+    .step-note .calc { font-family: var(--mono); font-size: var(--t-small); line-height: 1.7; color: var(--f-ink); overflow-wrap: anywhere; }
+    .step-note .calc b { font-weight: 600; }
+    .fig-two .step-note { min-height: 19rem; }
+    .fig-foot { border-top: 1px solid var(--f-panel-line); }
+
+    /* one layer, row by row; the bars are to scale: 5 rows for N, one cell per unit of width */
+    .layer { --m: 9px; display: grid; grid-template-columns: 14px auto minmax(0, 1fr); gap: var(--s2) var(--s3); align-items: center; margin: 0; padding: 0; list-style: none; font-size: var(--t-small); }
+    .layer .nm { display: flex; align-items: center; gap: var(--s2); color: var(--f-ink); white-space: nowrap; }
+    .layer .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); min-width: 0; }
+    .layer .bar code { font-family: var(--mono); font-size: 12px; color: var(--f-muted); white-space: nowrap; }
+    .tile { display: grid; grid-template-columns: repeat(var(--n), var(--m)); grid-auto-rows: var(--m); }
+    .tile i { border: 1px solid var(--f-panel); background: var(--role); }
+    .rail { grid-column: 1; align-self: stretch; margin-block: 14px; border: 1px solid var(--f-hair); border-right: 0; }
+
+    /* the whole model: the same two slabs, again and again */
+    .stack { margin: 0; padding: 0; list-style: none; display: grid; max-width: 30rem; font-size: var(--t-small); }
+    .stack li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; gap: var(--s3); align-items: center; margin-bottom: 3px; max-height: 7rem; overflow: hidden; transition: max-height 0.5s ease, opacity 0.4s ease, margin 0.5s ease; }
+    /* three views of the same stack. 0: the attention sheet, small. 1: the sheet folded into one box. 2: the box in the stack. */
+    .stack .hero { max-height: none; }
+    .stack:not([data-z="2"]) li:not(.hero) { max-height: 0; margin-bottom: 0; opacity: 0; }
+    .stack:not([data-z="2"]) .hero { grid-template-columns: minmax(0, 1fr); }
+    .stack:not([data-z="2"]) .hero .who, .stack:not([data-z="2"]) .hero > code { display: none; }
+    .stack .hero .slab { transition: padding 0.5s ease; }
+    .stack[data-z="0"] .hero .slab { padding: var(--s2); }
+    .stack[data-z="1"] .hero .slab { padding: var(--s6) var(--s4); }
+    .stack .slab-io { display: none; margin-top: var(--s2); font-family: var(--mono); font-size: 12px; font-weight: 400; }
+    .stack[data-z="1"] .slab-io { display: block; }
+    .fold { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.6s ease, opacity 0.4s ease; }
+    .fold-in { min-height: 0; overflow: hidden; }
+    .thumb-wrap { container-type: inline-size; margin-top: var(--s2); padding: var(--s2); background: var(--f-panel); transform: scale(0.35); transform-origin: 0 0; transition: transform 0.6s ease; }
+    .stack[data-z="0"] .fold { grid-template-rows: 1fr; opacity: 1; }
+    .stack[data-z="0"] .thumb-wrap { transform: none; }
+    .sheet.mini.thumb { --umax: 13px; }
+    .thumb .dim, .thumb .dimt { display: none; }
+    .thumb .lab { font-size: 9px; }
+    .thumb .bdg { width: 14px; height: 14px; font-size: 8.5px; }
+    .thumb .arrow { font-size: 11px; }
+    .zoom-note { margin-top: var(--s4); max-width: 30rem; min-height: 4.6em; font-size: var(--t-small); line-height: 1.5; color: var(--ink-2); }
+    @media (prefers-reduced-motion: reduce) {
+      .stack li, .stack .hero .slab, .fold, .thumb-wrap { transition: none; }
+    }
+    .stack .who { font-family: var(--mono); font-size: 12px; color: var(--f-muted); }
+    .stack .slab { padding: 9px var(--s3); background: var(--role); color: var(--f-ink); font-weight: 500; }
+    .stack .slab.thin { padding-block: 5px; font-weight: 400; }
+    .stack .slab.dots { background: var(--f-card); color: var(--f-muted); text-align: center; letter-spacing: 0.3em; }
+    .stack code { font-family: var(--mono); font-size: 12px; color: var(--f-muted); white-space: nowrap; }
+
+    /* next token: one bar per vocabulary entry */
+    .bars { display: grid; grid-template-columns: auto auto minmax(40px, 1fr) auto; gap: 6px var(--s3); align-items: center; margin: 0; font-size: var(--t-small); }
+    .bars span, .bars b { font-family: var(--mono); font-weight: 400; color: var(--f-muted); }
+    .bars .w { font-family: var(--font); color: var(--f-ink); }
+    .bars i { display: block; height: 14px; background: var(--f-g5); }
+    .bars .top { color: var(--f-ink); font-weight: 600; }
+    .bars i.top { background: var(--f-s5); }
+    .bars .hd { font-family: var(--font); font-size: 12px; color: var(--f-muted); }
+
+    @media (max-width: 860px) {
+      .head, .sec h2 { padding-inline: 0; }
+      .sec h3 { margin-inline: 0; }
+      .facts { grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s2); }
+      .prose { margin-inline: 0; }
+      .sec .draft-note { margin-inline: 0; }
+      .why { margin-inline: 0; }
+      .sources { margin-inline: 0; columns: 1; }
+      .fig-two, .fig-pair { grid-template-columns: 1fr; }
+      .fig-two > * + *, .fig-pair > * + * { border-left: 0; border-top: 1px solid var(--f-panel-line); }
+      .fig-two .step-note { min-height: 15rem; }
+    }
+
+    @media (max-width: 560px) {
+      .nav-id span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .sheet-wrap, .part { padding: var(--s3); }
+      .sheet { --lw: 36px; }
+      .sheet.mini { --lw: 22px; }
+      .lab { font-size: 11px; }
+      .rl { font-size: 11px; padding-right: 4px; }
+      .ch { font-size: 10px; }
+      .op { font-size: 11px; padding-right: 7px; margin: 0 4px 4px 0; }
+      .layer { --m: 5px; gap: var(--s2); }
+      .stack li { grid-template-columns: 4.2rem minmax(0, 1fr) auto; gap: var(--s2); }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f4f6f3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How a transformer works · Niraj Kamal Karunanidhi">
+  <meta property="og:description" content="One attention block worked by hand with small numbers, then attention and the MLP stacked into a model, the difference between encoder and decoder, and prefill and decode with the key and value cache.">
+</head>
+<body>
+<div class="page">
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-id" href="../index.html" aria-label="Niraj Kamal Karunanidhi, home">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>
+        <span>Niraj Kamal Karunanidhi</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../work.html">Work</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../writing.html" aria-current="page">Writing</a></li>
+        <li><a href="../resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="head head--fig">
+        <div class="head-text">
+        <p class="kind">Visual explainer</p>
+        <h1>How a transformer works</h1>
+        <p class="lead">One attention block worked by hand, then the model built from it: a sandwich of attention and MLP, the difference between encoder and decoder, and the prefill and decode stages.</p>
+        </div>
+        <figure class="head-fig"><a href="#s1-h"><!--cover:transformers--><svg viewBox="0 0 480 300" role="img" aria-label="A lower-triangular table of attention weights with its last row solid, beside a stack of layers that alternates attention and MLP."><text x="36" y="72" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#222222" text-anchor="start">attention, N &#215; N</text><rect x="36.0" y="86.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="1.00"/><rect x="66.0" y="86.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="96.0" y="86.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="126.0" y="86.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="156.0" y="86.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="36.0" y="116.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.55"/><rect x="66.0" y="116.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.90"/><rect x="96.0" y="116.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="126.0" y="116.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="156.0" y="116.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="36.0" y="146.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.30"/><rect x="66.0" y="146.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.85"/><rect x="96.0" y="146.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.50"/><rect x="126.0" y="146.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="156.0" y="146.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="36.0" y="176.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.60"/><rect x="66.0" y="176.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.25"/><rect x="96.0" y="176.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.90"/><rect x="126.0" y="176.0" width="26.0" height="26.0" fill="#a9b6f9" fill-opacity="0.40"/><rect x="156.0" y="176.0" width="26.0" height="26.0" fill="#ececE6"/><rect x="36.0" y="206.0" width="26.0" height="26.0" fill="#4f8ff0" fill-opacity="0.35"/><rect x="66.0" y="206.0" width="26.0" height="26.0" fill="#4f8ff0" fill-opacity="0.50"/><rect x="96.0" y="206.0" width="26.0" height="26.0" fill="#4f8ff0" fill-opacity="1.00"/><rect x="126.0" y="206.0" width="26.0" height="26.0" fill="#4f8ff0" fill-opacity="0.45"/><rect x="156.0" y="206.0" width="26.0" height="26.0" fill="#4f8ff0" fill-opacity="0.70"/><text x="36" y="256" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#6b6b6b" text-anchor="start">last row: the next token</text><text x="300" y="48" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#222222" text-anchor="start">layers</text><rect x="300.0" y="62.0" width="132.0" height="26.0" fill="#a9b6f9"/><text x="310" y="80" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#222222" text-anchor="start">attention</text><rect x="300.0" y="94.0" width="132.0" height="26.0" fill="#ffd0a1"/><text x="310" y="112" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#222222" text-anchor="start">MLP</text><rect x="300.0" y="126.0" width="132.0" height="26.0" fill="#a9b6f9"/><text x="310" y="144" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#222222" text-anchor="start">attention</text><rect x="300.0" y="158.0" width="132.0" height="26.0" fill="#ffd0a1"/><text x="310" y="176" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#222222" text-anchor="start">MLP</text><rect x="300.0" y="190.0" width="132.0" height="26.0" fill="#a9b6f9"/><text x="310" y="208" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#222222" text-anchor="start">attention</text><rect x="300.0" y="222.0" width="132.0" height="26.0" fill="#ffd0a1"/><text x="310" y="240" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" fill="#222222" text-anchor="start">MLP</text><circle cx="356" cy="262" r="1.8" fill="#6b6b6b"/><circle cx="366" cy="262" r="1.8" fill="#6b6b6b"/><circle cx="376" cy="262" r="1.8" fill="#6b6b6b"/><path d="M194 219 H288" fill="none" stroke="#666666" stroke-width="0.8"/></svg><!--/cover--></a></figure>
+        <dl class="facts">
+          <div><dt>The sentence</dt><dd>fold the map in half</dd></div>
+          <div><dt>The token to follow</dt><dd>map, the third of five</dd></div>
+          <div><dt>Sizes</dt><dd><span class="m">N = 5</span> tokens, each <span class="m">dt = 6</span> wide. Queries, keys and values are <span class="m">dk = dv = 4</span> wide.</dd></div>
+          <div><dt>The numbers</dt><dd>Generated from a fixed seed and kept small, so that every product can be checked by hand.</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <!-- 1. Attention -->
+    <section class="sec" aria-labelledby="s1-h">
+      <div class="wrap">
+        <h2 id="s1-h">Attention</h2>
+        <p class="prose">A sentence goes in as a table. Each of the <span class="m">N</span> tokens is one row, <span class="m">dt</span> numbers wide.</p>
+        <p class="prose">Attention lets every token read the others. It does this with five matrix products, and each product is a row of one table against a column of another. The whole operation is repeated dot products.</p>
+        <p class="prose">The block is shown below on one sheet. Each product sits at the corner of the two tables that make it. A row and a column can be multiplied because they have the same length.</p>
+        <figure class="stage fig-panel" id="fig-map">
+          <div class="sheet-wrap" id="map-sheet" role="img" aria-label="The attention block on one sheet. Top band: the token table, 5 by 6, is multiplied by three weight tables, each 6 by 4, to give queries, keys and values, each 5 by 4. A token row and a weight column are both 6 long. Middle band: queries times the keys turned on their side gives a 5 by 5 table of scores; a query row and a key column are both 4 long. The scores are divided by the square root of dk, then a softmax along each row turns them into weights, and each row adds to 1. Bottom band: the weights times the values give the output, 5 by 4; a weight row and a value column are both 5 long."></div>
+          <figcaption class="fig-legend"><span><i style="background:var(--f-cream)"></i>tokens</span><span><i style="background:var(--f-box)"></i>learned weights</span><span><i style="background:var(--f-g3)"></i>queries Q</span><span><i style="background:var(--f-g4)"></i>keys K</span><span><i style="background:var(--f-g1)"></i>values V</span><span><i style="background:var(--f-g2)"></i>scores, then attention weights</span><span><i style="background:var(--f-g5)"></i>output</span><span>the row of map is solid</span><span>bracket: the length of a row or a column</span></figcaption>
+        </figure>
+
+        <h3 id="q-h">How one query is made</h3>
+        <p class="prose">Product 1, slowly. One token row meets one column of the Q weights: multiply entry by entry, then add. That is one number of the token's query. Four columns give four numbers, then the next token.</p>
+        <figure class="stage fig-panel" id="fig-q">
+          <div class="fig-two">
+            <div class="sheet-wrap" id="q-sheet"></div>
+            <div class="step-note" aria-live="polite">
+              <h3 id="q-t"></h3>
+              <div class="sheet-wrap" id="q-pairs" role="img" style="padding: 0; margin-top: var(--s4)"></div>
+              <p id="q-p"></p>
+              <p>Each column of the Q weights is one thing to look for in a token. A trained model learns the columns. Here they are random.</p>
+            </div>
+          </div>
+          <div class="fig-pills" role="group" aria-label="Token" id="q-pills">
+            <button type="button" aria-pressed="true" data-q="0"><b>1</b>fold</button>
+            <button type="button" aria-pressed="false" data-q="1"><b>2</b>the</button>
+            <button type="button" aria-pressed="false" data-q="2"><b>3</b>map</button>
+            <button type="button" aria-pressed="false" data-q="3"><b>4</b>in</button>
+            <button type="button" aria-pressed="false" data-q="4"><b>5</b>half</button>
+          </div>
+          <figcaption class="fig-legend"><span><i style="background:#e6c35f"></i>the token row</span><span><i style="background:var(--f-divider)"></i>the column of Q weights</span><span><i style="background:var(--f-g3)"></i>products, and queries made so far</span><span><i style="background:var(--f-s3); box-shadow: inset 0 0 0 2px var(--f-ink)"></i>the entry being made</span><span><i style="background:var(--f-card)"></i>not made yet</span><span>bracket: the length of a row or a column</span></figcaption>
+        </figure>
+
+        <h3 id="hand-h">The same block with numbers</h3>
+        <p class="prose">The same block is shown below with the numbers written in, in six steps. In each step, pick a cell of the result to see the row and the column it came from.</p>
+        <figure class="stage fig-panel" id="fig-hand">
+          <div class="fig-two">
+            <div class="sheet-wrap" id="hand-sheet"></div>
+            <div class="step-note" aria-live="polite">
+              <h3 id="hand-t"></h3>
+              <p class="calc" id="hand-calc"></p>
+              <p id="hand-p"></p>
+            </div>
+          </div>
+          <div class="fig-pills" role="group" aria-label="Step" id="hand-pills">
+            <button type="button" aria-pressed="true" data-s="0"><b>1</b>Queries</button>
+            <button type="button" aria-pressed="false" data-s="1"><b>2</b>Keys</button>
+            <button type="button" aria-pressed="false" data-s="2"><b>3</b>Values</button>
+            <button type="button" aria-pressed="false" data-s="3"><b>4</b>Scores</button>
+            <button type="button" aria-pressed="false" data-s="4"><b>5</b>Scale, softmax</button>
+            <button type="button" aria-pressed="false" data-s="5"><b>6</b>Output</button>
+          </div>
+          <figcaption class="fig-legend"><span><i style="background:var(--f-cream)"></i>tokens</span><span><i style="background:var(--f-box)"></i>learned weights</span><span><i style="background:var(--f-g3)"></i>Q</span><span><i style="background:var(--f-g4)"></i>K</span><span><i style="background:var(--f-g1)"></i>V</span><span><i style="background:var(--f-g2)"></i>scores and weights</span><span><i style="background:var(--f-g5)"></i>output</span><span><i style="background:var(--f-s5); box-shadow: inset 0 0 0 2px var(--f-ink)"></i>the cell picked; its row and column are solid</span><span>bracket: the length of a row or a column</span></figcaption>
+        </figure>
+        <p class="prose">Read the row of map in step 5. Those five weights say how much of each token's value goes into the new row for map. They add up to 1.</p>
+        <aside class="why" aria-label="Why the scores are scaled and the softmax runs by row">
+          <b>Scaling by √dk, and the softmax by row</b>
+          A score is a sum of <span class="m">dk</span> products, so scores get larger as <span class="m">dk</span> grows. Large scores saturate the softmax: one weight goes to almost 1 and the gradients become very small. Dividing by <span class="m">√dk</span> keeps their spread about the same for any <span class="m">dk</span>. The softmax runs along each row because a row belongs to one token, which shares its attention out over the tokens it reads.
+        </aside>
+        <p class="prose">Real models run several of these side by side. Each one is called a head and has its own three weight tables. Their outputs are joined. One head is shown here.</p>
+      </div>
+    </section>
+
+    <!-- 2. Layer and stack -->
+    <section class="sec" aria-labelledby="s2-h">
+      <div class="wrap">
+        <h2 id="s2-h">Attention and MLP layers</h2>
+        <p class="prose">The output of attention is routed into a small neural network, an MLP. It works on each token's row separately: it widens the row, usually to four times the width, applies a nonlinearity, and narrows it back.</p>
+        <p class="prose">Tokens exchange information only in the attention step.</p>
+        <p class="prose">Both steps add their result to what came in, so the table keeps its shape: <span class="m">[N, dt]</span> in, <span class="m">[N, dt]</span> out. That pair is one layer. A model repeats this layer as a sandwich: attention, MLP, attention, MLP, up to the last layer.</p>
+        <p class="prose">The figure carries on from the attention sheet: the sheet, then the sheet folded into one box, then the box in the stack.</p>
+        <figure class="stage fig-panel" id="fig-layer">
+          <div class="fig-pair">
+            <div class="part">
+              <h3>One layer</h3>
+              <ol class="layer" id="layer" aria-label="One layer, step by step, with the shape of the table after each step"></ol>
+            </div>
+            <div class="part">
+              <h3>The model</h3>
+              <ol class="stack" id="stack" data-z="2" aria-label="The model as a stack of layers">
+                <li><span class="who">in</span><span class="slab thin r-x">tokens</span><code>[N, dt]</code></li>
+                <li class="hero"><span class="who">layer 1</span><div class="slab r-o">attention<span class="slab-io">[N, dt] in, [N, dt] out</span><div class="fold" aria-hidden="true"><div class="fold-in"><div class="thumb-wrap" id="zoom-sheet"></div></div></div></div><code>[N, dt]</code></li>
+                <li><span class="who"></span><span class="slab r-m">MLP</span><code>[N, dt]</code></li>
+                <li><span class="who">layer 2</span><span class="slab r-o">attention</span><code>[N, dt]</code></li>
+                <li><span class="who"></span><span class="slab r-m">MLP</span><code>[N, dt]</code></li>
+                <li><span class="who"></span><span class="slab thin dots" aria-label="more layers">···</span><code></code></li>
+                <li><span class="who">last layer</span><span class="slab r-o">attention</span><code>[N, dt]</code></li>
+                <li><span class="who"></span><span class="slab r-m">MLP</span><code>[N, dt]</code></li>
+                <li><span class="who">out</span><span class="slab thin r-w">norm, then one score per vocabulary entry</span><code>[N, vocab]</code></li>
+              </ol>
+              <p class="zoom-note" id="zoom-note" aria-live="polite">Zoomed out. The attention box alternates with an MLP box, layer after layer, up to the last layer.</p>
+            </div>
+          </div>
+          <div class="fig-pills" role="group" aria-label="View" id="layer-pills">
+            <button type="button" aria-pressed="false" data-z="0"><b>1</b>The sheet</button>
+            <button type="button" aria-pressed="false" data-z="1"><b>2</b>One box</button>
+            <button type="button" aria-pressed="true" data-z="2"><b>3</b>The stack</button>
+          </div>
+          <figcaption class="fig-legend"><span><i style="background:var(--f-cream)"></i>the table of tokens</span><span><i style="background:var(--f-g5)"></i>attention</span><span><i style="background:var(--f-g6)"></i>MLP</span><span><i style="background:var(--f-box)"></i>norm and learned weights</span><span>brackets: the two additions</span><span>bars are to scale, values are not shown</span></figcaption>
+        </figure>
+        <p class="prose">This is the pre-norm layout: normalise, do the step, add. The original design from 2017 is post-norm: do the step, add, then normalise.</p>
+      </div>
+    </section>
+
+    <!-- 3. Encoder and decoder -->
+    <section class="sec" aria-labelledby="s3-h">
+      <div class="wrap">
+        <h2 id="s3-h">Encoder and decoder</h2>
+        <p class="prose">The layers are the same in both. They differ in which scores are allowed.</p>
+        <p class="prose">In an encoder every token reads every token, in both directions. In a decoder a token may only read itself and the tokens before it. The scores for later tokens are replaced with −∞ before the softmax, so they get a weight of exactly 0 and the row still adds up to 1.</p>
+        <p class="prose">Switch between the two to compare the row of map.</p>
+        <figure class="stage fig-panel" id="fig-mask">
+          <div class="fig-two">
+            <div class="sheet-wrap" id="mask-sheet"></div>
+            <div class="step-note" aria-live="polite">
+              <h3 id="mask-t"></h3>
+              <p class="calc" id="mask-calc"></p>
+              <p id="mask-p"></p>
+            </div>
+          </div>
+          <div class="fig-pills" role="group" aria-label="Kind of block" id="mask-pills">
+            <button type="button" aria-pressed="true" data-m="0"><b>1</b>Encoder</button>
+            <button type="button" aria-pressed="false" data-m="1"><b>2</b>Decoder</button>
+          </div>
+          <figcaption class="fig-legend"><span><i style="background:var(--f-g2)"></i>scaled scores, then weights</span><span><i style="background:var(--f-s2)"></i>the row picked</span><span><i style="background:var(--f-pill)"></i>masked: a later token</span></figcaption>
+        </figure>
+
+        <h3 id="last-h">The decoder reads one row</h3>
+        <p class="prose">A decoder writes one token at a time. To choose the next token it needs a single row of the final table: the row of the last token. Here that is half.</p>
+        <p class="prose">That row is multiplied by one more weight table, which gives a score for every entry in the vocabulary. A softmax turns the scores into probabilities.</p>
+        <figure class="stage fig-panel" id="fig-last">
+          <div class="fig-pair">
+            <div class="sheet-wrap" id="last-sheet" role="img"></div>
+            <div class="part">
+              <h3>Next token</h3>
+              <div class="bars" id="bars"></div>
+            </div>
+          </div>
+          <figcaption class="fig-legend"><span><i style="background:var(--f-s5)"></i>the row that is read</span><span><i style="background:color-mix(in srgb, var(--f-g5) 36%, #fff)"></i>rows not needed for this step</span><span><i style="background:var(--f-g5)"></i>probability</span><span>6 vocabulary entries shown</span></figcaption>
+        </figure>
+        <p class="prose">In training, every row is used at once and each row predicts the token that follows it. Because of the mask, no row has read the token it has to predict.</p>
+      </div>
+    </section>
+
+    <!-- 4. Prefill and decode -->
+    <section class="sec" aria-labelledby="s4-h">
+      <div class="wrap">
+        <h2 id="s4-h">Prefill and decode</h2>
+        <p class="prose">Generation has two stages. In prefill the whole prompt goes through in one pass. Every query meets every key it is allowed to see: for five tokens, 15 dot products in this one head.</p>
+        <p class="prose">Then the model decodes, one token per step. Because of the mask, the keys and values of earlier tokens do not change, so they are kept. This is the key and value cache (KV cache).</p>
+        <p class="prose">Each new token brings one query, one key and one value. Its query meets the keys in the cache, which is one new row of dot products. The rows above it are not computed again.</p>
+        <figure class="stage fig-panel" id="fig-cache">
+          <div class="fig-pair">
+            <div class="part"><h3>One query, and the key and value cache</h3><div class="sheet-wrap" id="cache-sheet" style="padding: 0"></div></div>
+            <div class="part"><h3>One row of dot products per token</h3><div class="sheet-wrap" id="tri-sheet" style="padding: 0"></div></div>
+          </div>
+          <div class="step-note fig-foot" aria-live="polite" style="min-height: 9.5rem">
+            <h3 id="cache-t"></h3>
+            <p class="calc" id="cache-calc"></p>
+            <p id="cache-p"></p>
+          </div>
+          <div class="fig-pills" role="group" aria-label="Stage" id="cache-pills">
+            <button type="button" aria-pressed="true" data-k="0"><b>1</b>Prefill</button>
+            <button type="button" aria-pressed="false" data-k="1"><b>2</b>Decode: then</button>
+            <button type="button" aria-pressed="false" data-k="2"><b>3</b>Decode: turn</button>
+            <button type="button" aria-pressed="false" data-k="3"><b>4</b>Decode: it</button>
+          </div>
+          <figcaption class="fig-legend"><span><i style="background:var(--f-g3)"></i>Q</span><span><i style="background:var(--f-g4)"></i>K</span><span><i style="background:var(--f-g1)"></i>V</span><span><i style="background:var(--f-g2)"></i>dot products</span><span><i style="background:var(--f-s4)"></i>solid: computed in this step</span><span><i style="background:var(--f-g4)"></i>pastel: held in the cache</span><span><i style="background:color-mix(in srgb, var(--f-g2) 36%, #fff)"></i>computed earlier, not again</span><span><i style="background:var(--f-pill)"></i>not computed: old queries and masked cells</span><span><i style="background:var(--f-card)"></i>not there yet</span></figcaption>
+        </figure>
+        <p class="prose">Without the cache, every step would run the whole sentence again. The count of dot products per step would grow like a triangle: 21, 28, 36. With it, the count grows by one: 6, 7, 8.</p>
+        <p class="prose">The same holds in every head of every layer, so the cache holds one table of keys and one of values for each.</p>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="src-h">
+      <div class="wrap">
+        <h2 id="src-h">Assumptions</h2>
+        <ul class="sources">
+          <li>Sizes are tiny so the numbers fit on the page: <span class="m">N = 5</span>, <span class="m">dt = 6</span>, <span class="m">dk = dv = 4</span>. Real models use hundreds or thousands for the widths.</li>
+          <li>All tables are filled from a fixed seed with −1, 0 and 1. They are not from a trained model, so the weights do not mean anything about English.</li>
+          <li>Attention weights are rounded to two places so that each row prints as exactly 1.00. Now and then that moves a weight by one hundredth. The rounded weights are used in the next step, so every sum on the page can be checked by hand.</li>
+          <li>The mask is applied to the scores before the softmax.</li>
+          <li>One head is shown. After the heads are joined, one more weight table brings the result back to width <span class="m">dt</span>. It is in the layer figure and in the last-row figure.</li>
+          <li>The layer is pre-norm, with one more norm after the last layer. The 2017 original is post-norm.</li>
+          <li>The 2017 decoder has a second attention step in each layer that reads the encoder's output. It is left out.</li>
+          <li>The last-row figure uses the one attention block from this page in place of a whole model. The tokens then, turn and it are fixed for the figure.</li>
+          <li>Left out: turning words into token rows, position information, biases and the batch dimension.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap row">
+      <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
+      <div><b>Site</b><ul><li><a href="../work.html">Work</a></li><li><a href="../research.html">Research</a></li><li><a href="../writing.html">Writing</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="../dresden.html">TU Dresden projects</a></li><li><a href="https://nirajkamalk.com/">Architecture archive</a></li><li><a href="../system.html">Design system</a></li></ul></div>
+      <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="../resume.html">Resume</a></li></ul></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* math:start */
+  function buildMath(SEED) {
+    var N = 5, NMAX = 8, DT = 6, DK = 4, DV = 4, VOCAB = 6;
+
+    function rng(seed) {
+      var a = seed >>> 0;
+      return function () {
+        a = (a + 0x6D2B79F5) >>> 0;
+        var t = a;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    /* small whole numbers, so every product can be checked by hand */
+    function mat(r, c, next, pool) {
+      var out = [];
+      for (var i = 0; i < r; i++) {
+        var row = [];
+        for (var j = 0; j < c; j++) row.push(pool[Math.floor(next() * pool.length)]);
+        out.push(row);
+      }
+      return out;
+    }
+    function dot(a, b) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i] * b[i]; return s; }
+    function transpose(A) { return A[0].map(function (_, j) { return A.map(function (r) { return r[j]; }); }); }
+    function mul(A, B) { var Bt = transpose(B); return A.map(function (r) { return Bt.map(function (c) { return dot(r, c); }); }); }
+    function r2(v) { return Math.round(v * 100) / 100; }
+    function softmaxRow(r) {
+      var m = Math.max.apply(null, r);
+      var e = r.map(function (v) { return Math.exp(v - m); });   /* exp(-Infinity) = 0: a masked cell gets no weight */
+      var s = e.reduce(function (a, b) { return a + b; }, 0);
+      return e.map(function (v) { return v / s; });
+    }
+    /* Round a row of weights to two places so that the printed numbers still add to exactly 1.00.
+       The spare hundredths go to the largest remainders; entries that are equal stay equal. */
+    function roundRow(p) {
+      var f = p.map(function (v) { return Math.floor(v * 100 + 1e-9); });
+      var left = 100 - f.reduce(function (a, b) { return a + b; }, 0);
+      var order = p.map(function (v, i) { return [v * 100 - f[i], i]; }).sort(function (a, b) { return b[0] - a[0]; });
+      var k = 0;
+      while (k < order.length && left > 0) {
+        var g = [order[k][1]];
+        while (k + g.length < order.length && Math.abs(p[order[k + g.length][1]] - p[g[0]]) < 1e-12) g.push(order[k + g.length][1]);
+        if (g.length <= left) { g.forEach(function (i) { f[i] += 1; }); left -= g.length; }
+        k += g.length;
+      }
+      for (k = 0; k < left; k++) f[order[k][1]] += 1;   /* not reached with the seed used on this page */
+      return f.map(function (v) { return v / 100; });
+    }
+    /* causal mask: token i may not look at any later token j > i. Applied to the scores, before the softmax. */
+    function causal(S) { return S.map(function (r, i) { return r.map(function (v, j) { return j > i ? -Infinity : v; }); }); }
+
+    /* one attention head. S = Q Kt (whole numbers), Sc = S / sqrt(dk), A = softmax by row, O = A V */
+    function attend(Q, K, V, masked) {
+      var S = mul(Q, transpose(K));
+      var Sc = S.map(function (r) { return r.map(function (v) { return v / Math.sqrt(DK); }); });
+      var M = masked ? causal(Sc) : Sc;
+      var A = M.map(function (r) { return roundRow(softmaxRow(r)); });
+      var O = mul(A, V).map(function (r) { return r.map(r2); });
+      return { S: S, Sc: Sc, M: M, A: A, O: O };
+    }
+
+    var next = rng(SEED);
+    var X = mat(NMAX, DT, next, [-1, 0, 0, 1, 1]);
+    var WQ = mat(DT, DK, next, [-1, 0, 0, 0, 1, 1]);
+    var WK = mat(DT, DK, next, [-1, 0, 0, 0, 1, 1]);
+    var WV = mat(DT, DV, next, [-1, 0, 0, 1]);
+    var WO = mat(DV, DT, next, [-1, 0, 0, 1]);
+    var WU = mat(DT, VOCAB, next, [-1, 0, 1]);
+
+    var Q = mul(X, WQ), K = mul(X, WK), V = mul(X, WV);
+    function first(A, n) { return A.slice(0, n); }
+    var enc = attend(first(Q, N), first(K, N), first(V, N), false);
+    var dec = attend(first(Q, N), first(K, N), first(V, N), true);
+
+    /* the last row of the decoder, back to width dt, then one score per vocabulary entry */
+    var Y = mul(dec.O, WO).map(function (r) { return r.map(r2); });
+    var logits = mul([Y[N - 1]], WU)[0].map(r2);
+    var probs = roundRow(softmaxRow(logits));
+
+    /* prefill, then decode one token at a time, keeping keys and values */
+    var cache = { K: [], V: [] };
+    var steps = [];
+    function row(t) {
+      var s = cache.K.map(function (k) { return dot(Q[t], k); });
+      var w = roundRow(softmaxRow(s.map(function (v) { return v / Math.sqrt(DK); })));
+      return { s: s, w: w, o: mul([w], cache.V)[0].map(r2) };
+    }
+    (function () {
+      var rows = [];
+      for (var t = 0; t < N; t++) { cache.K.push(K[t]); cache.V.push(V[t]); rows.push(row(t)); }
+      steps.push({ t: N, rows: rows.slice(), fresh: N * (N + 1) / 2, full: N * (N + 1) / 2 });
+      for (t = N; t < NMAX; t++) {
+        cache.K.push(K[t]); cache.V.push(V[t]); rows.push(row(t));
+        steps.push({ t: t + 1, rows: rows.slice(), fresh: t + 1, full: (t + 1) * (t + 2) / 2 });
+      }
+    })();
+
+    return { N: N, NMAX: NMAX, DT: DT, DK: DK, DV: DV, VOCAB: VOCAB,
+      X: X, WQ: WQ, WK: WK, WV: WV, WO: WO, WU: WU, Q: Q, K: K, V: V,
+      enc: enc, dec: dec, Y: Y, logits: logits, probs: probs, steps: steps,
+      dot: dot, mul: mul, transpose: transpose, softmaxRow: softmaxRow, roundRow: roundRow, causal: causal, attend: attend, first: first };
+  }
+  /* math:end */
+
+  var M = buildMath(25577);
+  var N = M.N, NMAX = M.NMAX;
+  var TOK = ['fold', 'the', 'map', 'in', 'half', 'then', 'turn', 'it'];
+  var TOK5 = TOK.slice(0, N);
+  var ANCHOR = 2;                       /* map */
+  var VOCAB = ['then', 'and', 'again', 'twice', 'once', 'flat'];
+  var $ = function (id) { return document.getElementById(id); };
+
+  function E(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (attrs[k] === null || attrs[k] === undefined) return;
+      if (k === 'text') el.textContent = attrs[k];
+      else if (k === 'html') el.innerHTML = attrs[k];
+      else el.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return el;
+  }
+
+  /* number formats. A real minus sign; weights without the leading zero so they fit a cell. */
+  function neg(s) { return s.replace('-', '−'); }
+  /* 0.50 is written .5, -2.00 is written −2 */
+  function trim(v, places) {
+    var t = v.toFixed(places).replace(/\.?0+$/, '').replace(/^(-?)0\./, '$1.');
+    return neg(t === '-0' || t === '' || t === '-' ? '0' : t);
+  }
+  var F = {
+    int: function (v) { return neg(String(v)); },
+    half: function (v) { return v === -Infinity ? '−∞' : trim(v, 1); },
+    w: function (v) { return v === 0 ? '0' : v === 1 ? '1' : v.toFixed(2).replace('0.', '.'); },
+    d2: function (v) { return trim(v, 2); }
+  };
+  function par(s) { return s.charAt(0) === '−' ? '(' + s + ')' : s; }
+  /* a dot product written out: a1·b1 + a2·b2 + … */
+  function terms(a, b, fa, fb) { return a.map(function (v, i) { return par(fa(v)) + '·' + par(fb(b[i])); }).join(' + '); }
+  function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+
+  /* ---- a sheet: every matrix on one grid of square cells --------------------------------
+     Columns and rows are counted in cells. Column 0 is the gutter for row labels. */
+  function Sheet(cols, cls) {
+    var root = E('div', { class: 'sheet' + (cls ? ' ' + cls : ''), style: '--cols:' + cols });
+    function place(el, r, c, rs, cs) {
+      el.style.gridRow = r + ' / span ' + (rs || 1);
+      el.style.gridColumn = (c + 1) + ' / span ' + (cs || 1);
+      root.appendChild(el);
+      return el;
+    }
+    return {
+      el: root,
+      place: place,
+      /* o: r, c, data, role, fmt, state(i,j), rowLabels, colLabels (above), id, pick(i,j), aria(i,j), bold */
+      block: function (o) {
+        var rows = o.data.length, colsN = o.data[0].length;
+        o.data.forEach(function (row, i) {
+          if (o.rowLabels) place(E('span', { class: 'rl' + (i === (o.anchor === undefined ? ANCHOR : o.anchor) ? ' is-anchor' : '') + (o.newRow === i ? ' is-new' : ''), text: o.rowLabels[i] }), o.r + i, 0);
+          row.forEach(function (v, j) {
+            var st = o.state ? (o.state(i, j) || '') : '';
+            var txt = o.fmt && st !== 'ghost' && st !== 'skip' ? (st === 'mask' && o.maskText !== undefined ? o.maskText : o.fmt(v)) : '';
+            var cell;
+            if (o.pick) {
+              cell = E('button', { type: 'button', class: 'c r-' + o.role + (st ? ' ' + st : ''), 'data-k': o.id + ':' + i + ':' + j,
+                tabindex: st === 'pick' || (o.tab && o.tab(i, j)) ? '0' : '-1', 'aria-pressed': st === 'pick' ? 'true' : 'false', 'aria-label': o.aria(i, j), text: txt });
+              cell.addEventListener('click', function () { o.pick(i, j, cell.getAttribute('data-k')); });
+              cell.addEventListener('keydown', function (ev) {
+                var d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[ev.key];
+                if (!d) return;
+                var ni = Math.min(rows - 1, Math.max(0, i + d[0])), nj = Math.min(colsN - 1, Math.max(0, j + d[1]));
+                if (o.can && !o.can(ni, nj)) return;
+                ev.preventDefault();
+                o.pick(ni, nj, o.id + ':' + ni + ':' + nj);
+              });
+            } else {
+              cell = E('span', { class: 'c r-' + o.role + (st ? ' ' + st : ''), text: txt });
+            }
+            if (o.dense) cell.classList.add('dense');
+            if (o.heat) { var a = o.heat(v, i, j); if (a !== null && !st) cell.style.background = 'color-mix(in srgb, var(--role-s) ' + Math.round(a * 100) + '%, color-mix(in srgb, var(--role) 30%, #fff))'; }
+            place(cell, o.r + i, o.c + j);
+          });
+        });
+        if (o.colLabels) o.colLabels.forEach(function (t, j) { place(E('span', { class: 'ch' + (j === ANCHOR ? ' is-anchor' : ''), text: t }), o.r - 1, o.c + j); });
+      },
+      label: function (r, c, span, name, shape, cls) {
+        return place(E('span', { class: 'lab ' + (cls || 'start') }, [E('b', { text: name }), shape ? ' ' + shape : null]), r, c, 1, span);
+      },
+      /* the length of a row: a bracket over cells c .. c + span - 1, sitting at the bottom of row r */
+      dimH: function (r, c, span, text) { return place(E('span', { class: 'dim h', text: text }), r - 1, c, 2, span); },
+      /* the length of a column: a bracket in column c beside rows r .. r + rows - 1 */
+      dimV: function (r, c, rows) { return place(E('span', { class: 'dim v' }), r, c, rows, 1); },
+      /* a short mono note, right-aligned so that it ends at the bracket */
+      text: function (r, c, span, text, cls) { return place(E('span', { class: 'dimt' + (cls ? ' ' + cls : ''), text: text }), r, c, 1, span); }
+    };
+  }
+
+  /* put a new sheet in a holder and keep keyboard focus on the same cell */
+  function mount(holder, sheet, focusKey) {
+    holder.replaceChildren(sheet.el);
+    if (focusKey) { var el = holder.querySelector('[data-k="' + focusKey + '"]'); if (el) el.focus(); }
+  }
+  function pills(id, attr, onPick) {
+    var btns = Array.prototype.slice.call($(id).querySelectorAll('button[' + attr + ']'));
+    btns.forEach(function (b) { b.addEventListener('click', function () { onPick(Number(b.getAttribute(attr))); }); });
+    return function (v) { btns.forEach(function (b) { b.setAttribute('aria-pressed', Number(b.getAttribute(attr)) === v ? 'true' : 'false'); }); };
+  }
+
+  /* Play: steps through the pills in order, stops at the end, pauses on any other press in the group.
+     It never starts by itself. get() is the current step, go(n) shows step n. */
+  function player(id, count, get, go, ms) {
+    var box = $(id), timer = null;
+    var txt = E('span', { text: 'Play' });
+    var btn = E('button', { type: 'button', class: 'play', 'aria-label': 'Play the steps' }, [E('i', { 'aria-hidden': 'true' }), txt]);
+    box.insertBefore(btn, box.firstChild);
+    function show() {
+      btn.classList.toggle('is-on', !!timer);
+      txt.textContent = timer ? 'Pause' : 'Play';
+      btn.setAttribute('aria-label', timer ? 'Pause the steps' : 'Play the steps');
+    }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } show(); }
+    function tick() {
+      var n = get() + 1;
+      if (n < count) go(n);
+      if (n >= count - 1) stop();
+    }
+    btn.addEventListener('click', function () {
+      if (timer) { stop(); return; }
+      if (get() >= count - 1) go(0);
+      timer = setInterval(tick, ms || 2000);
+      show();
+    });
+    box.addEventListener('click', function (ev) { if (!btn.contains(ev.target)) stop(); }, true);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); });
+    return stop;
+  }
+
+  /* transformers.html#hand=5&mask=2&cache=3 opens the figures on those steps, so a state can be linked.
+     Also q=1..20 (the query walk-through) and layer=1..3 (the layer figure). */
+  var START = {};
+  location.hash.slice(1).split('&').forEach(function (kv) { var p = kv.split('='); var n = parseInt(p[1], 10); if (p[0] && n >= 1) START[p[0]] = n - 1; });
+  function start(name, count) { return START[name] !== undefined && START[name] < count ? START[name] : 0; }
+
+  var X5 = M.first(M.X, N), Q5 = M.first(M.Q, N), K5 = M.first(M.K, N), V5 = M.first(M.V, N);
+
+  /* ---- figure 1: the block on one sheet, after the Figma drawing -----------------------
+     Three bands. 1: tokens times the three weight tables. 2: Q against K on its side, the division
+     by root dk, the softmax by row. 3: the weights against V. thumb = the small copy in the layer figure. */
+  function buildMap(thumb) {
+    var s = Sheet(22, 'mini' + (thumb ? ' thumb nolab' : ''));
+    var rowOn = function (i) { return i === ANCHOR ? 'on' : ''; };
+    var col = function (c) { return function (i, j) { return j === c ? 'on' : ''; }; };
+    var cell = function (c) { return function (i, j) { return i === ANCHOR ? (j === c ? 'pick' : 'on') : ''; }; };
+    function blk(r, c, rows, cols, role, state) {
+      var data = []; for (var i = 0; i < rows; i++) { var row = []; for (var j = 0; j < cols; j++) row.push(0); data.push(row); }
+      s.block({ r: r, c: c, data: data, role: role, state: state });
+    }
+    function bdg(t, r, c) { s.place(E('span', { class: 'bdg cell', text: t }), r, c); }
+    function nRow(r) { if (!thumb) s.place(E('span', { class: 'rl', text: 'N' }), r, 0); }
+    /* band 1 */
+    s.label(1, 8, 4, 'Q weights', '', 'end mid'); s.label(1, 13, 4, 'K weights', '', 'end mid'); s.label(1, 18, 4, 'V weights', '', 'end mid');
+    blk(2, 8, 6, 4, 'w', col(0)); blk(2, 13, 6, 4, 'w'); blk(2, 18, 6, 4, 'w');
+    s.dimV(2, 7, 6); s.text(2, 1, 6, 'dt = 6'); s.text(4, 1, 6, 'row · column'); s.text(5, 1, 6, 'same length', 'sub');
+    s.label(8, 8, 4, '', '[dt, dk]', 'start mid'); s.label(8, 13, 4, '', '[dt, dk]', 'start mid'); s.label(8, 18, 4, '', '[dt, dv]', 'start mid');
+    s.dimH(8, 1, 6, 'dt = 6');
+    blk(9, 1, 5, 6, 'x', rowOn); blk(9, 8, 5, 4, 'q', cell(0)); blk(9, 13, 5, 4, 'k', rowOn); blk(9, 18, 5, 4, 'v', rowOn);
+    nRow(11);
+    bdg('1', 11, 7); bdg('2', 11, 12); bdg('3', 11, 17);
+    s.label(14, 1, 6, 'tokens', '[N, dt]', 'start mid'); s.label(14, 8, 4, 'Q', '[N, dk]', 'start mid'); s.label(14, 13, 4, 'K', '[N, dk]', 'start mid'); s.label(14, 18, 4, 'V', '[N, dv]', 'start mid');
+    s.place(E('span', { class: 'rule' }), 16, 1, 1, 22);
+    /* band 2 */
+    s.label(18, 6, 5, 'Kᵀ', '[dk, N]', 'end mid');
+    blk(19, 6, 4, 5, 'k', col(4));
+    s.dimV(19, 5, 4); s.text(19, 1, 4, 'dk = 4'); s.text(20, 1, 4, 'same length', 'sub');
+    s.dimH(23, 1, 4, 'dk = 4');
+    s.label(23, 10, 3, '÷ √dk', '', 'end mid');
+    s.label(22, 16, 3, 'softmax', '', 'end mid'); s.label(23, 16, 3, 'by row', '', 'end mid');
+    blk(24, 1, 5, 4, 'q', rowOn);
+    blk(24, 6, 5, 5, 's', function (i, j) { return i === ANCHOR && j === 4 ? 'pick' : ''; });
+    blk(24, 12, 5, 5, 's', rowOn);
+    blk(24, 18, 5, 5, 's', rowOn);
+    bdg('4', 23, 5); bdg('5a', 25, 11); bdg('5b', 25, 17);
+    s.place(E('span', { class: 'arrow', text: '→' }), 26, 11); s.place(E('span', { class: 'arrow', text: '→' }), 26, 17);
+    nRow(26);
+    s.label(29, 1, 4, 'Q', '', 'start mid'); s.label(29, 6, 5, 'scores', '', 'start mid'); s.label(29, 12, 5, 'scores ÷ √dk', '', 'start mid'); s.label(29, 18, 5, 'weights', '', 'start mid');
+    s.label(30, 1, 4, '', '[N, dk]', 'start mid'); s.label(30, 6, 5, '', '[N, N]', 'start mid'); s.label(30, 12, 5, '', '[N, N]', 'start mid'); s.label(30, 18, 5, '', '[N, N]', 'start mid');
+    s.label(31, 18, 5, 'rows add to 1', '', 'start mid');
+    s.place(E('span', { class: 'rule' }), 33, 1, 1, 22);
+    /* band 3 */
+    s.label(34, 7, 4, 'V', '[N, dv]', 'end mid');
+    blk(35, 7, 5, 4, 'v', col(0));
+    s.dimV(35, 6, 5); s.text(35, 1, 5, 'N = 5'); s.text(36, 1, 5, 'same length', 'sub');
+    s.dimH(40, 1, 5, 'N = 5');
+    bdg('6', 40, 6);
+    blk(41, 1, 5, 5, 's', rowOn);
+    blk(41, 7, 5, 4, 'o', cell(0));
+    nRow(43);
+    s.label(46, 1, 5, 'weights', '', 'start mid'); s.label(46, 7, 4, 'output', '', 'start mid');
+    s.label(47, 1, 5, '', '[N, N]', 'start mid'); s.label(47, 7, 4, '', '[N, dv]', 'start mid');
+    return s.el;
+  }
+  $('map-sheet').appendChild(buildMap(false));
+
+  /* ---- figure 1b: one query, entry by entry ---------------------------------------------
+     Frame f = token * 4 + column. Queries made in earlier frames stay; later ones are empty. */
+  (function () {
+    var holder = $('q-sheet'), pairs = $('q-pairs');
+    var DK = M.DK, FRAMES = N * DK;
+    var f = start('q', FRAMES);
+    var setPills = pills('q-pills', 'data-q', function (v) { f = v * DK; render(); });
+    function list(a) { return a.length === 1 ? 'entry ' + a[0] : 'entries ' + a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+    /* what a column of -1, 0 and 1 does to a token row, in words */
+    function reads(col, j) {
+      var plus = [], minus = [], zero = 0, parts = [];
+      col.forEach(function (v, k) { if (v > 0) plus.push(k + 1); else if (v < 0) minus.push(k + 1); else zero++; });
+      if (!plus.length && !minus.length) return 'Column ' + (j + 1) + ' is all zeros, so it ignores the token.';
+      if (plus.length) parts.push('adds ' + list(plus));
+      if (minus.length) parts.push('subtracts ' + list(minus));
+      parts[0] += ' of the token';
+      if (zero) parts.push('ignores the rest');
+      return 'Column ' + (j + 1) + ' ' + (parts.length > 2 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts.join(' and ')) + '.';
+    }
+    function render(focusKey) {
+      var i = Math.floor(f / DK), j = f % DK;
+      var col = M.WQ.map(function (r) { return r[j]; });
+      var val = Q5[i][j];
+      var s = Sheet(11);
+      s.label(1, 8, 4, 'Q weights', '[dt, dk]', 'end');
+      s.text(2, 1, 7, 'looks for', 'sub');
+      for (var b = 0; b < DK; b++) s.place(E('span', { class: 'ch' + (b === j ? ' is-anchor' : ''), text: String(b + 1) }), 2, 8 + b);
+      s.block({ r: 3, c: 8, data: M.WQ, role: 'w', fmt: F.int, state: function (a, b) { return b === j ? 'on' : ''; } });
+      s.dimV(3, 7, 6); s.text(3, 1, 6, 'dt = 6'); s.text(4, 1, 6, 'same length', 'sub');
+      s.place(E('span', { class: 'op' }, [E('span', { class: 'bdg', text: '1' }), 'row · column']), 8, 1, 1, 6);
+      s.dimH(9, 1, 6, 'dt = 6');
+      s.block({ r: 10, c: 1, data: X5, role: 'x', fmt: F.int, rowLabels: TOK5, anchor: i, state: function (a) { return a === i ? 'on' : ''; } });
+      s.block({ r: 10, c: 8, data: Q5, role: 'q', fmt: F.int, id: 'q',
+        state: function (a, b) { var n = a * DK + b; return n === f ? 'pick' : n > f ? 'ghost' : ''; },
+        pick: function (a, b, key) { f = a * DK + b; render(key); },
+        aria: function (a, b) { return 'Query of ' + TOK[a] + ', entry ' + (b + 1) + (a * DK + b > f ? ', not made yet' : ': ' + F.int(Q5[a][b])); } });
+      s.label(15, 1, 6, 'tokens', '[N, dt]');
+      s.label(15, 8, 4, 'Q', '[N, dk]');
+
+      var prod = X5[i].map(function (v, k) { return v * col[k]; });
+      var p = Sheet(8);
+      p.block({ r: 1, c: 1, data: [X5[i]], role: 'x', fmt: F.int, rowLabels: [TOK[i]], anchor: 0, state: function () { return 'on'; } });
+      p.block({ r: 2, c: 1, data: [col], role: 'w', fmt: F.int, rowLabels: ['col ' + (j + 1)], anchor: -1, state: function () { return 'on'; } });
+      p.block({ r: 3, c: 1, data: [prod], role: 'q', fmt: F.int, rowLabels: ['×'], anchor: -1 });
+      p.place(E('span', { class: 'ch', text: 'sum' }), 2, 8);
+      p.place(E('span', { class: 'arrow', text: '=' }), 3, 7);
+      p.block({ r: 3, c: 8, data: [[val]], role: 'q', fmt: F.int, state: function () { return 'pick'; } });
+      pairs.replaceChildren(p.el);
+      pairs.setAttribute('aria-label', terms(X5[i], col, F.int, F.int) + ' = ' + F.int(val));
+
+      $('q-t').textContent = 'Query of ' + TOK[i] + ', entry ' + (j + 1) + ' of ' + DK;
+      $('q-p').textContent = reads(col, j) + ' For ' + TOK[i] + ' that gives ' + F.int(val) + '.';
+      setPills(i);
+      mount(holder, s, focusKey);
+    }
+    render();
+    player('q-pills', FRAMES, function () { return f; }, function (n) { f = n; render(); }, 1500);
+  })();
+
+  /* ---- figure 2: the same block by hand ------------------------------------------------- */
+  (function () {
+    var holder = $('hand-sheet');
+    var sel = { i: ANCHOR, j: 0 };
+    var step = start('hand', 6);
+    var KT = M.transpose(K5);
+    var enc = M.enc;
+    var STEPS = [
+      { left: { name: 'tokens', shape: '[N, dt]', data: X5, role: 'x', fmt: F.int }, top: { name: 'Q weights', shape: '[dt, dk]', data: M.WQ, role: 'w', fmt: F.int },
+        prod: { name: 'Q', shape: '[N, dk]', data: Q5, role: 'q', fmt: F.int }, what: 'query', len: 'dt = 6', note: 'Each token row meets each column of the query weights. The result is the query of that token: what it is looking for.' },
+      { left: { name: 'tokens', shape: '[N, dt]', data: X5, role: 'x', fmt: F.int }, top: { name: 'K weights', shape: '[dt, dk]', data: M.WK, role: 'w', fmt: F.int },
+        prod: { name: 'K', shape: '[N, dk]', data: K5, role: 'k', fmt: F.int }, what: 'key', len: 'dt = 6', note: 'The same tokens against a second weight table give the keys: what each token can be found by.' },
+      { left: { name: 'tokens', shape: '[N, dt]', data: X5, role: 'x', fmt: F.int }, top: { name: 'V weights', shape: '[dt, dv]', data: M.WV, role: 'w', fmt: F.int },
+        prod: { name: 'V', shape: '[N, dv]', data: V5, role: 'v', fmt: F.int }, what: 'value', len: 'dt = 6', note: 'A third weight table gives the values: what each token hands over when it is read.' },
+      { left: { name: 'Q', shape: '[N, dk]', data: Q5, role: 'q', fmt: F.int }, top: { name: 'Kᵀ', shape: '[dk, N]', data: KT, role: 'k', fmt: F.int }, heads: true, len: 'dk = 4',
+        prod: { name: 'scores', shape: '[N, N]', data: enc.S, role: 's', fmt: F.int }, note: 'Every query meets every key. The keys are turned on their side so that each column is one token. One score per pair of tokens.' },
+      { soft: true, note: 'Two small steps. Each score is divided by √dk = √4 = 2. Then each row goes through a softmax: raise e to each number and divide by the row total. The row becomes weights that add up to 1.' },
+      { left: { name: 'weights', shape: '[N, N]', data: enc.A, role: 's', fmt: F.w }, top: { name: 'V', shape: '[N, dv]', data: V5, role: 'v', fmt: F.int }, topRows: true, len: 'N = 5',
+        prod: { name: 'output', shape: '[N, dv]', data: enc.O, role: 'o', fmt: F.d2, dense: true }, note: 'Each output row is a mix of the value rows, in the proportions that the weights give.' }
+    ];
+    var setPills = pills('hand-pills', 'data-s', function (v) { step = v; render(); });
+
+    function render(focusKey) {
+      var d = STEPS[step], s, i = sel.i, j;
+      if (d.soft) {
+        s = Sheet(12);
+        j = Math.min(sel.j, N - 1);
+        var rowState = function (a) { return a === i ? 'on' : ''; };
+        s.label(1, 1, 5, 'scores', '[N, N]', 'end');
+        s.label(1, 7, 5, 'scores ÷ √dk', '[N, N]', 'end');
+        s.block({ r: 3, c: 1, data: enc.S, role: 's', fmt: F.int, rowLabels: TOK5, anchor: i, colLabels: TOK5, state: rowState });
+        s.block({ r: 3, c: 7, data: enc.Sc, role: 's', fmt: F.half, colLabels: TOK5, state: rowState });
+        s.place(E('span', { class: 'arrow', text: '→' }), 3 + i, 6);
+        s.place(E('span', { class: 'op below' }, [E('span', { class: 'bdg', text: '5a' }), '÷ √dk = 2']), 8, 1, 1, 6);
+        s.place(E('span', { class: 'op below' }, [E('span', { class: 'bdg', text: '5b' }), 'softmax by row']), 8, 7, 1, 6);
+        s.place(E('span', { class: 'arrow', text: '↓' }), 9, 9);
+        s.block({ r: 11, c: 7, data: enc.A, role: 's', fmt: F.w, colLabels: TOK5, id: 'p', state: function (a, b) { return a === i && b === j ? 'pick' : a === i ? 'on' : ''; },
+          heat: function (v) { return v; }, pick: pick, aria: function (a, b) { return 'Weight of ' + TOK[a] + ' on ' + TOK[b] + ': ' + enc.A[a][b].toFixed(2); } });
+        TOK5.forEach(function (t, a) {
+          s.place(E('span', { class: 'rl' + (a === i ? ' is-anchor' : ''), text: t }), 11 + a, 6);
+          s.place(E('span', { class: 'sumc' + (a === i ? ' on' : ''), text: sum(enc.A[a]).toFixed(2) }), 11 + a, 12);
+        });
+        s.place(E('span', { class: 'ch', text: 'sum' }), 10, 12);
+        s.label(16, 7, 6, 'weights', '[N, N]');
+        s.label(17, 7, 6, '', 'each row adds to 1');
+        $('hand-t').textContent = 'The row of ' + TOK[i];
+        var sc = enc.Sc[i], ex = sc.map(function (v) { return Math.exp(v); });
+        $('hand-calc').innerHTML = 'scores: ' + enc.S[i].map(F.int).join(', ') + '<br>÷ 2: ' + sc.map(F.half).join(', ') + '<br>e to each: ' + ex.map(function (v) { return v.toFixed(2); }).join(', ') + ', total ' + sum(ex).toFixed(2) +
+          '<br>weights: ' + enc.A[i].map(F.w).join(' + ') + ' = <b>' + sum(enc.A[i]).toFixed(2) + '</b>';
+      } else {
+        var L = d.left, T = d.top, P = d.prod;
+        var lc = L.data[0].length, pc = P.data[0].length, tr = T.data.length;
+        j = Math.min(sel.j, pc - 1);
+        s = Sheet(lc + 1 + pc);
+        var r0 = 2 + tr + 1;              /* first row of the lower band */
+        s.label(1, lc + 2, pc, T.name, T.shape, 'end');
+        s.block({ r: 2, c: lc + 2, data: T.data, role: T.role, fmt: T.fmt, state: function (a, b) { return b === j ? 'on' : ''; } });
+        if (d.heads) TOK5.forEach(function (t, b) { s.place(E('span', { class: 'ch' + (b === ANCHOR ? ' is-anchor' : ''), text: t }), r0 - 1, lc + 2 + b); });
+        if (d.topRows) TOK5.forEach(function (t, a) { s.place(E('span', { class: 'rl' + (a === ANCHOR ? ' is-anchor' : ''), text: t, style: 'padding-right:10px' }), 2 + a, lc + 1); });
+        /* the row on the left and the column above have the same length, so they can be multiplied entry by entry */
+        s.dimV(2, lc + 1, tr);
+        s.dimH(r0 - 1, 1, lc, d.len);
+        if (d.topRows) s.text(1, 1, lc + 1, d.len + ', same length'); else { s.text(2, 1, lc, d.len); s.text(3, 1, lc, 'same length', 'sub'); }
+        s.place(E('span', { class: 'op' + (d.topRows ? ' left' : '') }, [E('span', { class: 'bdg', text: String(step + 1) }), 'row · column']), r0 - 2, 1, 1, lc);
+        s.block({ r: r0, c: 1, data: L.data, role: L.role, fmt: L.fmt, rowLabels: TOK5, state: function (a) { return a === i ? 'on' : ''; } });
+        s.block({ r: r0, c: lc + 2, data: P.data, role: P.role, fmt: P.fmt, dense: P.dense, id: 'p', state: function (a, b) { return a === i && b === j ? 'pick' : ''; }, pick: pick,
+          aria: function (a, b) { return P.name + ', ' + TOK[a] + ', column ' + (b + 1) + (d.heads ? ' (' + TOK[b] + ')' : '') + ': ' + P.fmt(P.data[a][b]); } });
+        s.label(r0 + N, 1, lc, L.name, L.shape);
+        s.label(r0 + N, lc + 2, pc, P.name, P.shape);
+        var col = T.data.map(function (row) { return row[j]; });
+        var val = P.data[i][j];
+        if (step < 3) {
+          $('hand-t').textContent = 'The ' + d.what + ' of ' + TOK[i] + ', entry ' + (j + 1);
+          $('hand-calc').innerHTML = terms(L.data[i], col, L.fmt, T.fmt) + ' = <b>' + P.fmt(val) + '</b>';
+        } else if (step === 3) {
+          $('hand-t').textContent = TOK[i] + ' looks at ' + TOK[j];
+          $('hand-calc').innerHTML = 'query of ' + TOK[i] + ' · key of ' + TOK[j] + '<br>' + terms(L.data[i], col, L.fmt, T.fmt) + ' = <b>' + P.fmt(val) + '</b>';
+        } else {
+          $('hand-t').textContent = 'The new row of ' + TOK[i] + ', entry ' + (j + 1);
+          $('hand-calc').innerHTML = terms(L.data[i], col, L.fmt, T.fmt) + ' = <b>' + P.fmt(val) + '</b>';
+        }
+      }
+      $('hand-p').textContent = d.note;
+      setPills(step);
+      mount(holder, s, focusKey);
+    }
+    function pick(i, j, key) { sel.i = i; sel.j = j; render(key); }
+    render();
+    player('hand-pills', STEPS.length, function () { return step; }, function (n) { step = n; render(); });
+  })();
+
+  /* ---- figure 3: one layer, bars to scale ----------------------------------------------- */
+  (function () {
+    var ROWS = [
+      ['x, the table that comes in', 6, 'x', '[N, dt]'],
+      ['norm', 6, 'w', '[N, dt]'],
+      ['attention', 4, 'o', '[N, dv]'],
+      ['output weights', 6, 'o', '[N, dt]'],
+      ['add x', 6, 'x', '[N, dt]'],
+      ['norm', 6, 'w', '[N, dt]'],
+      ['MLP: widen, nonlinearity', 24, 'm', '[N, 4·dt]'],
+      ['MLP: narrow', 6, 'm', '[N, dt]'],
+      ['add', 6, 'x', '[N, dt]']
+    ];
+    var list = $('layer');
+    ROWS.forEach(function (r, i) {
+      var cells = []; for (var k = 0; k < N * r[1]; k++) cells.push(E('i'));
+      var li = E('li', { style: 'display:contents' }, [
+        E('span', { class: 'nm', style: 'grid-column:2;grid-row:' + (i + 1) }, [E('span', { class: 'bdg', text: String(i + 1) }), r[0]]),
+        E('span', { class: 'bar', style: 'grid-column:3;grid-row:' + (i + 1) }, [E('span', { class: 'tile r-' + r[2], style: '--n:' + r[1], 'aria-hidden': 'true' }, cells), E('code', { text: r[3] })])
+      ]);
+      list.appendChild(li);
+    });
+    list.appendChild(E('li', { class: 'rail', style: 'grid-row:1 / 5;margin-bottom:-18px', 'aria-hidden': 'true' }));
+    list.appendChild(E('li', { class: 'rail', style: 'grid-row:5 / 10;margin-top:30px', 'aria-hidden': 'true' }));
+  })();
+
+  /* ---- figure 3b: from the attention sheet to the stack ---------------------------------
+     0: the sheet, small. 1: the sheet folded into one box. 2: the box in the stack (the view at rest). */
+  (function () {
+    var stack = $('stack');
+    var NOTE = [
+      'The attention sheet from above, drawn small.',
+      'The same sheet as one box. With its norm, output weights and addition, it takes a table [N, dt] and returns one of the same shape.',
+      'Zoomed out. The attention box alternates with an MLP box, layer after layer, up to the last layer.'
+    ];
+    var z = START.layer !== undefined && START.layer < 3 ? START.layer : 2;
+    $('zoom-sheet').appendChild(buildMap(true));
+    var setPills = pills('layer-pills', 'data-z', function (v) { z = v; render(); });
+    function render() {
+      stack.setAttribute('data-z', String(z));
+      $('zoom-note').textContent = NOTE[z];
+      setPills(z);
+    }
+    render();
+    player('layer-pills', 3, function () { return z; }, function (n) { z = n; render(); });
+  })();
+
+  /* ---- figure 4: encoder against decoder ------------------------------------------------ */
+  (function () {
+    var holder = $('mask-sheet');
+    var mode = start('mask', 2), row = ANCHOR;
+    var setPills = pills('mask-pills', 'data-m', function (v) { mode = v; render(); });
+    function render(focusKey) {
+      var H = mode ? M.dec : M.enc;
+      var s = Sheet(11);
+      var masked = function (a, b) { return mode === 1 && b > a; };
+      s.label(1, 1, 5, 'scores ÷ √dk', '[N, N]', 'end');
+      s.label(1, 7, 5, 'weights', '[N, N]', 'end');
+      s.block({ r: 3, c: 1, data: H.M, role: 's', fmt: F.half, rowLabels: TOK5, colLabels: TOK5, state: function (a, b) { return masked(a, b) ? 'mask' : a === row ? 'on' : ''; } });
+      s.block({ r: 3, c: 7, data: H.A, role: 's', fmt: F.w, colLabels: TOK5, id: 'm',
+        state: function (a, b) { return masked(a, b) ? 'mask' : a === row ? 'on' : ''; }, heat: function (v) { return v; },
+        tab: function (a, b) { return a === row && b === 0; },
+        pick: function (a, b, key) { row = a; render(key); },
+        aria: function (a, b) { return 'Weight of ' + TOK[a] + ' on ' + TOK[b] + ': ' + H.A[a][b].toFixed(2) + (masked(a, b) ? ', masked' : ''); } });
+      s.place(E('span', { class: 'arrow', text: '→' }), 3 + row, 6);
+      s.place(E('span', { class: 'op below' }, [E('span', { class: 'bdg', text: String(mode + 1) }), mode ? 'mask, then softmax by row' : 'softmax by row']), 8, 1, 1, 10);
+      var sees = mode ? row + 1 : N;
+      $('mask-t').textContent = TOK[row] + ' reads ' + sees + ' of ' + N + ' tokens';
+      $('mask-calc').innerHTML = 'scores: ' + H.M[row].map(F.half).join(', ') + '<br>weights: ' + H.A[row].map(F.w).join(' + ') + ' = <b>' + sum(H.A[row]).toFixed(2) + '</b>';
+      $('mask-p').textContent = mode
+        ? (row === N - 1 ? 'The last token reads everything before it, so its row is the same as in the encoder.' : 'The tokens after ' + TOK[row] + ' are masked. Their weight is 0, and the rest of the row is shared out again so that it still adds up to 1.')
+        : 'No mask. ' + TOK[row] + ' reads the tokens on both sides of it. Pick another row, or switch to the decoder.';
+      setPills(mode);
+      mount(holder, s, focusKey);
+    }
+    render();
+    player('mask-pills', 2, function () { return mode; }, function (n) { mode = n; render(); });
+  })();
+
+  /* ---- figure 5: the last row chooses the next token ------------------------------------ */
+  (function () {
+    var s = Sheet(6, 'wide');
+    s.label(1, 1, 6, 'decoder output', '[N, dt]', 'end');
+    s.block({ r: 2, c: 1, data: M.Y, role: 'o', fmt: F.d2, dense: true, rowLabels: TOK5, state: function (a) { return a === N - 1 ? 'on' : 'faint'; } });
+    s.label(7, 1, 6, 'row of half', '[1, dt] × [dt, vocab]');
+    var holder = $('last-sheet');
+    holder.setAttribute('aria-label', 'The decoder output, 5 rows by 6. Only the last row, for the token half, is read: ' + M.Y[N - 1].map(F.d2).join(', ') + '.');
+    holder.appendChild(s.el);
+    var bars = $('bars');
+    var top = M.probs.indexOf(Math.max.apply(null, M.probs));
+    bars.appendChild(E('span', { class: 'hd', text: 'entry' })); bars.appendChild(E('span', { class: 'hd', text: 'score' })); bars.appendChild(E('span', { class: 'hd', text: '' })); bars.appendChild(E('span', { class: 'hd', text: 'probability' }));
+    VOCAB.forEach(function (wd, k) {
+      var t = k === top ? ' top' : '';
+      bars.appendChild(E('span', { class: 'w' + t, text: wd }));
+      bars.appendChild(E('span', { class: t, text: neg(M.logits[k].toFixed(2)) }));
+      bars.appendChild(E('i', { class: t, style: 'width:' + Math.max(1, Math.round(M.probs[k] * 100)) + '%' }));
+      bars.appendChild(E('b', { class: t, text: M.probs[k].toFixed(2) }));
+    });
+    bars.appendChild(E('span', { class: 'hd', style: 'grid-column:1 / 4', text: 'total' })); bars.appendChild(E('b', { text: sum(M.probs).toFixed(2) }));
+  })();
+
+  /* ---- figure 6: prefill, then decode with the cache ------------------------------------ */
+  (function () {
+    var hc = $('cache-sheet'), ht = $('tri-sheet');
+    var k = start('cache', 4);
+    var setPills = pills('cache-pills', 'data-k', function (v) { k = v; render(); });
+    function render() {
+      var st = M.steps[k], t = st.t, pre = k === 0;
+      var fresh = function (i) { return pre ? i < t : i === t - 1; };
+      var s = Sheet(14);
+      s.label(1, 1, 4, 'Q', pre ? '[N, dk]' : '[1, dk]', 'end'); s.label(1, 6, 4, 'K', '[N, dk]', 'end'); s.label(1, 11, 4, 'V', '[N, dv]', 'end');
+      s.block({ r: 2, c: 1, data: M.Q, role: 'q', fmt: F.int, rowLabels: TOK, newRow: pre ? -1 : t - 1, state: function (i) { return i >= t ? 'ghost' : fresh(i) ? 'on' : 'skip'; } });
+      [[6, M.K, 'k'], [11, M.V, 'v']].forEach(function (b) {
+        s.block({ r: 2, c: b[0], data: b[1], role: b[2], fmt: F.int, state: function (i) { return i >= t ? 'ghost' : fresh(i) ? 'on' : ''; } });
+      });
+      hc.replaceChildren(s.el);
+      hc.setAttribute('role', 'img');
+      hc.setAttribute('aria-label', 'Queries, the key cache and the value cache with ' + t + ' rows. ' + (pre ? 'All ' + t + ' rows are computed in this step.' : 'Only the row of ' + TOK[t - 1] + ' is computed in this step; the ' + (t - 1) + ' rows above it are held in the cache.'));
+
+      var G = [];
+      for (var i = 0; i < NMAX; i++) { var r = []; for (var j = 0; j < NMAX; j++) r.push(i < t && j <= i ? st.rows[i].s[j] : 0); G.push(r); }
+      var g = Sheet(NMAX);
+      g.label(1, 1, 8, 'query · key', '[N, N]', 'end');
+      g.block({ r: 3, c: 1, data: G, role: 's', fmt: F.int, rowLabels: TOK, colLabels: TOK, newRow: pre ? -1 : t - 1,
+        state: function (i, j) { return i >= t || j >= t ? 'ghost' : j > i ? 'skip' : fresh(i) ? 'on' : 'faint'; } });
+      ht.replaceChildren(g.el);
+      ht.setAttribute('role', 'img');
+      ht.setAttribute('aria-label', 'The lower triangle of dot products, ' + t + ' rows. ' + st.fresh + ' are computed in this step.');
+
+      var last = st.rows[t - 1];
+      if (pre) {
+        $('cache-t').textContent = 'Prefill: ' + st.fresh + ' dot products, 5 rows cached';
+        $('cache-calc').innerHTML = 'row of half: ' + last.s.map(F.int).join(', ') + '<br>÷ 2, softmax: ' + last.w.map(F.w).join(' + ') + ' = <b>' + sum(last.w).toFixed(2) + '</b>';
+        $('cache-p').textContent = 'The prompt goes through once. All five keys and values are written to the cache. The row of half goes on to choose the first new token.';
+      } else {
+        $('cache-t').textContent = 'Decode, token ' + t + ': ' + st.fresh + ' dot products with the cache, ' + st.full + ' without';
+        $('cache-calc').innerHTML = 'row of ' + TOK[t - 1] + ': ' + last.s.map(F.int).join(', ') + '<br>÷ 2, softmax: ' + last.w.map(F.w).join(' + ') + ' = <b>' + sum(last.w).toFixed(2) + '</b>';
+        $('cache-p').textContent = 'One query is computed, for ' + TOK[t - 1] + '. Its key and value are added to the cache as row ' + t + '. The ' + (t - 1) + ' rows above hold still.';
+      }
+      setPills(k);
+    }
+    render();
+    player('cache-pills', 4, function () { return k; }, function (n) { k = n; render(); });
+  })();
+})();
+</script>
+</body>
+</html>

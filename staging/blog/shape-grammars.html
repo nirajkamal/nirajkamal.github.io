@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shape grammars · Niraj Kamal Karunanidhi</title>
+  <meta name="description" content="Four scrubbable figures showing how a shape grammar rule matches a shape, replaces it, and matches emergent shapes.">
+  <link rel="stylesheet" href="../assets/system.css">
+  <style>
+    /* Post theme: drafting ochre accent, plus one motif (plates and the rule arrow). */
+
+    .cover svg { width: 100%; max-width: 190px; height: auto; margin-left: auto; }
+
+    .sec-head { border-top: 1px solid var(--line); padding-block: var(--s7) var(--s5); }
+    .sec-head + .scrolly { border-top: 0; }
+    .scrolly .steps { padding-top: 14vh; padding-bottom: 30vh; }
+    .stage > svg { max-height: calc(100vh - 215px); }
+
+    /* drafting figure */
+    .sg .plate { fill: var(--paper); stroke: var(--line-strong); stroke-width: 0.8; }
+    .sg .tick { fill: none; stroke: var(--ink-2); stroke-width: 0.8; }
+    .sg .ink { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: square; }
+    .sg .ink.thin { stroke-width: 1.1; }
+    .sg .con { fill: none; stroke: var(--ink-3); stroke-width: 0.6; stroke-dasharray: 9 3 1.5 3; }
+    .sg .ghost { fill: none; stroke: var(--ink-3); stroke-width: 0.8; }
+    .sg .hit { fill: none; stroke: var(--mountain); stroke-width: 2.8; stroke-linecap: square; }
+    .sg .new { fill: none; stroke: var(--valley); stroke-width: 2.2; }
+    .sg .mark { fill: none; stroke: var(--mountain); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+    .sg .dot { fill: var(--ink); }
+    .sg .ring { fill: none; stroke: var(--mountain); stroke-width: 1.5; }
+    .sg .node { fill: var(--paper); stroke: var(--ink); stroke-width: 1.1; }
+    .sg .rule-arrow { fill: var(--paper); stroke: var(--accent); stroke-width: 1.3; stroke-linejoin: miter; }
+    .sg .off { opacity: 0.4; }
+    .sg text { font-family: var(--font); font-size: 13px; font-weight: 500; fill: var(--ink-2); }
+    .sg text.strong { fill: var(--ink); font-weight: 600; }
+    .sg text.par { font-family: var(--mono); font-size: 12.5px; font-weight: 400; fill: var(--ink); }
+    .sg text.miss { fill: var(--mountain); }
+    .sg.narrow text { font-size: 11px; }
+    .sg.narrow text.par { font-size: 10px; }
+
+    @keyframes sg-draw { from { stroke-dashoffset: var(--len); } to { stroke-dashoffset: 0; } }
+    @keyframes sg-fade { from { opacity: 0; } to { opacity: 1; } }
+    .sg .draw { animation: sg-draw var(--slow) var(--ease) both; }
+    .sg .fade { animation: sg-fade 220ms var(--ease) both; }
+
+    .key { display: inline-block; width: 18px; margin: 0 5px 0 0; vertical-align: middle; border-top: 3px solid var(--mountain); }
+    .key--new { border-top-color: var(--valley); margin-left: var(--s3); }
+
+    /* Phones: the figure comes first and sticks under the nav, at most 40% of
+       the screen height; the steps scroll in the space under it. */
+    :root { --vh: 1vh; }
+    @supports (height: 1svh) { :root { --vh: 1svh; } }
+
+    @media (max-width: 860px) {
+      .cover svg { margin-left: 0; max-width: 140px; }
+      .stage figcaption { display: none; }
+      /* no scroll container inside the page: a finger on the figure scrolls the page */
+      .scrolly .stage { overflow: hidden; }
+      .stage > svg { display: block; max-height: calc(var(--vh) * 40 - 50px); touch-action: pan-y pinch-zoom; }
+      .stage .player { padding: 3px var(--s2); }
+      /* Kit.scrolly activates the step nearest the middle of the space under
+         the figure, so a step only needs to be about half that space tall */
+      .scrolly .steps { padding: var(--s5) var(--cell) var(--s6); }
+      .step { min-height: calc(var(--vh) * 30); }
+      .sec-head { padding-block: var(--s6) var(--s4); }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f4f6f3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shape grammars · Niraj Kamal Karunanidhi">
+  <meta property="og:description" content="Four scrubbable figures showing how a shape grammar rule matches a shape, replaces it, and matches emergent shapes.">
+</head>
+<body>
+<div class="page">
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-id" href="../index.html" aria-label="Niraj Kamal Karunanidhi, home">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>
+        <span>Niraj Kamal Karunanidhi</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../work.html">Work</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../writing.html" aria-current="page">Writing</a></li>
+        <li><a href="../resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="row post-head">
+        <div class="c2">
+          <p class="post-kind">Visual explainer</p>
+          <h1>Shape grammars</h1>
+          <p class="lead">A shape grammar computes with drawings instead of symbols. Four figures show how a rule matches a shape, replaces it, and matches shapes that emerge in the drawing.</p>
+          <p class="post-meta">About 4 minutes · after Stiny and Gips, 1972</p>
+        </div>
+        <div class="c2 cover cover--own">
+          <svg id="cover" class="sg" viewBox="0 0 200 200" aria-hidden="true"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. The rule -->
+    <div class="wrap">
+      <div class="row sec-head"><div class="c3"><h2>A rule is two drawings</h2></div></div>
+      <section class="scrolly" id="s1">
+        <figure class="figure stage">
+          <svg class="sg" viewBox="0 0 900 400" role="img" aria-label="A shape rule drawn as two plates joined by an arrow: a square on the left, the same square with a rotated square inscribed on the right."></svg>
+          <div class="player-host"></div>
+          <figcaption>The rule used in the next figure. <span class="key"></span>matched <span class="key key--new"></span>added</figcaption>
+        </figure>
+        <div class="steps">
+          <div class="step">
+            <span class="step-n">1</span>
+            <h3>Left side</h3>
+            <p>The shape to look for: a square.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">2</span>
+            <h3>Right side</h3>
+            <p>The shape to put in its place: the square with a second one inscribed.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">3</span>
+            <h3>The rule</h3>
+            <p>Red is what gets matched, blue is what gets added.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. Applying it -->
+    <div class="wrap">
+      <div class="row sec-head"><div class="c3"><h2>Applying a rule</h2></div></div>
+      <section class="scrolly" id="s2">
+        <figure class="figure stage">
+          <svg class="sg" viewBox="0 0 900 430" role="img" aria-label="A derivation: starting from one square, the rule is applied seven times, each time to the smallest square, giving eight nested squares."></svg>
+          <div class="player-host"></div>
+          <figcaption>Each step uses the smallest square the matcher finds. Transformations are in units of the first square. <span class="key"></span>matched <span class="key key--new"></span>added</figcaption>
+        </figure>
+        <div class="steps">
+          <div class="step">
+            <span class="step-n">4</span>
+            <h3>Start with a drawing</h3>
+            <p>One square.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">5</span>
+            <h3>Find the left side</h3>
+            <p>The square is in the drawing, under some move, rotation, reflection and scale.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">6</span>
+            <h3>Replace it</h3>
+            <p>The right side goes in under the same transformation.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">7</span>
+            <h3>Match again</h3>
+            <p>The inscribed square is a square too, rotated <span class="mono">45°</span> and scaled by <span class="mono">0.71</span>.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">8</span>
+            <h3>Seven applications</h3>
+            <p>Every match in this derivation is computed by the matcher.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. Many matches -->
+    <div class="wrap">
+      <div class="row sec-head"><div class="c3"><h2>Many matches</h2></div></div>
+      <section class="scrolly" id="s3">
+        <figure class="figure stage">
+          <svg class="sg" viewBox="0 0 900 380" role="img" aria-label="Eight panels show the eight ways a square rule can match one square, four rotations and their reflections, and the four different results. Adding a dot label leaves one match."></svg>
+          <div class="player-host"></div>
+          <figcaption>Top row: rotations. Bottom row: the same, reflected first. The small arrow is the rule's bottom edge.</figcaption>
+        </figure>
+        <div class="steps">
+          <div class="step">
+            <span class="step-n">9</span>
+            <h3>A second rule</h3>
+            <p>A square gains a copy, shifted along its diagonal.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">10</span>
+            <h3>Eight matches</h3>
+            <p>A square fits a square in eight ways: four rotations, each also reflected.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">11</span>
+            <h3>Four results</h3>
+            <p>Each match sends the copy to one of four corners, so the results pair up.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">12</span>
+            <h3>Add a label</h3>
+            <p>A dot on both sides of the rule must land on a dot in the drawing.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">13</span>
+            <h3>One match</h3>
+            <p>Seven candidates miss the dot and one remains.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. Emergence -->
+    <div class="wrap">
+      <div class="row sec-head"><div class="c3"><h2>Emergence</h2></div></div>
+      <section class="scrolly" id="s4">
+        <figure class="figure stage">
+          <svg class="sg" viewBox="0 0 900 400" role="img" aria-label="Two overlapping squares contain a third, smaller square where they overlap. Its sides are parts of the drawn lines, not stored segments, and a rule is applied to it."></svg>
+          <div class="player-host"></div>
+          <figcaption>The small square is found by the same matcher as every other square on this page.</figcaption>
+        </figure>
+        <div class="steps">
+          <div class="step">
+            <span class="step-n">14</span>
+            <h3>Two squares drawn</h3>
+            <p>One application of the second rule.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">15</span>
+            <h3>A third square</h3>
+            <p>The small square was not drawn, but it matches.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">16</span>
+            <h3>Maximal lines</h3>
+            <p>A list of the eight drawn segments holds none of its sides. A shape is made of maximal lines, and any part of a line can match.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">17</span>
+            <h3>The rule picks it up</h3>
+            <p>The first rule applies to the emergent square like any other.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 5. Closing -->
+    <div class="wrap">
+      <div class="band row">
+        <div class="band-name"><b>Applications</b></div>
+        <div class="c3 prose">
+          <p>A few rules like these can describe a design language, such as Palladian villa plans or Chinese ice-ray lattices, and tools such as Georgia Tech's Shape Machine do the matching directly on drawings.</p>
+          <p class="small muted">Sources: Stiny and Gips, Shape grammars and the generative specification of painting and sculpture (1972). Stiny, Ice-ray: a note on the generation of Chinese lattice designs (1977). Stiny and Mitchell, The Palladian grammar (1978).</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap row">
+      <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
+      <div><b>Site</b><ul><li><a href="../work.html">Work</a></li><li><a href="../research.html">Research</a></li><li><a href="../writing.html">Writing</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="../dresden.html">TU Dresden projects</a></li><li><a href="https://nirajkamalk.com/">Architecture archive</a></li><li><a href="../system.html">Design system</a></li></ul></div>
+      <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="../resume.html">Resume</a></li></ul></div>
+    </div>
+  </footer>
+</div>
+
+<script src="../assets/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* geometry:start
+   * Shapes are lists of line segments plus labelled points (dots).
+   * Segments on the same carrier line that touch or overlap fuse into one
+   * maximal line, so a rule can match any part of a line. */
+  var EPS = 1e-7;
+
+  /* similarity transforms: x' = a x + c y + e, y' = b x + d y + f */
+  function T(a, b, c, d, e, f) { return { a: a, b: b, c: c, d: d, e: e, f: f }; }
+  var ID = T(1, 0, 0, 1, 0, 0);
+
+  function ap(t, p) {
+    return [t.a * p[0] + t.c * p[1] + t.e, t.b * p[0] + t.d * p[1] + t.f];
+  }
+
+  /* the similarity sending a0 to p and a1 to q; flip reverses orientation */
+  function similarity(a0, a1, p, q, flip) {
+    var ux = a1[0] - a0[0], uy = a1[1] - a0[1];
+    if (flip) uy = -uy;
+    var vx = q[0] - p[0], vy = q[1] - p[1];
+    var n = ux * ux + uy * uy;
+    var ar = (vx * ux + vy * uy) / n, ai = (vy * ux - vx * uy) / n;
+    var t = flip ? T(ar, ai, ai, -ar, 0, 0) : T(ar, ai, -ai, ar, 0, 0);
+    var m = ap(t, a0);
+    t.e = p[0] - m[0];
+    t.f = p[1] - m[1];
+    return t;
+  }
+
+  function describe(t) {
+    var rot = Math.round(Math.atan2(t.b, t.a) * 180 / Math.PI * 1000) / 1000;
+    if (rot < 0) rot += 360;
+    if (rot >= 360) rot -= 360;
+    return { flip: t.a * t.d - t.b * t.c < 0, rot: rot + 0, scale: Math.hypot(t.a, t.b), move: [t.e, t.f] };
+  }
+
+  function near(p, q) {
+    return Math.abs(p[0] - q[0]) < 1e-6 && Math.abs(p[1] - q[1]) < 1e-6;
+  }
+
+  /* carrier line of a segment: unit direction, offset, and the two parameters */
+  function carrier(g) {
+    var dx = g[1][0] - g[0][0], dy = g[1][1] - g[0][1], n = Math.hypot(dx, dy);
+    dx /= n; dy /= n;
+    if (dx < -EPS || (Math.abs(dx) <= EPS && dy < 0)) { dx = -dx; dy = -dy; }
+    var t0 = dx * g[0][0] + dy * g[0][1], t1 = dx * g[1][0] + dy * g[1][1];
+    return { dx: dx, dy: dy, c: dx * g[0][1] - dy * g[0][0], lo: Math.min(t0, t1), hi: Math.max(t0, t1) };
+  }
+
+  function sameLine(u, v) {
+    return Math.abs(u.dx * v.dy - u.dy * v.dx) < EPS && Math.abs(u.c - v.c) < 1e-6;
+  }
+
+  function findLine(list, k) {
+    for (var i = 0; i < list.length; i++) if (sameLine(list[i], k)) return list[i];
+    return null;
+  }
+
+  /* group segments by carrier line and fuse their intervals */
+  function lines(segs) {
+    var out = [];
+    segs.forEach(function (g) {
+      if (Math.hypot(g[1][0] - g[0][0], g[1][1] - g[0][1]) < EPS) return;
+      var k = carrier(g), L = findLine(out, k);
+      if (!L) { L = { dx: k.dx, dy: k.dy, c: k.c, iv: [] }; out.push(L); }
+      L.iv.push([k.lo, k.hi]);
+    });
+    out.forEach(function (L) {
+      L.iv.sort(function (u, v) { return u[0] - v[0]; });
+      var m = [L.iv[0].slice()];
+      for (var i = 1; i < L.iv.length; i++) {
+        var last = m[m.length - 1];
+        if (L.iv[i][0] <= last[1] + EPS) last[1] = Math.max(last[1], L.iv[i][1]);
+        else m.push(L.iv[i].slice());
+      }
+      L.iv = m;
+    });
+    return out;
+  }
+
+  function pointOn(L, t) { return [t * L.dx - L.c * L.dy, t * L.dy + L.c * L.dx]; }
+
+  function toSegs(Ls) {
+    var out = [];
+    Ls.forEach(function (L) {
+      L.iv.forEach(function (v) { out.push([pointOn(L, v[0]), pointOn(L, v[1])]); });
+    });
+    return out;
+  }
+
+  function maximal(segs) { return toSegs(lines(segs)); }
+
+  /* is every segment of sub embedded in a maximal line of W (W = lines(whole)) */
+  function partOf(sub, W) {
+    return lines(sub).every(function (L) {
+      var M = findLine(W, L);
+      if (!M) return false;
+      return L.iv.every(function (v) {
+        return M.iv.some(function (w) { return w[0] <= v[0] + 1e-6 && w[1] >= v[1] - 1e-6; });
+      });
+    });
+  }
+
+  /* X minus Y */
+  function minus(X, Y) {
+    var YL = lines(Y), out = [];
+    lines(X).forEach(function (L) {
+      var M = findLine(YL, L), iv = L.iv;
+      if (M) M.iv.forEach(function (w) {
+        var next = [];
+        iv.forEach(function (v) {
+          if (w[1] <= v[0] + 1e-6 || w[0] >= v[1] - 1e-6) { next.push(v); return; }
+          if (w[0] > v[0] + 1e-6) next.push([v[0], w[0]]);
+          if (w[1] < v[1] - 1e-6) next.push([w[1], v[1]]);
+        });
+        iv = next;
+      });
+      iv.forEach(function (v) { out.push([pointOn(L, v[0]), pointOn(L, v[1])]); });
+    });
+    return out;
+  }
+
+  function plus(X, Y) { return maximal(X.concat(Y)); }
+
+  function shape(segs, dots) { return { segs: maximal(segs), dots: dots || [] }; }
+
+  function moveSegs(t, segs) {
+    return segs.map(function (g) { return [ap(t, g[0]), ap(t, g[1])]; });
+  }
+
+  function moved(t, s) {
+    return { segs: moveSegs(t, s.segs), dots: s.dots.map(function (p) { return ap(t, p); }) };
+  }
+
+  /* registration points: line ends and crossings */
+  function crossings(segs) {
+    var pts = [];
+    function add(p) {
+      if (!pts.some(function (q) { return near(p, q); })) pts.push(p);
+    }
+    segs.forEach(function (g) { add(g[0]); add(g[1]); });
+    for (var i = 0; i < segs.length; i++) {
+      for (var j = i + 1; j < segs.length; j++) {
+        var p = segs[i][0], q = segs[j][0];
+        var rx = segs[i][1][0] - p[0], ry = segs[i][1][1] - p[1];
+        var sx = segs[j][1][0] - q[0], sy = segs[j][1][1] - q[1];
+        var den = rx * sy - ry * sx;
+        if (Math.abs(den) < EPS) continue;
+        var t = ((q[0] - p[0]) * sy - (q[1] - p[1]) * sx) / den;
+        var u = ((q[0] - p[0]) * ry - (q[1] - p[1]) * rx) / den;
+        if (t < -1e-6 || t > 1 + 1e-6 || u < -1e-6 || u > 1 + 1e-6) continue;
+        add([p[0] + t * rx, p[1] + t * ry]);
+      }
+    }
+    return pts;
+  }
+
+  /* every similarity t with t(A) a part of C, dots landing on dots */
+  function matches(A, C) {
+    var a0 = A.segs[0][0], a1 = A.segs[0][1];
+    var W = lines(C.segs), pts = crossings(C.segs), out = [];
+    pts.forEach(function (p) {
+      pts.forEach(function (q) {
+        if (p === q) return;
+        [false, true].forEach(function (flip) {
+          var t = similarity(a0, a1, p, q, flip);
+          if (!partOf(moveSegs(t, A.segs), W)) return;
+          var ok = A.dots.every(function (d) {
+            var m = ap(t, d);
+            return C.dots.some(function (e) { return near(e, m); });
+          });
+          if (ok) out.push(t);
+        });
+      });
+    });
+    return out;
+  }
+
+  /* C - t(left) + t(right); fresh = the lines that were not there before */
+  function applyRule(rule, t, C) {
+    var L = moved(t, rule.left), R = moved(t, rule.right);
+    return {
+      shape: {
+        segs: plus(minus(C.segs, L.segs), R.segs),
+        dots: C.dots.filter(function (d) {
+          return !L.dots.some(function (e) { return near(e, d); });
+        }).concat(R.dots)
+      },
+      fresh: minus(R.segs, C.segs)
+    };
+  }
+
+  function r5(x) { return Math.round(x * 1e5) / 1e5 + 0; }
+
+  /* order-free signature of a set of segments */
+  function keyOf(segs) {
+    return maximal(segs).map(function (g) {
+      var a = r5(g[0][0]) + ',' + r5(g[0][1]), b = r5(g[1][0]) + ',' + r5(g[1][1]);
+      return a < b ? a + ' ' + b : b + ' ' + a;
+    }).sort().join('|');
+  }
+
+  function byFlipRot(u, v) {
+    var a = describe(u), b = describe(v);
+    return (a.flip - b.flip) || (a.rot - b.rot);
+  }
+
+  /* ---- the two rules ---- */
+  var SQ = [[[0, 0], [1, 0]], [[1, 0], [1, 1]], [[1, 1], [0, 1]], [[0, 1], [0, 0]]];
+  var DIAMOND = [[[0.5, 0], [1, 0.5]], [[1, 0.5], [0.5, 1]], [[0.5, 1], [0, 0.5]], [[0, 0.5], [0.5, 0]]];
+  var SHIFTED = SQ.map(function (g) {
+    return g.map(function (p) { return [p[0] + 0.5, p[1] + 0.5]; });
+  });
+  var DOT = [0.3, 0.14];
+
+  var ruleA = { left: shape(SQ), right: shape(SQ.concat(DIAMOND)) };
+  var ruleB = { left: shape(SQ), right: shape(SQ.concat(SHIFTED)) };
+  var ruleBdot = { left: shape(SQ, [DOT]), right: shape(SQ.concat(SHIFTED), [[DOT[0] + 0.5, DOT[1] + 0.5]]) };
+
+  /* ---- figure 2: a derivation, always matching the smallest square ---- */
+  var APPLICATIONS = 7;
+  var deriv = (function () {
+    var C = shape(SQ), frames = [{ kind: 'start', shape: C }];
+    for (var k = 1; k <= APPLICATIONS; k++) {
+      var ms = matches(ruleA.left, C);
+      var smallest = Math.min.apply(null, ms.map(function (t) { return describe(t).scale; }));
+      var t = ms.filter(function (m) {
+        return Math.abs(describe(m).scale - smallest) < 1e-6;
+      }).sort(byFlipRot)[0];
+      var res = applyRule(ruleA, t, C);
+      frames.push({ kind: 'match', k: k, shape: C, t: t, hit: moveSegs(t, ruleA.left.segs), found: ms.length });
+      frames.push({ kind: 'apply', k: k, shape: res.shape, t: t, fresh: res.fresh, found: ms.length });
+      C = res.shape;
+    }
+    return frames;
+  })();
+
+  /* ---- figure 3: all matches of the second rule in one square ---- */
+  var many = (function () {
+    var plain = shape(SQ), dotted = shape(SQ, [DOT]);
+    var ms = matches(ruleB.left, plain).sort(byFlipRot);
+    var withDot = matches(ruleBdot.left, dotted);
+    var keys = {};
+    var items = ms.map(function (t) {
+      var res = applyRule(ruleB, t, plain);
+      keys[keyOf(res.shape.segs)] = true;
+      var survives = withDot.some(function (u) {
+        return ['a', 'b', 'c', 'd', 'e', 'f'].every(function (n) { return Math.abs(u[n] - t[n]) < 1e-6; });
+      });
+      return { t: t, d: describe(t), res: res, survives: survives, resDot: survives ? applyRule(ruleBdot, t, dotted) : null };
+    });
+    return { items: items, results: Object.keys(keys).length, dotMatches: withDot.length };
+  })();
+
+  /* ---- figure 4: the square nobody drew ---- */
+  var emerge = (function () {
+    var C = applyRule(ruleB, ID, shape(SQ)).shape;
+    var stored = SQ.concat(SHIFTED); /* what a symbolic drawing would keep */
+    var ms = matches(ruleA.left, C), groups = [], index = {};
+    ms.forEach(function (t) {
+      var sides = moveSegs(t, SQ), k = keyOf(sides);
+      if (!index[k]) {
+        index[k] = { sides: sides, ts: [] };
+        groups.push(index[k]);
+      }
+      index[k].ts.push(t);
+    });
+    groups.forEach(function (g) {
+      g.t = g.ts.slice().sort(byFlipRot)[0];
+      g.sides = moveSegs(g.t, SQ);
+      g.stored = g.sides.filter(function (s) {
+        return stored.some(function (d) {
+          return (near(s[0], d[0]) && near(s[1], d[1])) || (near(s[0], d[1]) && near(s[1], d[0]));
+        });
+      }).length;
+    });
+    var hidden = groups.filter(function (g) { return g.stored === 0; });
+    var res = applyRule(ruleA, hidden[0].t, C);
+    return { C: C, stored: stored, matches: ms.length, groups: groups, hidden: hidden, res: res };
+  })();
+  /* geometry:end */
+
+  /* ---------- drawing ---------- */
+  var S = Kit.svg;
+
+  /* unit coordinates (y up) to screen: origin at (ox, oy), one unit = s px */
+  function view(ox, oy, s) { return T(s, 0, 0, -s, ox, oy); }
+
+  function xy(p) { return p[0].toFixed(2) + ' ' + p[1].toFixed(2); }
+
+  function drawSegs(g, segs, v, cls, anim) {
+    segs.forEach(function (seg) {
+      var a = ap(v, seg[0]), b = ap(v, seg[1]);
+      var n = S('path', { d: 'M' + xy(a) + 'L' + xy(b), class: cls });
+      if (anim === 'draw') {
+        var len = Math.hypot(b[0] - a[0], b[1] - a[1]).toFixed(1);
+        n.style.setProperty('--len', len);
+        n.style.strokeDasharray = len;
+        n.classList.add('draw');
+      } else if (anim === 'fade') {
+        n.classList.add('fade');
+      }
+      g.appendChild(n);
+    });
+  }
+
+  function drawDots(g, dots, v, r, cls) {
+    dots.forEach(function (d) {
+      var p = ap(v, d);
+      g.appendChild(S('circle', { cx: p[0].toFixed(2), cy: p[1].toFixed(2), r: r, class: cls || 'dot' }));
+    });
+  }
+
+  function text(g, x, y, str, cls) {
+    g.appendChild(S('text', { x: x, y: y, class: cls || null, text: str }));
+  }
+
+  /* a plate: a sheet with registration ticks at the corners and a small label */
+  function plate(g, x, y, w, h, label, tick) {
+    var k = tick || 7;
+    g.appendChild(S('rect', { x: x, y: y, width: w, height: h, class: 'plate' }));
+    [[x, y, -1, -1], [x + w, y, 1, -1], [x, y + h, -1, 1], [x + w, y + h, 1, 1]].forEach(function (c) {
+      g.appendChild(S('path', {
+        class: 'tick',
+        d: 'M' + (c[0] + c[2] * 3) + ' ' + c[1] + 'h' + c[2] * k + 'M' + c[0] + ' ' + (c[1] + c[3] * 3) + 'v' + c[3] * k
+      }));
+    });
+    if (label) text(g, x + 1, y + h + 16, label);
+  }
+
+  /* the rule arrow: tail tick, double shaft, hollow head */
+  function ruleArrow(g, x0, x1, y) {
+    var len = x1 - x0, head = Math.min(15, len * 0.5), hh = head * 0.55, off = Math.min(2.4, hh * 0.4);
+    var xh = x1 - head, tick = hh + 1;
+    g.appendChild(S('path', {
+      class: 'rule-arrow',
+      d: 'M' + x0 + ' ' + (y - tick) + 'v' + 2 * tick +
+        'M' + x0 + ' ' + (y - off) + 'H' + xh + 'M' + x0 + ' ' + (y + off) + 'H' + xh +
+        'M' + xh + ' ' + (y - hh) + 'L' + x1 + ' ' + y + 'L' + xh + ' ' + (y + hh) + 'Z'
+    }));
+  }
+
+  /* construction: centre lines of the unit square */
+  function centreLines(g, v) {
+    drawSegs(g, [[[-0.16, 0.5], [1.16, 0.5]], [[0.5, -0.16], [0.5, 1.16]]], v, 'con');
+  }
+
+  function bbox(segs) {
+    var b = [Infinity, Infinity, -Infinity, -Infinity];
+    segs.forEach(function (s) {
+      s.forEach(function (p) {
+        b[0] = Math.min(b[0], p[0]); b[1] = Math.min(b[1], p[1]);
+        b[2] = Math.max(b[2], p[0]); b[3] = Math.max(b[3], p[1]);
+      });
+    });
+    return b;
+  }
+
+  /* a small copy of a rule: two plates and the arrow. returns the left view */
+  function miniRule(g, rule, x, y, p, gap) {
+    var bR = bbox(rule.right.segs), bL = bbox(rule.left.segs);
+    var u = (p - (p > 70 ? 30 : 18)) / Math.max(bR[2] - bR[0], bR[3] - bR[1]);
+    function vw(px, b) {
+      return view(px + p / 2 - u * (b[0] + b[2]) / 2, y + p / 2 + u * (b[1] + b[3]) / 2, u);
+    }
+    var vL = vw(x, bL), vR = vw(x + p + gap, bR);
+    plate(g, x, y, p, p, null, 4);
+    plate(g, x + p + gap, y, p, p, null, 4);
+    ruleArrow(g, x + p + 7, x + p + gap - 7, y + p / 2);
+    drawSegs(g, rule.left.segs, vL, 'ink thin');
+    drawSegs(g, rule.right.segs, vR, 'ink thin');
+    drawDots(g, rule.left.dots, vL, 2.2);
+    drawDots(g, rule.right.dots, vR, 2.2);
+    return vL;
+  }
+
+  /* the rule's own bottom edge, carried along by t, as a small arrow */
+  function orientMark(g, t, v, anim) {
+    var a = ap(v, ap(t, [0.16, 0.17])), b = ap(v, ap(t, [0.66, 0.17]));
+    var n = Math.hypot(b[0] - a[0], b[1] - a[1]);
+    var ux = (b[0] - a[0]) / n, uy = (b[1] - a[1]) / n, h = Math.min(6, n * 0.35);
+    var l = [b[0] - h * ux - h * 0.6 * uy, b[1] - h * uy + h * 0.6 * ux];
+    var r = [b[0] - h * ux + h * 0.6 * uy, b[1] - h * uy - h * 0.6 * ux];
+    g.appendChild(S('path', { class: 'mark' + (anim ? ' fade' : ''), d: 'M' + xy(a) + 'L' + xy(b) + 'M' + xy(l) + 'L' + xy(b) + 'L' + xy(r) }));
+  }
+
+  function f2(x) { return (Math.abs(x) < 5e-3 ? 0 : x).toFixed(2); }
+  function short(x) { return String(Math.round(x * 100) / 100 + 0); }
+
+  function params(t) {
+    var d = describe(t), rows = [];
+    if (d.flip) rows.push('reflect');
+    rows.push('rotate ' + Math.round(d.rot) + '°');
+    rows.push('scale  ' + f2(d.scale));
+    rows.push('move   (' + f2(d.move[0]) + ', ' + f2(d.move[1]) + ')');
+    return rows;
+  }
+
+  /* ---------- figure 1: the rule ---------- */
+  function drawRule(g, f, narrow, anim) {
+    var W = narrow ? 390 : 900, H = narrow ? 216 : 400;
+    var pw = narrow ? 150 : 300, ph = narrow ? 168 : 316, gap = narrow ? 50 : 120, s = narrow ? 88 : 180;
+    var x1 = (W - 2 * pw - gap) / 2, x2 = x1 + pw + gap, y = narrow ? 14 : 28;
+    var v1 = view(x1 + (pw - s) / 2, y + (ph + s) / 2, s), v2 = view(x2 + (pw - s) / 2, y + (ph + s) / 2, s);
+    var added = minus(ruleA.right.segs, ruleA.left.segs);
+    plate(g, x1, y, pw, ph, 'Left side');
+    plate(g, x2, y, pw, ph, 'Right side');
+    ruleArrow(g, x1 + pw + (narrow ? 9 : 30), x2 - (narrow ? 9 : 30), y + ph / 2);
+    centreLines(g, v1);
+    centreLines(g, v2);
+    drawSegs(g, ruleA.left.segs, v1, f === 2 ? 'hit' : 'ink', f === 2 && anim ? 'fade' : null);
+    if (f === 1) drawSegs(g, ruleA.right.segs, v2, 'ink', anim ? 'draw' : null);
+    if (f === 2) {
+      drawSegs(g, ruleA.left.segs, v2, 'ink');
+      drawSegs(g, added, v2, 'new', anim ? 'fade' : null);
+    }
+    return [W, H];
+  }
+
+  /* ---------- figure 2: the derivation ---------- */
+  function drawDerivation(g, f, narrow, anim) {
+    var W = narrow ? 390 : 900, H = narrow ? 234 : 430;
+    var px = narrow ? 12 : 440, py = narrow ? 10 : 20, ps = narrow ? 200 : 376, s = narrow ? 164 : 320;
+    var v = view(px + (ps - s) / 2, py + (ps + s) / 2, s);
+    var mx = narrow ? 244 : 60, my = narrow ? 12 : 20, mp = narrow ? 54 : 96, mg = narrow ? 26 : 56;
+    var d = deriv[f];
+    plate(g, px, py, ps, ps, 'Drawing');
+    miniRule(g, ruleA, mx, my, mp, mg);
+    centreLines(g, v);
+    if (d.kind === 'apply') {
+      drawSegs(g, minus(d.shape.segs, d.fresh), v, 'ink');
+      drawSegs(g, d.fresh, v, 'new', anim ? 'draw' : null);
+    } else {
+      drawSegs(g, d.shape.segs, v, 'ink');
+      if (d.kind === 'match') drawSegs(g, d.hit, v, 'hit', anim ? 'fade' : null);
+    }
+    var ry = my + mp + (narrow ? 30 : 48), lh = narrow ? 16 : 22;
+    if (d.kind === 'start') {
+      text(g, mx, ry, 'Start: one square', 'strong');
+    } else {
+      text(g, mx, ry, (d.kind === 'match' ? 'Match ' : 'Replace ') + d.k + ' of ' + APPLICATIONS, 'strong');
+      params(d.t).forEach(function (row, i) { text(g, mx, ry + lh * (i + 1) + 2, row, 'par'); });
+      text(g, mx, ry + lh * 4 + 10, d.found + ' matches found');
+    }
+    return [W, H];
+  }
+
+  /* ---------- figure 3: eight matches, then a label ---------- */
+  function drawMany(g, f, narrow, anim) {
+    var W = narrow ? 390 : 900, H = narrow ? 252 : 380;
+    var rule = f >= 3 ? ruleBdot : ruleB;
+    var vL = miniRule(g, rule, narrow ? 12 : 30, narrow ? 10 : 30, narrow ? 48 : 100, narrow ? 28 : 52);
+    if (f === 1) orientMark(g, ID, vL, false);
+
+    var note = [
+      'The same square, eight times',
+      many.items.length + ' matches',
+      many.items.length + ' matches, ' + many.results + ' different results',
+      many.items.length + ' candidates, ' + many.dotMatches + ' passes the dot',
+      many.dotMatches + ' match, ' + many.dotMatches + ' result'
+    ][f];
+    text(g, narrow ? 156 : 30, narrow ? 38 : 176, note, 'strong');
+
+    var gx = narrow ? 7 : 318, cw = narrow ? 94 : 143, s = narrow ? 34 : 60;
+    var rows = narrow ? [106, 196] : [92, 270];
+    var r = narrow ? 2.6 : 3.4;
+    many.items.forEach(function (it, i) {
+      var cx = gx + cw * ((i % 4) + 0.5), cy = rows[i < 4 ? 0 : 1];
+      var v = view(cx - s / 2, cy + s / 2, s);
+      var out = f >= 3 && !it.survives;
+      var p = S('g', { class: out ? 'off' : null });
+      var rot = Math.round(it.d.rot) + '°';
+      if (f === 0) {
+        drawSegs(p, SQ, v, 'ink');
+      } else if (f === 1) {
+        drawSegs(p, SQ, v, 'hit', anim ? 'fade' : null);
+        orientMark(p, it.t, v, anim);
+      } else if (f === 2) {
+        drawSegs(p, minus(it.res.shape.segs, it.res.fresh), v, 'ink');
+        drawSegs(p, it.res.fresh, v, 'new', anim ? 'draw' : null);
+      } else if (f === 3) {
+        drawSegs(p, SQ, v, out ? 'ghost' : 'hit');
+        drawDots(p, [DOT], v, r);
+        drawDots(p, [ap(it.t, DOT)], v, r + 3, 'ring' + (anim ? ' fade' : ''));
+      } else if (out) {
+        drawSegs(p, SQ, v, 'ghost');
+        drawDots(p, [DOT], v, r);
+      } else {
+        drawSegs(p, minus(it.resDot.shape.segs, it.resDot.fresh), v, 'ink');
+        drawSegs(p, it.resDot.fresh, v, 'new', anim ? 'draw' : null);
+        drawDots(p, it.resDot.shape.dots, v, r);
+      }
+      if (f >= 1) {
+        var label = narrow ? (it.d.flip ? 'reflect, ' + rot : rot) : (it.d.flip ? 'reflect, rotate ' + rot : 'rotate ' + rot);
+        var tx = S('text', { x: cx, y: cy + s + (narrow ? 14 : 20), class: 'par', 'text-anchor': 'middle', text: label });
+        p.appendChild(tx);
+      }
+      g.appendChild(p);
+    });
+    return [W, H];
+  }
+
+  /* ---------- figure 4: emergence ---------- */
+  function segText(sg) {
+    return '(' + short(sg[0][0]) + ', ' + short(sg[0][1]) + ') – (' + short(sg[1][0]) + ', ' + short(sg[1][1]) + ')';
+  }
+
+  function drawEmergence(g, f, narrow, anim) {
+    var W = narrow ? 390 : 900, H = narrow ? 228 : 400;
+    var px = narrow ? 10 : 40, py = narrow ? 10 : 20, ps = narrow ? 192 : 352, s = narrow ? 110 : 204;
+    var v = view(px + (ps - 1.5 * s) / 2, py + (ps + 1.5 * s) / 2, s);
+    var cx = narrow ? 222 : 460, lh = narrow ? 13.5 : 21;
+    var small = emerge.hidden[0];
+    plate(g, px, py, ps, ps, 'Drawing');
+
+    if (f === 3) {
+      drawSegs(g, minus(emerge.res.shape.segs, emerge.res.fresh), v, 'ink');
+      drawSegs(g, emerge.res.fresh, v, 'new', anim ? 'draw' : null);
+    } else {
+      drawSegs(g, emerge.C.segs, v, 'ink');
+      if (f >= 1) drawSegs(g, small.sides, v, 'hit', f === 1 && anim ? 'fade' : null);
+      if (f === 2) {
+        var ends = [];
+        emerge.stored.forEach(function (sg) { ends.push(sg[0], sg[1]); });
+        drawDots(g, ends, v, narrow ? 2.8 : 3.6, 'node');
+      }
+    }
+
+    if (f === 2) {
+      var y0 = narrow ? 22 : 42;
+      text(g, cx, y0, emerge.stored.length + ' stored segments', 'strong');
+      emerge.stored.forEach(function (sg, i) { text(g, cx, y0 + (narrow ? 16 : 26) + i * lh, segText(sg), 'par'); });
+      var y1 = y0 + (narrow ? 16 : 26) + emerge.stored.length * lh + (narrow ? 10 : 18);
+      text(g, cx, y1, 'Its sides: ' + small.stored + ' of 4 stored', 'strong');
+      small.sides.forEach(function (sg, i) { text(g, cx, y1 + (narrow ? 15 : 24) + i * lh, segText(sg), 'par miss'); });
+    } else {
+      var mp = narrow ? 60 : 96, mg = narrow ? 36 : 56, my = narrow ? 10 : 20;
+      var ty = my + mp + (narrow ? 28 : 46), th = narrow ? 16 : 22;
+      miniRule(g, f === 3 ? ruleA : ruleB, cx, my, mp, mg);
+      if (f === 0) {
+        text(g, cx, ty, 'Second rule, applied once', 'strong');
+      } else if (f === 1) {
+        var drawn = emerge.groups.length - emerge.hidden.length;
+        text(g, cx, ty, emerge.groups.length + ' squares found', 'strong');
+        text(g, cx, ty + th, drawn + ' drawn, ' + emerge.hidden.length + ' emergent');
+      } else {
+        text(g, cx, ty, 'First rule, applied here', 'strong');
+        params(small.t).forEach(function (row, i) { text(g, cx, ty + th * (i + 1) + 2, row, 'par'); });
+      }
+    }
+    return [W, H];
+  }
+
+  /* ---------- one step index per figure: scrolling and the player both set it ---------- */
+  var armed = false; /* nothing animates until the reader has acted */
+
+  function figure(id, opts) {
+    var sec = document.getElementById(id);
+    var fig = sec.querySelector('.stage');
+    var svg = fig.querySelector('svg');
+    var frame = 0, wasNarrow = null;
+
+    function isNarrow() { return fig.getBoundingClientRect().width < 700; }
+
+    function paint(anim) {
+      var narrow = isNarrow(), g = S('g');
+      var size = opts.draw(g, frame, narrow, anim);
+      wasNarrow = narrow;
+      svg.setAttribute('viewBox', '0 0 ' + size[0] + ' ' + size[1]);
+      svg.classList.toggle('narrow', narrow);
+      svg.replaceChildren(g);
+    }
+
+    var player = Kit.player(sec.querySelector('.player-host'), {
+      count: opts.count,
+      interval: opts.interval || 1300,
+      label: opts.label,
+      onStep: function (i) {
+        var forward = i === frame + 1;
+        frame = i;
+        paint(armed && !Kit.reduced && forward);
+      }
+    });
+
+    Kit.scrolly(sec, function (i) {
+      player.pause();
+      player.go(opts.map[i]);
+    });
+
+    function refit() { if (isNarrow() !== wasNarrow) paint(false); }
+    if (window.ResizeObserver) new ResizeObserver(refit).observe(fig);
+    else window.addEventListener('resize', refit);
+  }
+
+  figure('s1', { count: 3, map: [0, 1, 2], draw: drawRule });
+  figure('s2', {
+    count: deriv.length,
+    map: [0, 1, 2, 3, deriv.length - 1],
+    draw: drawDerivation,
+    interval: 900,
+    label: function (i) { return i === 0 ? 'start' : 'rule ' + Math.ceil(i / 2) + ' / ' + APPLICATIONS; }
+  });
+  figure('s3', { count: 5, map: [0, 1, 2, 3, 4], draw: drawMany });
+  figure('s4', { count: 4, map: [0, 1, 2, 3], draw: drawEmergence });
+
+  /* cover: the end of the derivation, static */
+  (function () {
+    var g = S('g');
+    drawSegs(g, deriv[deriv.length - 1].shape.segs, view(12, 188, 176), 'ink thin');
+    document.getElementById('cover').replaceChildren(g);
+  })();
+
+  armed = true;
+})();
+</script>
+</body>
+</html>
