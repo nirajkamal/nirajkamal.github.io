@@ -167,7 +167,7 @@
         <div class="head-text">
         <p class="kind"><span class="tag">Talk</span></p>
         <h1>Driving the autonomous future</h1>
-        <p class="lead">How a self-driving car works, in five steps, with the slides from the talk.</p>
+        <p class="lead">How a self-driving car sees, decides and drives, explained in five steps with the slides and the recording of my lecture.</p>
         </div>
         <figure class="head-fig slide"><a href="../assets/talks/driving/slides/s01.jpg"><img src="../assets/talks/driving/slides/s01.jpg" width="1260" height="680" fetchpriority="high" alt="Slide 1 of the lecture: The opening slide"></a><figcaption>The opening slide.</figcaption></figure>
         <dl class="facts">
@@ -182,11 +182,13 @@
     <section class="sec" aria-labelledby="hist-h">
       <div class="wrap">
         <h2 id="hist-h">History of self-driving</h2>
-        <p class="prose">Self-driving has been around since 1986, when Ernst Dickmanns ran Project Prometheus on the best computers of the day. The DARPA challenges came next, and the first commercial cars with level 1 and level 2 assistance arrived in 2012.</p>
+        <p class="prose">Self-driving cars are older than most people expect. In 1986, Ernst Dickmanns and his team in Germany drove a research car on a stretch of autobahn that was not yet open to the public. The car used early computer vision to find the lane and keep itself in the middle of it, and it could track six other cars at a time.</p>
+        <p class="prose">The first commercial cars with level 1 and level 2 assistance, such as automatic braking and lane keeping, came from carmakers like Mercedes-Benz and BMW around 2012. Tesla made the idea mainstream in 2015 with Autopilot, and Waymo followed in 2016.</p>
+        <p class="prose">Engineers describe autonomy in levels. Level 1 controls the speed, which is the longitudinal direction. Level 2 also steers, which is the lateral direction. At level 3 the car drives itself, while a person still sits in the driver&rsquo;s seat without watching the road all the time. At level 4 nobody needs to sit in front, but only within a mapped area, and this is where Waymo is today. Level 5 would drive anywhere, without a geographic limit.</p>
         <div class="slides three">
-          <figure class="slide"><a href="../assets/talks/driving/slides/s12.jpg"><img src="../assets/talks/driving/slides/s12.jpg" width="1260" height="680" loading="lazy" alt="Slide 12 of the lecture: Project Prometheus, 1986"></a><figcaption>Project Prometheus, 1986. <span>Project Prometheus</span></figcaption></figure>
-          <figure class="slide"><a href="../assets/talks/driving/slides/s13.jpg"><img src="../assets/talks/driving/slides/s13.jpg" width="1260" height="680" loading="lazy" alt="Slide 13 of the lecture: From Prometheus to the first commercial cars"></a><figcaption>From Prometheus to the first commercial cars. <span>caranddriver.com</span></figcaption></figure>
-          <figure class="slide"><a href="../assets/talks/driving/slides/s14.jpg"><img src="../assets/talks/driving/slides/s14.jpg" width="1260" height="680" loading="lazy" alt="Slide 14 of the lecture: The six levels of autonomy"></a><figcaption>The six levels of autonomy. <span>SAE International</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s12.jpg"><img src="../assets/talks/driving/slides/s12.jpg" width="1260" height="680" loading="lazy" alt="Slide 12 of the lecture: Project Prometheus, 1986"></a><figcaption>Project Prometheus, 1986. <span>Source: Project Prometheus</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s13.jpg"><img src="../assets/talks/driving/slides/s13.jpg" width="1260" height="680" loading="lazy" alt="Slide 13 of the lecture: From Prometheus to the first commercial cars"></a><figcaption>From Prometheus to the first commercial cars. <span>Source: caranddriver.com</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s14.jpg"><img src="../assets/talks/driving/slides/s14.jpg" width="1260" height="680" loading="lazy" alt="Slide 14 of the lecture: The six levels of autonomy"></a><figcaption>The six levels of autonomy. <span>Source: SAE International</span></figcaption></figure>
         </div>
       </div>
     </section>
@@ -194,9 +196,10 @@
     <section class="sec" aria-labelledby="five-h">
       <div class="wrap">
         <h2 id="five-h">Five steps</h2>
-        <p class="prose">A self-driving stack answers five questions in order. The model below is the junction from my planning slides. Step through it, and drag it to turn it.</p>
+        <p class="prose">Most self-driving cars use a modular design, in which separate systems answer five questions in order. Perception asks what is around the car. Localization asks where the car is. Prediction asks what everyone else will do. Planning decides what the car should do, and control makes the car do it.</p>
+        <p class="prose">The model below is the road junction from my planning slides. Step through the five tabs to see each layer, and drag the model to turn it.</p>
         <div class="slides one">
-          <figure class="slide"><a href="../assets/talks/driving/slides/s15.jpg"><img src="../assets/talks/driving/slides/s15.jpg" width="1260" height="680" loading="lazy" alt="Slide 15 of the lecture: Perception, localization and scene representation, prediction, planning and decision making, control"></a><figcaption>Perception, localization and scene representation, prediction, planning and decision making, control. <span>after Prof. Arjun Jain</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s15.jpg"><img src="../assets/talks/driving/slides/s15.jpg" width="1260" height="680" loading="lazy" alt="Slide 15 of the lecture: Perception, localization and scene representation, prediction, planning and decision making, control"></a><figcaption>Perception, localization and scene representation, prediction, planning and decision making, control. <span>Source: after Prof. Arjun Jain</span></figcaption></figure>
         </div>
         <figure class="stage fig-panel" id="stage" data-step="1">
           <div class="stage-pic"><div id="scene3d" aria-hidden="true"></div><img id="scene" src="../assets/talks/driving/plan-4-optimised.jpg" width="960" height="540" alt="A road junction seen from above on a grid. Cells off the road are filled rose. A light blue corridor follows the road, and coloured paths show where the red car and three blue cars will go."><p class="turn">Drag to turn<button type="button" id="scene-reset">Reset view</button></p></div>
@@ -219,27 +222,29 @@
     <section class="sec" aria-labelledby="per-h">
       <div class="wrap">
         <h2 id="per-h">Perception</h2>
-        <p class="prose">The first step is to see. The difficult cases are the ones that the training data did not cover: odd vehicles, a car carrying cars, signs that need reading.</p>
+        <p class="prose">Perception is the first step, and the road makes it hard. At a construction site the car may have to leave its lane to avoid the cones. A bicycle can be mounted on a car, and several cars can ride on a truck, so a model trained on separate classes may count them wrongly.</p>
+        <p class="prose">Speed signs are a problem of their own, because some apply only at certain times, such as 25 miles per hour on school days. In a modular system a separate unit reads these signs. Signs and rules also change from country to country, so a model needs data, and often separate weights, for each region.</p>
         <div class="slides two">
-          <figure class="slide"><a href="../assets/talks/driving/slides/s17.jpg"><img src="../assets/talks/driving/slides/s17.jpg" width="1260" height="680" loading="lazy" alt="Slide 17 of the lecture: A night street, half hidden"></a><figcaption>A night street, half hidden. <span>Karpathy's talk, 2021</span></figcaption></figure>
-          <figure class="slide"><a href="../assets/talks/driving/slides/s18.jpg"><img src="../assets/talks/driving/slides/s18.jpg" width="1260" height="680" loading="lazy" alt="Slide 18 of the lecture: Vehicles that fit no class"></a><figcaption>Vehicles that fit no class. <span>Karpathy's talk, 2021</span></figcaption></figure>
-          <figure class="slide"><a href="../assets/talks/driving/slides/s19.jpg"><img src="../assets/talks/driving/slides/s19.jpg" width="1260" height="680" loading="lazy" alt="Slide 19 of the lecture: "Is that one car, four cars, two cars?""></a><figcaption>"Is that one car, four cars, two cars?" <span>Karpathy's talk, 2019</span></figcaption></figure>
-          <figure class="slide"><a href="../assets/talks/driving/slides/s20.jpg"><img src="../assets/talks/driving/slides/s20.jpg" width="1260" height="680" loading="lazy" alt="Slide 20 of the lecture: Signs that have to be read, not recognised"></a><figcaption>Signs that have to be read, not recognised. <span>Karpathy's talk, 2019</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s17.jpg"><img src="../assets/talks/driving/slides/s17.jpg" width="1260" height="680" loading="lazy" alt="Slide 17 of the lecture: A night street, half hidden"></a><figcaption>A night street, half hidden. <span>Source: Karpathy's talk, 2021</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s18.jpg"><img src="../assets/talks/driving/slides/s18.jpg" width="1260" height="680" loading="lazy" alt="Slide 18 of the lecture: Vehicles that fit no class"></a><figcaption>Vehicles that fit no class. <span>Source: Karpathy's talk, 2021</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s19.jpg"><img src="../assets/talks/driving/slides/s19.jpg" width="1260" height="680" loading="lazy" alt="Slide 19 of the lecture: is that one car, four cars or two cars?"></a><figcaption>"Is that one car, four cars, two cars?" <span>Source: Karpathy's talk, 2019</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s20.jpg"><img src="../assets/talks/driving/slides/s20.jpg" width="1260" height="680" loading="lazy" alt="Slide 20 of the lecture: Signs that have to be read, not recognised"></a><figcaption>Signs that have to be read, not recognised. <span>Source: Karpathy's talk, 2019</span></figcaption></figure>
         </div>
-        <p class="prose">Therefore the data is prepared in a loop: deploy, find where the model is inaccurate, collect more of those cases, label, train and test again.</p>
+        <p class="prose">To collect such data, companies run a data engine. Tesla describes one, and many others work the same way. A fleet of test cars with safety drivers drives through cities, and the team finds the situations in which the model fails. These situations are recreated in simulation, more data of the same kind is collected, and the model is retrained and deployed again. The loop repeats until the error rate is very low.</p>
         <div class="slides one">
-          <figure class="slide"><a href="../assets/talks/driving/slides/s21.jpg"><img src="../assets/talks/driving/slides/s21.jpg" width="1260" height="680" loading="lazy" alt="Slide 21 of the lecture: The data engine"></a><figcaption>The data engine. <span>Karpathy's talk, 2019</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s21.jpg"><img src="../assets/talks/driving/slides/s21.jpg" width="1260" height="680" loading="lazy" alt="Slide 21 of the lecture: The data engine"></a><figcaption>The data engine. <span>Source: Karpathy's talk, 2019</span></figcaption></figure>
         </div>
-        <p class="prose">The car sees with three kinds of sensor.</p>
+        <p class="prose">The car sees with three kinds of sensor. Cameras feed convolutional neural networks, and a car usually has several facing forward and a few facing back. Radar measures distance well, but its picture is coarse. Lidar gives a sharp three-dimensional picture, but it needs more processing, so it delivers fewer frames per second than a camera. The three streams have to be synchronised before they can be combined.</p>
         <div class="slides three">
-          <figure class="slide clip"><video src="../assets/talks/driving/clips/cameras.mp4" poster="../assets/talks/driving/clips/cameras.jpg" muted loop playsinline preload="none" aria-label="Cameras"></video><figcaption>Cameras. <span>Waymo Driver, perception handbook</span></figcaption></figure>
-          <figure class="slide clip"><video src="../assets/talks/driving/clips/radar.mp4" poster="../assets/talks/driving/clips/radar.jpg" muted loop playsinline preload="none" aria-label="Radar"></video><figcaption>Radar. <span>Waymo Driver, perception handbook</span></figcaption></figure>
-          <figure class="slide clip"><video src="../assets/talks/driving/clips/lidar.mp4" poster="../assets/talks/driving/clips/lidar.jpg" muted loop playsinline preload="none" aria-label="Lidar"></video><figcaption>Lidar. <span>Waymo Driver, perception handbook</span></figcaption></figure>
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/cameras.mp4" poster="../assets/talks/driving/clips/cameras.jpg" muted loop playsinline preload="none" aria-label="Cameras"></video><figcaption>Cameras. <span>Source: Waymo Driver, perception handbook</span></figcaption></figure>
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/radar.mp4" poster="../assets/talks/driving/clips/radar.jpg" muted loop playsinline preload="none" aria-label="Radar"></video><figcaption>Radar. <span>Source: Waymo Driver, perception handbook</span></figcaption></figure>
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/lidar.mp4" poster="../assets/talks/driving/clips/lidar.jpg" muted loop playsinline preload="none" aria-label="Lidar"></video><figcaption>Lidar. <span>Source: Waymo Driver, perception handbook</span></figcaption></figure>
         </div>
-        <p class="prose">No single sensor is enough. Cameras have less accuracy along the direction of travel, radar has less accuracy sideways, and fusing them increases accuracy. Some stacks use many cameras and nothing else.</p>
+        <p class="prose">Each sensor has its own strengths and weaknesses, so the car combines them into one estimate of its surroundings. Some companies fuse all the sensors in the car. Tesla uses cameras alone on the road, but it trains with lidar, radar and cameras together. The labels from this accurate system then train a vision model that needs only cameras. This is a form of distillation, in which a smaller model learns to imitate a larger one, and it lowers the cost of every car that is sold. DeepSeek used the same idea for language models.</p>
+        <p class="prose">A fusion module merges the detections. The camera reports a person at a certain bearing, the radar adds the distance, and the lidar adds detail. A Kalman filter combines these inputs into one estimate of where each object is and how fast it moves.</p>
         <div class="slides two">
-          <figure class="slide"><a href="../assets/talks/driving/slides/s25.jpg"><img src="../assets/talks/driving/slides/s25.jpg" width="1260" height="680" loading="lazy" alt="Slide 25 of the lecture: Sensor fusion, and the vision-only alternative"></a><figcaption>Sensor fusion, and the vision-only alternative. <span>Waymo Driver, perception handbook; Karpathy's talk</span></figcaption></figure>
-          <figure class="slide"><a href="../assets/talks/driving/slides/s26.jpg"><img src="../assets/talks/driving/slides/s26.jpg" width="1260" height="680" loading="lazy" alt="Slide 26 of the lecture: One fusion architecture, sensor by sensor"></a><figcaption>One fusion architecture, sensor by sensor. <span>Illuri Sandeep, Medium</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s25.jpg"><img src="../assets/talks/driving/slides/s25.jpg" width="1260" height="680" loading="lazy" alt="Slide 25 of the lecture: Sensor fusion, and the vision-only alternative"></a><figcaption>Sensor fusion, and the vision-only alternative. <span>Source: Waymo Driver, perception handbook; Karpathy's talk</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s26.jpg"><img src="../assets/talks/driving/slides/s26.jpg" width="1260" height="680" loading="lazy" alt="Slide 26 of the lecture: One fusion architecture, sensor by sensor"></a><figcaption>One fusion architecture, sensor by sensor. <span>Source: Illuri Sandeep, Medium</span></figcaption></figure>
         </div>
       </div>
     </section>
@@ -247,12 +252,14 @@
     <section class="sec" aria-labelledby="loc-h">
       <div class="wrap">
         <h2 id="loc-h">Localization and scene representation</h2>
-        <p class="prose">The car places itself on a map and builds a representation of the scene in which it can plan. An HD map is optional, and is used for the higher-level features.</p>
+        <p class="prose">Knowing what is around the car is not enough. The car also needs to know where it is. Anyone who has used a phone map with a broken compass knows the problem. The map shows the street, but not which way to walk. A car needs its position, speed, heading and orientation on the map before it can decide to turn left or right.</p>
+        <p class="prose">Self-driving cars use maps that carry extra information for each lane, such as the speed limit and whether a turn is allowed. Once the car is placed on such a map, its problem becomes much smaller. It knows, for example, that it must stay under a certain speed and that it may turn left at the next junction.</p>
+        <p class="prose">The car then shrinks the problem further with an occupancy map. Buildings, trees and parked cars do not move, so the planner never needs to consider a path through them. Everything they cover is marked as occupied, and only the free space is left for planning.</p>
         <div class="slides two">
-          <figure class="slide clip"><video src="../assets/talks/driving/clips/fusion-localization.mp4" poster="../assets/talks/driving/clips/fusion-localization.jpg" muted loop playsinline preload="none" aria-label="Fused objects placed on the map"></video><figcaption>Fused objects placed on the map. <span>Waymax</span></figcaption></figure>
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/fusion-localization.mp4" poster="../assets/talks/driving/clips/fusion-localization.jpg" muted loop playsinline preload="none" aria-label="Fused objects placed on the map"></video><figcaption>Fused objects placed on the map. <span>Source: Waymax</span></figcaption></figure>
           <figure class="slide"><a href="../assets/talks/driving/slides/s30.jpg"><img src="../assets/talks/driving/slides/s30.jpg" width="1260" height="680" loading="lazy" alt="Slide 30 of the lecture: The scene as the car holds it"></a><figcaption>The scene as the car holds it.</figcaption></figure>
           <figure class="slide"><a href="../assets/talks/driving/slides/s31.jpg"><img src="../assets/talks/driving/slides/s31.jpg" width="1260" height="680" loading="lazy" alt="Slide 31 of the lecture: Sensor view plus HD map"></a><figcaption>Sensor view plus HD map.</figcaption></figure>
-          <figure class="slide"><a href="../assets/talks/driving/slides/s32.jpg"><img src="../assets/talks/driving/slides/s32.jpg" width="1260" height="680" loading="lazy" alt="Slide 32 of the lecture: An occupancy map of the scene"></a><figcaption>An occupancy map of the scene. <span>Elluswamy's talk, CVPR 2023, Tesla</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s32.jpg"><img src="../assets/talks/driving/slides/s32.jpg" width="1260" height="680" loading="lazy" alt="Slide 32 of the lecture: An occupancy map of the scene"></a><figcaption>An occupancy map of the scene. <span>Source: Elluswamy's talk, CVPR 2023, Tesla</span></figcaption></figure>
         </div>
       </div>
     </section>
@@ -260,10 +267,10 @@
     <section class="sec" aria-labelledby="pred-h">
       <div class="wrap">
         <h2 id="pred-h">Prediction</h2>
-        <p class="prose">Everything that moves gets a forecast: where it is likely to be over the next few seconds.</p>
+        <p class="prose">Before the car can plan, it needs to know what everyone else plans to do. A prediction model estimates where each other road user will be over the next few seconds. In the slides below, it forecasts the next five positions of a cyclist, so that the car can plan a path that stays clear of them.</p>
         <div class="slides two">
-          <figure class="slide clip"><video src="../assets/talks/driving/clips/prediction-b.mp4" poster="../assets/talks/driving/clips/prediction-b.jpg" muted loop playsinline preload="none" aria-label="Predicted paths of the vehicles around the car"></video><figcaption>Predicted paths of the vehicles around the car. <span>Nvidia Drive Labs</span></figcaption></figure>
-          <figure class="slide"><a href="../assets/talks/driving/slides/s35.jpg"><img src="../assets/talks/driving/slides/s35.jpg" width="1260" height="680" loading="lazy" alt="Slide 35 of the lecture: Predictions drawn into the scene"></a><figcaption>Predictions drawn into the scene. <span>dailymail.co.uk</span></figcaption></figure>
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/prediction-b.mp4" poster="../assets/talks/driving/clips/prediction-b.jpg" muted loop playsinline preload="none" aria-label="Predicted paths of the vehicles around the car"></video><figcaption>Predicted paths of the vehicles around the car. <span>Source: Nvidia Drive Labs</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s35.jpg"><img src="../assets/talks/driving/slides/s35.jpg" width="1260" height="680" loading="lazy" alt="Slide 35 of the lecture: Predictions drawn into the scene"></a><figcaption>Predictions drawn into the scene. <span>Source: dailymail.co.uk</span></figcaption></figure>
         </div>
       </div>
     </section>
@@ -271,7 +278,7 @@
     <section class="sec" aria-labelledby="plan-h">
       <div class="wrap">
         <h2 id="plan-h">Planning and decision making</h2>
-        <p class="prose">The planner chooses a manoeuvre, sideways and lengthways.</p>
+        <p class="prose">Planning decides what the car does next. In a modular system, separate features handle separate manoeuvres. Lane following, lane keeping and cruise control manage the speed along the road. Lane changes and junctions are handled by features for sideways movement. Depending on the situation, one of these features takes control.</p>
         <div class="pair tree">
           <div class="way">
             <h3>Sideways</h3>
@@ -291,8 +298,9 @@
             </ul>
           </div>
         </div>
-        <p class="tree-note">The main planner picks one manoeuvre from each list. Beneath it a reflex layer, collision prevention and emergency braking, holds the safety bounds whatever the planner decides.</p>
-        <p class="prose">Then it has to find a path. These four slides are the example I use. The rose areas are occupancy: the cells that cannot be driven on. Within the drivable area, the mission plan narrows down where to drive. Then the car navigates by the trajectories of the other actors.</p>
+        <p class="tree-note">The main planner works like a brain. Beneath it sits a second layer that works like a spinal cord. This supervisor treats the driving software as just another driver and watches it. If it predicts a collision less than half a second away, for example with a pedestrian, it brakes the car on its own.</p>
+        <p class="prose">Next, the car has to find a path, and the four slides below show how the problem narrows. First, the occupied cells (in rose) are removed, which leaves the drivable area. Second, the mission plan from the navigation narrows this area to a corridor along the route. Third, the predicted trajectories of the other road users mark where the car should not be. Finally, the car optimises its own trajectory within what is left.</p>
+        <p class="prose">Once the problem is this constrained, even a simple method such as a rapidly exploring random tree (RRT) finds a good path. Production cars use more advanced planners. The last step, control, makes sure that the steering and the motors follow the planned trajectory.</p>
         <figure class="stage fig-panel" id="frames">
           <div class="stage-pic"><img id="frame-img" src="../assets/talks/driving/plan-1-grid.jpg" width="960" height="540" alt="A road junction seen from above on a grid: cells off the road are filled purple, a red car and three blue cars sit on the free cells."></div>
           <div class="fig-pills" role="group" aria-label="The four frames">
@@ -307,7 +315,7 @@
           </div>
         </figure>
         <div class="slides two">
-          <figure class="slide clip"><video src="../assets/talks/driving/clips/planning.mp4" poster="../assets/talks/driving/clips/planning.jpg" muted loop playsinline preload="none" aria-label="A planner at work in simulation"></video><figcaption>A planner at work in simulation. <span>Realtime Robotics</span></figcaption></figure>
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/planning.mp4" poster="../assets/talks/driving/clips/planning.jpg" muted loop playsinline preload="none" aria-label="A planner at work in simulation"></video><figcaption>A planner at work in simulation. <span>Source: Realtime Robotics</span></figcaption></figure>
           <figure class="slide clip"><video src="../assets/talks/driving/clips/localization-planning.mp4" poster="../assets/talks/driving/clips/localization-planning.jpg" muted loop playsinline preload="none" aria-label="Localization and planning together"></video><figcaption>Localization and planning together.</figcaption></figure>
         </div>
       </div>
@@ -316,7 +324,8 @@
     <section class="sec" aria-labelledby="two-h">
       <div class="wrap">
         <h2 id="two-h">Modular and end-to-end</h2>
-        <p class="prose">The five steps can be five separate systems, or one network trained from sensors to controls.</p>
+        <p class="prose">The five steps can be five separate systems, or one large network that maps sensor data directly to steering and braking. A modular system lets each team work on one stage, and when something goes wrong, the team can see which stage failed. However, an error in one stage can cascade into the next, and the whole system is large to maintain.</p>
+        <p class="prose">An end-to-end network is easy to start with. A student can train one on a driving game such as GTA, or on a toy car in a backyard. It is hard to debug, though. When it makes a mistake, nobody can say which layer or which weights caused it, so few companies use it on real roads. Wayve, a company in London, tests end-to-end driving and visualises which neurons activate for each decision, so that a decision can be traced back.</p>
         <div class="pair">
           <div class="way">
             <svg viewBox="0 0 560 150" role="img" aria-label="Five boxes in a row joined by arrows: perception, localization, prediction, planning, control.">
@@ -347,8 +356,8 @@
             </ul>
           </div>
         <div class="slides two">
-          <figure class="slide"><a href="../assets/talks/driving/slides/s51.jpg"><img src="../assets/talks/driving/slides/s51.jpg" width="1260" height="680" loading="lazy" alt="Slide 51 of the lecture: End-to-end with interpretable outputs"></a><figcaption>End-to-end with interpretable outputs. <span>Wayve</span></figcaption></figure>
-          <figure class="slide"><a href="../assets/talks/driving/slides/s52.jpg"><img src="../assets/talks/driving/slides/s52.jpg" width="1260" height="680" loading="lazy" alt="Slide 52 of the lecture: An end-to-end variational model"></a><figcaption>An end-to-end variational model. <span>Amini et al., ICRA 2019</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s51.jpg"><img src="../assets/talks/driving/slides/s51.jpg" width="1260" height="680" loading="lazy" alt="Slide 51 of the lecture: End-to-end with interpretable outputs"></a><figcaption>End-to-end with interpretable outputs. <span>Source: Wayve</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s52.jpg"><img src="../assets/talks/driving/slides/s52.jpg" width="1260" height="680" loading="lazy" alt="Slide 52 of the lecture: An end-to-end variational model"></a><figcaption>An end-to-end variational model. <span>Source: Amini et al., ICRA 2019</span></figcaption></figure>
         </div>
       </div>
     </section>
@@ -356,25 +365,34 @@
     <section class="sec" aria-labelledby="safe-h">
       <div class="wrap">
         <h2 id="safe-h">Safety and simulation</h2>
-        <p class="prose">Real roads cannot supply enough miles, or enough near-accidents, to prove a car is safe. Millions of cars of a model are driven every day, so the system has to be right almost every time.</p>
+        <p class="prose">Safety is where most of the data science happens. A popular car model sells in millions, and each car drives every day. A feature that fails only once in ten thousand times would still cause accidents every day. The industry therefore aims for six-sigma reliability, an error rate so low that it allows almost no failures.</p>
+        <p class="prose">Aviation shows what is at stake. On one aircraft model, a single faulty sensor contributed to two crashes, because no second sensor checked it. Self-driving systems are built with the same need for redundancy.</p>
         <div class="nums">
           <div><b>11 billion miles</b><p>What RAND estimates a fleet must drive to show it is 20% better than human drivers.</p></div>
           <div><b>518 years</b><p>How long that takes 100 cars driving day and night at 25 miles per hour, by the same estimate.</p></div>
           <div><b>Adversarial scenarios</b><p>So simulators generate the rare cases on purpose: other agents are steered until they cause an accident, and the planner is improved against them.</p></div>
         </div>
         <div class="slides two">
-          <figure class="slide"><a href="../assets/talks/driving/slides/s55.jpg"><img src="../assets/talks/driving/slides/s55.jpg" width="1260" height="680" loading="lazy" alt="Slide 55 of the lecture: Real miles against simulated miles"></a><figcaption>Real miles against simulated miles. <span>Waymo</span></figcaption></figure>
-          <figure class="slide"><a href="../assets/talks/driving/slides/s57.jpg"><img src="../assets/talks/driving/slides/s57.jpg" width="1260" height="680" loading="lazy" alt="Slide 57 of the lecture: A simulator with every sensor view"></a><figcaption>A simulator with every sensor view. <span>Nvidia DriveSim</span></figcaption></figure>
-          <figure class="slide clip"><video src="../assets/talks/driving/clips/simulation.mp4" poster="../assets/talks/driving/clips/simulation.jpg" muted loop playsinline preload="none" aria-label="One scenario, many variations"></video><figcaption>One scenario, many variations. <span>Nvidia, Foretellix</span></figcaption></figure>
-          <figure class="slide clip"><video src="../assets/talks/driving/clips/scenarios.mp4" poster="../assets/talks/driving/clips/scenarios.jpg" muted loop playsinline preload="none" aria-label="Scenario variants generated from one specification"></video><figcaption>Scenario variants generated from one specification. <span>Nvidia, Foretellix</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s55.jpg"><img src="../assets/talks/driving/slides/s55.jpg" width="1260" height="680" loading="lazy" alt="Slide 55 of the lecture: Real miles against simulated miles"></a><figcaption>Real miles against simulated miles. <span>Source: Waymo</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s57.jpg"><img src="../assets/talks/driving/slides/s57.jpg" width="1260" height="680" loading="lazy" alt="Slide 57 of the lecture: A simulator with every sensor view"></a><figcaption>A simulator with every sensor view. <span>Source: Nvidia DriveSim</span></figcaption></figure>
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/simulation.mp4" poster="../assets/talks/driving/clips/simulation.jpg" muted loop playsinline preload="none" aria-label="One scenario, many variations"></video><figcaption>One scenario, many variations. <span>Source: Nvidia, Foretellix</span></figcaption></figure>
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/scenarios.mp4" poster="../assets/talks/driving/clips/scenarios.jpg" muted loop playsinline preload="none" aria-label="Scenario variants generated from one specification"></video><figcaption>Scenario variants generated from one specification. <span>Source: Nvidia, Foretellix</span></figcaption></figure>
         </div>
-        <p class="prose">Rare cases are generated on purpose as adversarial scenarios. Other agents are mutated until they challenge the system under test or cause an accident, and the planner is improved against them.</p>
+        <p class="prose">To prove such a low error rate, a fleet would have to drive billions of miles in many environments, which would take hundreds of years. Simulation makes this possible. A simulator such as NVIDIA DRIVE Sim recreates what each sensor would see, using the sensor&rsquo;s own configuration, and runs the whole driving system in a virtual world.</p>
+        <p class="prose">Each scenario is repeated many times with random changes, such as the position on the map and the speeds of the other cars, in the manner of a Monte Carlo simulation. Rare cases are generated on purpose as adversarial scenarios. As in the film The Matrix, one agent in the simulated traffic turns hostile and tries to crash into the test car. Engineers then check whether the car could have avoided the collision and improve the planner against it.</p>
         <div class="slides two">
-          <figure class="slide"><a href="../assets/talks/driving/slides/s60.jpg"><img src="../assets/talks/driving/slides/s60.jpg" width="1260" height="680" loading="lazy" alt="Slide 60 of the lecture: STRIVE: adversarial and solution scenarios"></a><figcaption>STRIVE: adversarial and solution scenarios. <span>Nvidia STRIVE</span></figcaption></figure>
-          <figure class="slide clip"><video src="../assets/talks/driving/clips/adversarial.mp4" poster="../assets/talks/driving/clips/adversarial.jpg" muted loop playsinline preload="none" aria-label="An adversarial agent in simulation"></video><figcaption>An adversarial agent in simulation. <span>Nvidia STRIVE</span></figcaption></figure>
-          <figure class="slide"><a href="../assets/talks/driving/slides/s62.jpg"><img src="../assets/talks/driving/slides/s62.jpg" width="1260" height="680" loading="lazy" alt="Slide 62 of the lecture: Mutation testing: three generated accidents"></a><figcaption>Mutation testing: three generated accidents. <span>Nvidia STRIVE</span></figcaption></figure>
-          <figure class="slide"><a href="../assets/talks/driving/slides/s63.jpg"><img src="../assets/talks/driving/slides/s63.jpg" width="1260" height="680" loading="lazy" alt="Slide 63 of the lecture: Where we are now: a level 4 driving system"></a><figcaption>Where we are now: a level 4 driving system. <span>Waymo</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s60.jpg"><img src="../assets/talks/driving/slides/s60.jpg" width="1260" height="680" loading="lazy" alt="Slide 60 of the lecture: STRIVE: adversarial and solution scenarios"></a><figcaption>STRIVE: adversarial and solution scenarios. <span>Source: Nvidia STRIVE</span></figcaption></figure>
+          <figure class="slide clip"><video src="../assets/talks/driving/clips/adversarial.mp4" poster="../assets/talks/driving/clips/adversarial.jpg" muted loop playsinline preload="none" aria-label="An adversarial agent in simulation"></video><figcaption>An adversarial agent in simulation. <span>Source: Nvidia STRIVE</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s62.jpg"><img src="../assets/talks/driving/slides/s62.jpg" width="1260" height="680" loading="lazy" alt="Slide 62 of the lecture: Mutation testing: three generated accidents"></a><figcaption>Mutation testing: three generated accidents. <span>Source: Nvidia STRIVE</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/talks/driving/slides/s63.jpg"><img src="../assets/talks/driving/slides/s63.jpg" width="1260" height="680" loading="lazy" alt="Slide 63 of the lecture: Where we are now: a level 4 driving system"></a><figcaption>Where we are now: a level 4 driving system. <span>Source: Waymo</span></figcaption></figure>
         </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="qa-h">
+      <div class="wrap">
+        <h2 id="qa-h">From the questions</h2>
+        <p class="prose">A student asked whether companies use the path-planning algorithms from textbooks. In my experience, the algorithms in industry resemble the textbook versions by about 70%. Teams customise them for each car model and its constraints, and they change them as they fix the bugs they find. Many open-source algorithms also come with licences that require every change to be published, which a car company often cannot do for safety and security reasons.</p>
       </div>
     </section>
 

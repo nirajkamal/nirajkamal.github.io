@@ -20,8 +20,8 @@ window.SITE_SEARCH = [
 "k": "Talk",
 "g": "Talks",
 "t": "Driving the autonomous future",
-"d": "How a self-driving car works, in five steps, with the slides from the talk.",
-"w": "History of self-driving Five steps What is around me? Perception Localization and scene representation Prediction Planning and decision making Sideways Lengthways Define the planning space Modular and end-to-end Modular End-to-end Safety and simulation Recording Twice at Cognizance, IIT Roorkee, and once remotely from Georgia Tech March 2024, as an alumni tech talk 68, revised September 2025 Watch part 2"
+"d": "How a self-driving car sees, decides and drives, explained in five steps with the slides and the recording of my lecture.",
+"w": "History of self-driving Five steps What is around me? Perception Localization and scene representation Prediction Planning and decision making Sideways Lengthways Define the planning space Modular and end-to-end Modular End-to-end Safety and simulation From the questions Recording Twice at Cognizance, IIT Roorkee, and once remotely from Georgia Tech March 2024, as an alumni tech talk 68, revised September 2025 Watch part 2"
 },
 {
 "u": "blog/gpu-matmul.html",
