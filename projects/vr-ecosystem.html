@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VR ecosystem · Niraj Kamal Karunanidhi</title>
+  <meta name="description" content="A concept for a folding 3D scanner, haptic gloves and a headset.">
+  <link rel="stylesheet" href="../assets/system.css">
+  <link rel="stylesheet" href="../assets/story.css">
+  <style>
+    /* Page-local styles only for what this one story needs. */
+    @media (max-width: 560px) {
+      .nav-id span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    }
+    /* alignment pass: in a row of plates, a drawing takes its neighbour's frame (contained, never cropped), so frames and captions line up */
+    @media (min-width: 861px) {
+      .plate img.match { aspect-ratio: var(--r); object-fit: contain; background: #fff; background-clip: content-box; }
+      /* its neighbour is padded too: the ratio is for the drawing inside the padding */
+      .plate.pad img.match { box-sizing: content-box; width: calc(100% - 2 * var(--s5)); }
+    }
+    /* alignment pass: a note never touches the block above it; the ecosystem sheet sits off its heading */
+    .wrap > .draft-note { margin-top: var(--s6); }
+    .plates-title + .eco { margin-top: var(--s4); }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="VR ecosystem · Niraj Kamal Karunanidhi">
+  <meta property="og:description" content="A concept for a folding 3D scanner, haptic gloves and a headset.">
+</head>
+<body>
+<div class="page">
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-id" href="../index.html" aria-label="Niraj Kamal Karunanidhi, home">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>
+        <span>Niraj Kamal Karunanidhi</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../work.html" aria-current="page">Work</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../writing.html">Writing</a></li>
+        <li><a href="../resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <p class="story-crumb"><a href="../work.html#design">Work</a><span aria-hidden="true">/</span><span>VR ecosystem</span></p>
+    </div>
+
+    <article class="chapter" aria-labelledby="story-h">
+      <div class="opener opener--sheet">
+        <div class="opener-pic fit"><img src="../assets/projects/vr-ecosystem/lead-scanner-three-states.jpg" width="512" height="241" alt="Render of the 3D scanner in three states: folded, opening, and fully open on its spine"></div>
+        <div class="opener-text">
+          <p class="kind-line"><span class="tag">Project</span></p>
+          <h1 id="story-h">VR ecosystem</h1>
+          <p class="sum">A set of devices for recording the 3D world, with 3D sound, so that anyone can share and experience it. The scanner is the size of a water bottle and unfolds to do its work.</p>
+          <dl class="data">
+            <dt>Kind</dt><dd>Product concept</dd>
+            <dt>For</dt><dd>Industrial Design Trophy 2018-2019</dd>
+            <dt>Parts</dt><dd>3D scanner, haptic gloves, headset</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="wrap">
+
+        <h2 class="plates-title">3D scanner</h2>
+        <div class="plates">
+          <figure class="plate pad">
+            <a href="../assets/projects/vr-ecosystem/scanner-unfolding.jpg"><img class="match" style="--r: 512 / 281" src="../assets/projects/vr-ecosystem/scanner-unfolding.jpg" width="512" height="224" loading="lazy" alt="Line drawings of the scanner folded, half open and fully open"></a>
+            <figcaption><b>Unfolding</b> Opened, each camera and microphone is 12 cm apart, enough parallax for 3D scanning.</figcaption>
+          </figure>
+          <figure class="plate pad">
+            <a href="../assets/projects/vr-ecosystem/scanner-dimensions.jpg"><img src="../assets/projects/vr-ecosystem/scanner-dimensions.jpg" width="512" height="281" loading="lazy" alt="The folded scanner with dimensions of 11 cm and 3 cm, beside views of it open"></a>
+            <figcaption><b>Size</b> Folded, it is smaller than a standard water bottle.</figcaption>
+          </figure>
+          <figure class="plate pad">
+            <a href="../assets/projects/vr-ecosystem/scanner-parts.jpg"><img class="match" style="--r: 512 / 362" src="../assets/projects/vr-ecosystem/scanner-parts.jpg" width="512" height="334" loading="lazy" alt="Labelled drawing: top cap, hinges, sensor vent, slider, magnets, spine, cameras and microphones"></a>
+            <figcaption><b>Sensors</b> Cameras, microphones, and a vent for CO2, SO2, humidity and temperature sensors.</figcaption>
+          </figure>
+          <figure class="plate pad">
+            <a href="../assets/projects/vr-ecosystem/scanner-triangulation.jpg"><img src="../assets/projects/vr-ecosystem/scanner-triangulation.jpg" width="512" height="362" loading="lazy" alt="Diagram comparing binocular vision and hearing with the scanner's cameras and microphones"></a>
+            <figcaption><b>Mapping</b> Each pixel and sound source is triangulated to form a 3D map.</figcaption>
+          </figure>
+        </div>
+
+        <h2 class="plates-title">Haptic gloves</h2>
+        <div class="plates">
+          <figure class="plate s2 pad">
+            <a href="../assets/projects/vr-ecosystem/glove-concept.jpg"><img class="match" style="--r: 512 / 503" src="../assets/projects/vr-ecosystem/glove-concept.jpg" width="512" height="358" loading="lazy" alt="Line drawing of a hand around a dotted virtual object, beside a gloved hand"></a>
+            <figcaption><b>Concept</b> An object that is felt or held exerts force on the hand.</figcaption>
+          </figure>
+          <figure class="plate s2 pad">
+            <a href="../assets/projects/vr-ecosystem/glove-tension-ribbon.jpg"><img src="../assets/projects/vr-ecosystem/glove-tension-ribbon.jpg" width="512" height="503" loading="lazy" alt="Labelled drawing of one finger: tension strip, spacer, finger cap, and the forces on them"></a>
+            <figcaption><b>Tension ribbon</b> A ribbon pulls on the finger cups to emulate that force.</figcaption>
+          </figure>
+          <figure class="plate s2 pad">
+            <a href="../assets/projects/vr-ecosystem/glove-render.jpg"><img class="match" style="--r: 512 / 503" src="../assets/projects/vr-ecosystem/glove-render.jpg" width="512" height="412" loading="lazy" alt="Render of two gloves with blue ribbons running along each finger"></a>
+            <figcaption><b>Gloves</b> Render.</figcaption>
+          </figure>
+        </div>
+
+        <h2 class="plates-title">Headset</h2>
+        <div class="plates">
+          <figure class="plate pad">
+            <a href="../assets/projects/vr-ecosystem/headset-drawing.jpg"><img class="match" style="--r: 512 / 245" src="../assets/projects/vr-ecosystem/headset-drawing.jpg" width="512" height="222" loading="lazy" alt="Labelled drawing of the headset, and top views of its closed and open configurations"></a>
+            <figcaption><b>Drawing</b> Four cameras, an IR dot projector and two microphones. Closed and open configurations.</figcaption>
+          </figure>
+          <figure class="plate pad">
+            <a href="../assets/projects/vr-ecosystem/headset-render.jpg"><img src="../assets/projects/vr-ecosystem/headset-render.jpg" width="512" height="245" loading="lazy" alt="Render of the headset from the front and from the back"></a>
+            <figcaption><b>Headset</b> Render.</figcaption>
+          </figure>
+        </div>
+
+        <h2 class="plates-title">The Horizon ecosystem</h2>
+        <div class="eco">
+          <div class="eco-top">
+            <p class="eco-lead">The devices are the bottom layer of a larger proposal, drawn up for the theme <i>Untraversed</i>: a way to create, store and share virtual journeys to places, environments and skills, so that people meet facts about their surroundings as an experience.</p>
+          </div>
+          <figure class="eco-hero"><svg viewBox="0 0 560 552" role="img" aria-label="Four plates stacked one above another, numbered from the bottom: 1 infrastructure with four devices, 2 platform, 3 platform application with five services, 4 user experience with five uses."><path d="M40.0 354.0 V452.0" stroke="#8a8a8a" stroke-width="0.8" stroke-dasharray="1.5 3.5" fill="none"/><path d="M340.0 354.0 V452.0" stroke="#8a8a8a" stroke-width="0.8" stroke-dasharray="1.5 3.5" fill="none"/><path d="M40.0 242.0 V340.0" stroke="#8a8a8a" stroke-width="0.8" stroke-dasharray="1.5 3.5" fill="none"/><path d="M340.0 242.0 V340.0" stroke="#8a8a8a" stroke-width="0.8" stroke-dasharray="1.5 3.5" fill="none"/><path d="M40.0 130.0 V228.0" stroke="#8a8a8a" stroke-width="0.8" stroke-dasharray="1.5 3.5" fill="none"/><path d="M340.0 130.0 V228.0" stroke="#8a8a8a" stroke-width="0.8" stroke-dasharray="1.5 3.5" fill="none"/><polygon points="40.0,452.0 190.0,496.0 190.0,510.0 40.0,466.0" fill="#dcdcd7"/><polygon points="340.0,452.0 190.0,496.0 190.0,510.0 340.0,466.0" fill="#c9c9c4"/><polygon points="190.0,408.0 340.0,452.0 190.0,496.0 40.0,452.0" fill="#f3f3f0"/><polygon points="190.0,408.0 340.0,452.0 340.0,466.0 190.0,510.0 40.0,466.0 40.0,452.0" fill="none" stroke="#7a7a7a" stroke-width="0.8" stroke-linejoin="round"/><path d="M40.0 452.0 L190.0 496.0 L340.0 452.0 M190.0 496.0 V510.0" fill="none" stroke="#7a7a7a" stroke-width="0.8"/><polygon points="147.0,429.0 160.0,432.8 160.0,444.8 147.0,441.0" fill="#d2d2cd"/><polygon points="173.0,429.0 160.0,432.8 160.0,444.8 173.0,441.0" fill="#bdbdb8"/><polygon points="160.0,425.2 173.0,429.0 160.0,432.8 147.0,429.0" fill="#fdfdfd" stroke="#7a7a7a" stroke-width="0.6"/><polygon points="207.0,429.0 220.0,432.8 220.0,444.8 207.0,441.0" fill="#d2d2cd"/><polygon points="233.0,429.0 220.0,432.8 220.0,444.8 233.0,441.0" fill="#bdbdb8"/><polygon points="220.0,425.2 233.0,429.0 220.0,432.8 207.0,429.0" fill="#fdfdfd" stroke="#7a7a7a" stroke-width="0.6"/><polygon points="147.0,451.0 160.0,454.8 160.0,466.8 147.0,463.0" fill="#d2d2cd"/><polygon points="173.0,451.0 160.0,454.8 160.0,466.8 173.0,463.0" fill="#bdbdb8"/><polygon points="160.0,447.2 173.0,451.0 160.0,454.8 147.0,451.0" fill="#fdfdfd" stroke="#7a7a7a" stroke-width="0.6"/><polygon points="207.0,451.0 220.0,454.8 220.0,466.8 207.0,463.0" fill="#d2d2cd"/><polygon points="233.0,451.0 220.0,454.8 220.0,466.8 233.0,463.0" fill="#bdbdb8"/><polygon points="220.0,447.2 233.0,451.0 220.0,454.8 207.0,451.0" fill="#fdfdfd" stroke="#7a7a7a" stroke-width="0.6"/><path d="M342.0 459.0 H362.0" stroke="#666" stroke-width="0.7" fill="none"/><rect x="362.0" y="446.0" width="26" height="26" rx="8" fill="#fca8a8"/><text x="375.0" y="464.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#222">1</text><text x="396.0" y="464.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#222">Infrastructure</text><polygon points="40.0,340.0 190.0,384.0 190.0,398.0 40.0,354.0" fill="#dcdcd7"/><polygon points="340.0,340.0 190.0,384.0 190.0,398.0 340.0,354.0" fill="#c9c9c4"/><polygon points="190.0,296.0 340.0,340.0 190.0,384.0 40.0,340.0" fill="#f3f3f0"/><polygon points="190.0,296.0 340.0,340.0 340.0,354.0 190.0,398.0 40.0,354.0 40.0,340.0" fill="none" stroke="#7a7a7a" stroke-width="0.8" stroke-linejoin="round"/><path d="M40.0 340.0 L190.0 384.0 L340.0 340.0 M190.0 384.0 V398.0" fill="none" stroke="#7a7a7a" stroke-width="0.8"/><polygon points="190.0,315.8 272.5,340.0 190.0,364.2 107.5,340.0" fill="#2f6fd0"/><path d="M342.0 347.0 H362.0" stroke="#666" stroke-width="0.7" fill="none"/><rect x="362.0" y="334.0" width="26" height="26" rx="8" fill="#a8b4f0"/><text x="375.0" y="352.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#222">2</text><text x="396.0" y="352.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#222">Platform</text><polygon points="40.0,228.0 190.0,272.0 190.0,286.0 40.0,242.0" fill="#dcdcd7"/><polygon points="340.0,228.0 190.0,272.0 190.0,286.0 340.0,242.0" fill="#c9c9c4"/><polygon points="190.0,184.0 340.0,228.0 190.0,272.0 40.0,228.0" fill="#f3f3f0"/><polygon points="190.0,184.0 340.0,228.0 340.0,242.0 190.0,286.0 40.0,242.0 40.0,228.0" fill="none" stroke="#7a7a7a" stroke-width="0.8" stroke-linejoin="round"/><path d="M40.0 228.0 L190.0 272.0 L340.0 228.0 M190.0 272.0 V286.0" fill="none" stroke="#7a7a7a" stroke-width="0.8"/><polygon points="180.0,199.0 190.0,201.9 190.0,208.9 180.0,206.0" fill="#d2d2cd"/><polygon points="200.0,199.0 190.0,201.9 190.0,208.9 200.0,206.0" fill="#bdbdb8"/><polygon points="190.0,196.1 200.0,199.0 190.0,201.9 180.0,199.0" fill="#fdfdfd" stroke="#7a7a7a" stroke-width="0.6"/><polygon points="217.5,210.0 227.5,212.9 227.5,219.9 217.5,217.0" fill="#d2d2cd"/><polygon points="237.5,210.0 227.5,212.9 227.5,219.9 237.5,217.0" fill="#bdbdb8"/><polygon points="227.5,207.1 237.5,210.0 227.5,212.9 217.5,210.0" fill="#fdfdfd" stroke="#7a7a7a" stroke-width="0.6"/><polygon points="255.0,221.0 265.0,223.9 265.0,230.9 255.0,228.0" fill="#d2d2cd"/><polygon points="275.0,221.0 265.0,223.9 265.0,230.9 275.0,228.0" fill="#bdbdb8"/><polygon points="265.0,218.1 275.0,221.0 265.0,223.9 255.0,221.0" fill="#fdfdfd" stroke="#7a7a7a" stroke-width="0.6"/><polygon points="142.5,221.0 152.5,223.9 152.5,230.9 142.5,228.0" fill="#d2d2cd"/><polygon points="162.5,221.0 152.5,223.9 152.5,230.9 162.5,228.0" fill="#bdbdb8"/><polygon points="152.5,218.1 162.5,221.0 152.5,223.9 142.5,221.0" fill="#fdfdfd" stroke="#7a7a7a" stroke-width="0.6"/><polygon points="180.0,234.2 190.0,237.1 190.0,244.1 180.0,241.2" fill="#d2d2cd"/><polygon points="200.0,234.2 190.0,237.1 190.0,244.1 200.0,241.2" fill="#bdbdb8"/><polygon points="190.0,231.3 200.0,234.2 190.0,237.1 180.0,234.2" fill="#fdfdfd" stroke="#7a7a7a" stroke-width="0.6"/><path d="M342.0 235.0 H362.0" stroke="#666" stroke-width="0.7" fill="none"/><rect x="362.0" y="222.0" width="26" height="26" rx="8" fill="#f0e4b4"/><text x="375.0" y="240.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#222">3</text><text x="396.0" y="240.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#222">Platform application</text><polygon points="40.0,116.0 190.0,160.0 190.0,174.0 40.0,130.0" fill="#dcdcd7"/><polygon points="340.0,116.0 190.0,160.0 190.0,174.0 340.0,130.0" fill="#c9c9c4"/><polygon points="190.0,72.0 340.0,116.0 190.0,160.0 40.0,116.0" fill="#f3f3f0"/><polygon points="190.0,72.0 340.0,116.0 340.0,130.0 190.0,174.0 40.0,130.0 40.0,116.0" fill="none" stroke="#7a7a7a" stroke-width="0.8" stroke-linejoin="round"/><path d="M40.0 116.0 L190.0 160.0 L340.0 116.0 M190.0 160.0 V174.0" fill="none" stroke="#7a7a7a" stroke-width="0.8"/><ellipse cx="178.8" cy="97.3" rx="9.0" ry="4.5" fill="#fca8a8"/><ellipse cx="231.2" cy="106.1" rx="9.0" ry="4.5" fill="#a8b4f0"/><ellipse cx="235.0" cy="124.8" rx="9.0" ry="4.5" fill="#f0e4b4"/><ellipse cx="156.2" cy="117.1" rx="9.0" ry="4.5" fill="#c0f0a8"/><ellipse cx="178.8" cy="132.5" rx="9.0" ry="4.5" fill="#f0a8e4"/><path d="M342.0 123.0 H362.0" stroke="#666" stroke-width="0.7" fill="none"/><rect x="362.0" y="110.0" width="26" height="26" rx="8" fill="#c0f0a8"/><text x="375.0" y="128.0" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#222">4</text><text x="396.0" y="128.0" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#222">User experience</text><text x="190" y="540" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" font-style="italic" fill="#6b6b6b" text-anchor="middle">each layer rests on the one below</text></svg></figure>
+          <div class="eco-cards">
+            <section class="eco-card">
+              <h3><b class="eco-n n1">1</b>Infrastructure</h3>
+              <p>The hardware needed to reach the platform.</p>
+              <ul><li><b>Pod</b> records an experience</li><li><b>Console</b> processes content and gives access to it</li><li><b>Headset</b> for the journey itself</li><li><b>Haptic glove</b> to touch the virtual world</li></ul>
+              <div class="eco-gear"><img src="../assets/projects/vr-ecosystem/lead-scanner-three-states.jpg" width="512" height="241" loading="lazy" alt="The folding 3D scanner in three states"><img src="../assets/projects/vr-ecosystem/headset-render.jpg" width="512" height="245" loading="lazy" alt="The headset from the front and from the back"><img src="../assets/projects/vr-ecosystem/glove-render.jpg" width="512" height="412" loading="lazy" alt="Two haptic gloves with ribbons along each finger"></div>
+            </section>
+            <section class="eco-card">
+              <h3><b class="eco-n n2">2</b>Platform</h3>
+              <p>Open to everyone through a public interface, so any developer or user can sign up, create and experience content.</p>
+              <ul><li>Reached from any smart device, over the internet or the local network when in range</li><li>Cloud storage, so content can be opened on the go</li></ul>
+            </section>
+            <section class="eco-card">
+              <h3><b class="eco-n n3">3</b>Platform application</h3>
+              <p>Five services run on the platform.</p>
+              <ul><li>A social feed for sharing content</li><li>Connecting people virtually</li><li>Awareness content from research and development</li><li>Storage and processing of the raw data a developer records</li><li>Research content through journals and publications</li></ul>
+            </section>
+            <section class="eco-card">
+              <h3><b class="eco-n n4">4</b>User experience</h3>
+              <p>What a person does with it.</p>
+              <ul><li>Meet others in real time, as avatars or holograms</li><li>Step into simulations of future dangers, made by researchers and creators</li><li>Learn a skill hands-on with the headset and the glove</li><li>Tour documented places and buildings</li><li>See what is happening in their own surroundings</li></ul>
+            </section>
+          </div>
+          <div class="eco-who">
+            <h3 class="eco-pill">Who is on the platform</h3>
+            <ul>
+              <li><i style="background:#fca8a8"></i><span><b>Developers</b> create and post experiences.</span></li>
+              <li><i style="background:#a8b4f0"></i><span><b>Researchers</b> upload and refer to research work.</span></li>
+              <li><i style="background:#c0f0a8"></i><span><b>Users</b> open the experiences.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <nav class="story-next" aria-label="More projects">
+          <a href="../work.html#design">All design work</a>
+        </nav>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap row">
+      <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
+      <div><b>Site</b><ul><li><a href="../work.html">Work</a></li><li><a href="../research.html">Research</a></li><li><a href="../writing.html">Writing</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="../dresden.html">TU Dresden projects</a></li><li><a href="../archive/index.html">Architecture archive</a></li></ul></div>
+      <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="../resume.html">Resume</a></li></ul></div>
+    </div>
+  </footer>
+</div>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

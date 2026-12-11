@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How a GPU multiplies two matrices · Niraj Kamal Karunanidhi</title>
+  <meta name="description" content="Matrix multiplication stepped line by line: one CPU thread, one CUDA thread per output cell, then blocks that share tiles of memory.">
+  <link rel="stylesheet" href="../assets/system.css">
+  <style>
+    /* Post theme: copper accent, and one motif, the four block colours. */
+    :root {
+      --trace-mark: #e39a66;
+      --b0: #a4532a; /* block (0, 0) copper  */
+      --b1: #2c6e8a; /* block (1, 0) petrol  */
+      --b2: #b78a1f; /* block (0, 1) ochre   */
+      --b3: #75507f; /* block (1, 1) plum    */
+    }
+
+    .post-kind {
+      display: flex;
+      align-items: center;
+      gap: var(--s3);
+    }
+
+    .mark {
+      width: 22px;
+      height: 22px;
+      flex: none;
+    }
+
+    .sec-head {
+      padding-block: var(--s7) var(--s5);
+    }
+
+    .sec-head .mono {
+      color: var(--accent);
+      font-size: 0.7em;
+      font-weight: 500;
+      margin-right: var(--s2);
+    }
+
+    /* figure: grid on the left, code on the right */
+    .scrolly .stage {
+      overflow-y: auto;
+    }
+
+    .fig-body {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+
+    .fig-body > * {
+      min-width: 0;
+    }
+
+    .fig-body svg {
+      width: 100%;
+      height: auto;
+      align-self: center;
+    }
+
+    .fig-body .trace {
+      position: relative;
+      overflow: auto;
+    }
+
+    /* cells */
+    .gm text {
+      font-family: var(--mono);
+      font-size: 13px;
+      fill: var(--ink);
+    }
+
+    .gm .name {
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .gm .note {
+      font-family: var(--font);
+      font-size: 11.5px;
+      fill: var(--ink-2);
+    }
+
+    .gm .idx {
+      font-size: 12px;
+      fill: var(--accent);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .gm .axis {
+      font-size: 10px;
+      fill: var(--ink-2);
+      text-anchor: middle;
+    }
+
+    .gm .num {
+      text-anchor: middle;
+      dominant-baseline: central;
+      pointer-events: none;
+    }
+
+    .gm .num.inv {
+      fill: var(--paper);
+    }
+
+    .cell {
+      fill: var(--paper);
+      stroke: var(--line-strong);
+      stroke-width: 1;
+      transition: fill var(--fast) var(--ease);
+    }
+
+    .cell.all { fill: color-mix(in srgb, var(--ink) 9%, var(--paper)); }
+    .cell.tint { fill: color-mix(in srgb, var(--b) 22%, var(--paper)); }
+    .cell.tile { fill: color-mix(in srgb, var(--b) 30%, var(--paper)); }
+    .cell.band { fill: color-mix(in srgb, var(--ink) 20%, var(--paper)); }
+    .cell.tile.band { fill: color-mix(in srgb, var(--b) 58%, var(--paper)); }
+    .cell.run { fill: color-mix(in srgb, var(--b) 48%, var(--paper)); }
+    .cell.done { fill: var(--b); }
+    .cell.hot { fill: var(--ink); }
+
+    .inspect .cell {
+      cursor: pointer;
+    }
+
+    .inspect .cell:focus {
+      outline: none;
+    }
+
+    .inspect .cell:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .bar {
+      fill: var(--ink);
+      pointer-events: none;
+    }
+
+    .ring,
+    .barrier,
+    .block-box,
+    .tile-box {
+      fill: none;
+      pointer-events: none;
+    }
+
+    .ring {
+      stroke: var(--ink);
+      stroke-width: 2.5;
+    }
+
+    .block-box {
+      stroke: var(--b);
+      stroke-width: 2;
+    }
+
+    .barrier {
+      stroke: var(--ink);
+      stroke-width: 3;
+      stroke-dasharray: 6 4;
+    }
+
+    .tile-box {
+      stroke: var(--b);
+      stroke-width: 3;
+      transition: transform var(--slow) var(--ease), opacity var(--fast) var(--ease);
+    }
+
+    .off {
+      opacity: 0;
+    }
+
+    /* Phones: the figure comes first and sticks under the nav, at most 40% of
+       the screen height. The three matrices are drawn in one row (see setGeom),
+       the code collapses to the line that is running, and the steps scroll in
+       the space under the figure. */
+    :root { --vh: 1vh; }
+    @supports (height: 1svh) { :root { --vh: 1svh; } }
+
+    .gm.strip text { font-size: 17px; }
+    .gm.strip .name { font-size: 18px; }
+    .gm.strip .note { font-size: 15.5px; }
+    .gm.strip .idx { font-size: 15px; }
+
+    @media (max-width: 860px) {
+      /* no scroll container inside the page: a finger on the figure scrolls the page */
+      .scrolly .stage { overflow: hidden; }
+      .stage figcaption { display: none; }
+
+      .fig-body { grid-template-columns: minmax(0, 1fr); }
+      .fig-body svg { display: block; max-height: calc(var(--vh) * 40 - 78px); touch-action: pan-y pinch-zoom; }
+
+      /* a window of five lines; mark() keeps the running line in the middle */
+      .fig-body .trace { overflow: hidden; padding: var(--s1) 0; font-size: min(0.64rem, 2.6vw); height: calc(5 * 1.7em + 2 * var(--s1)); }
+      .fig-body .trace .ln { padding-right: var(--s2); overflow: hidden; text-overflow: ellipsis; }
+      .fig-body .trace .ln::before { width: 1.6em; margin-right: var(--s2); }
+
+      .stage .player { padding: 3px var(--s2); }
+
+      /* Kit.scrolly activates the step nearest the middle of the space under
+         the figure, so a step only needs to be about half that space tall */
+      .scrolly .steps { padding: var(--s5) var(--cell) var(--s6); }
+      .step { min-height: calc(var(--vh) * 30); }
+      .sec-head { padding-block: var(--s6) var(--s4); }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How a GPU multiplies two matrices · Niraj Kamal Karunanidhi">
+  <meta property="og:description" content="Matrix multiplication stepped line by line: one CPU thread, one CUDA thread per output cell, then blocks that share tiles of memory.">
+</head>
+<body>
+<div class="page">
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-id" href="../index.html" aria-label="Niraj Kamal Karunanidhi, home">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>
+        <span>Niraj Kamal Karunanidhi</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../work.html">Work</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../writing.html" aria-current="page">Writing</a></li>
+        <li><a href="../resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Title block -->
+    <div class="wrap">
+      <div class="row post-head">
+        <div class="c2">
+          <p class="post-kind">
+            <span class="tag">Blog</span>
+            Visual explainer
+          </p>
+          <h1>How a GPU multiplies two matrices</h1>
+          <p class="lead">One matrix product computed three ways: with one CPU thread, with one GPU thread per cell, and with blocks of threads that share memory.</p>
+          <p class="post-meta">About 5 minutes</p>
+        </div>
+        <div class="c2 cover cover--fig"><!--cover:gpu-matmul--><svg viewBox="0 0 480 300" role="img" aria-label="Three grids, A, B and C. One row of A and one column of B are filled, and the cell of C where they meet is dark."><text x="18" y="86" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#222222" text-anchor="start">A</text><rect x="18.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="39.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="60.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="81.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="102.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="123.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="18.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="39.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="60.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="81.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="102.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="123.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="18.0" y="142.0" width="18.0" height="18.0" fill="#a8b4f0"/><rect x="39.0" y="142.0" width="18.0" height="18.0" fill="#a8b4f0"/><rect x="60.0" y="142.0" width="18.0" height="18.0" fill="#a8b4f0"/><rect x="81.0" y="142.0" width="18.0" height="18.0" fill="#a8b4f0"/><rect x="102.0" y="142.0" width="18.0" height="18.0" fill="#a8b4f0"/><rect x="123.0" y="142.0" width="18.0" height="18.0" fill="#a8b4f0"/><rect x="18.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="39.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="60.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="81.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="102.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="123.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="18.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="39.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="60.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="81.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="102.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="123.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="18.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="39.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="60.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="81.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="102.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="123.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><text x="181" y="86" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#222222" text-anchor="start">B</text><rect x="181.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="202.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="223.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="244.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="265.0" y="100.0" width="18.0" height="18.0" fill="#fca8a8"/><rect x="286.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="181.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="202.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="223.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="244.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="265.0" y="121.0" width="18.0" height="18.0" fill="#fca8a8"/><rect x="286.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="181.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="202.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="223.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="244.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="265.0" y="142.0" width="18.0" height="18.0" fill="#fca8a8"/><rect x="286.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="181.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="202.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="223.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="244.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="265.0" y="163.0" width="18.0" height="18.0" fill="#fca8a8"/><rect x="286.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="181.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="202.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="223.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="244.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="265.0" y="184.0" width="18.0" height="18.0" fill="#fca8a8"/><rect x="286.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="181.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="202.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="223.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="244.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="265.0" y="205.0" width="18.0" height="18.0" fill="#fca8a8"/><rect x="286.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><text x="344" y="86" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#222222" text-anchor="start">C</text><rect x="344.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="365.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="386.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="407.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="428.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="449.0" y="100.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="344.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="365.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="386.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="407.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="428.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="449.0" y="121.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="344.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="365.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="386.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="407.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="428.0" y="142.0" width="18.0" height="18.0" fill="#222222"/><rect x="449.0" y="142.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="344.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="365.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="386.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="407.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="428.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="449.0" y="163.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="344.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="365.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="386.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="407.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="428.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="449.0" y="184.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="344.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="365.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="386.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="407.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="428.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><rect x="449.0" y="205.0" width="18.0" height="18.0" fill="#ececE6"/><text x="161" y="166.5" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="16" fill="#222222" text-anchor="middle">&#215;</text><text x="324" y="166.5" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="16" fill="#222222" text-anchor="middle">=</text><text x="18" y="249" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#6b6b6b" text-anchor="start">one row</text><text x="181" y="249" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#6b6b6b" text-anchor="start">one column</text><text x="344" y="249" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#6b6b6b" text-anchor="start">one thread</text></svg><!--/cover--></div>
+      </div>
+    </div>
+
+    <!-- 1. CPU baseline -->
+    <div class="wrap">
+      <div class="row sec-head">
+        <div class="c3"><h2><span class="mono">1</span>One CPU thread, three loops</h2></div>
+      </div>
+      <section class="scrolly" id="s1">
+        <figure class="figure stage">
+          <div class="fig-body">
+            <svg id="fig1" class="gm" viewBox="0 0 432 448" role="img" aria-label="Matrices A, B and C as 4 by 4 grids. Row i of A and column j of B are highlighted while one cell of C is computed."></svg>
+            <pre class="trace" id="code1" tabindex="0" aria-label="C code for the triple loop"></pre>
+          </div>
+          <div id="player1"></div>
+          <figcaption>Step or scrub. Dark cells are being read. The filled cell of C is being written.</figcaption>
+        </figure>
+        <div class="steps">
+          <div class="step">
+            <span class="step-n">1.1</span>
+            <h3>One cell at a time</h3>
+            <p>A single thread starts at the first cell of C.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">1.2</span>
+            <h3>Row times column</h3>
+            <p>Row <code>i</code> of A times column <code>j</code> of B gives one number.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">1.3</span>
+            <h3>Sixteen cells, one after another</h3>
+            <p>Every cell waits for the one before it.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. One thread per cell -->
+    <div class="wrap">
+      <div class="row sec-head">
+        <div class="c3"><h2><span class="mono">2</span>One GPU thread per cell</h2></div>
+      </div>
+      <section class="scrolly" id="s2">
+        <figure class="figure stage">
+          <div class="fig-body">
+            <svg id="fig2" class="gm" viewBox="0 0 432 448" role="group" aria-label="Matrices A, B and C as 8 by 8 grids. C is coloured by block; one thread is outlined and its indices are shown."></svg>
+            <pre class="trace" id="code2" tabindex="0" aria-label="CUDA kernel with one thread per output cell"></pre>
+          </div>
+          <div id="player2"></div>
+          <figcaption>Hover, tap or use the arrow keys on C to inspect one thread. The bar in each cell is that thread's own <code>k</code> loop.</figcaption>
+        </figure>
+        <div class="steps">
+          <div class="step">
+            <span class="step-n">2.1</span>
+            <h3>The two outer loops become a grid</h3>
+            <p>C is now 8 by 8: four blocks of 16 threads, one thread per cell.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">2.2</span>
+            <h3>Each thread finds its cell</h3>
+            <p>Block index and thread index resolve to <code>row</code> and <code>col</code>.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">2.3</span>
+            <h3>All threads run the same line</h3>
+            <p>All 64 threads run their own <code>k</code> loop together.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">2.4</span>
+            <h3>All of C at once</h3>
+            <p>Each thread writes its own cell, after 16 reads from global memory.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. Tiled, with shared memory -->
+    <div class="wrap">
+      <div class="row sec-head">
+        <div class="c3"><h2><span class="mono">3</span>Blocks that share memory</h2></div>
+      </div>
+      <section class="scrolly" id="s3">
+        <figure class="figure stage">
+          <div class="fig-body">
+            <svg id="fig3" class="gm" viewBox="0 0 432 448" role="group" aria-label="Matrices A, B and C as 8 by 8 grids, with two 4 by 4 shared memory tiles. A tile outline moves across A and down B for one block."></svg>
+            <pre class="trace" id="code3" tabindex="0" aria-label="CUDA kernel for tiled multiplication with shared memory"></pre>
+          </div>
+          <div id="player3"></div>
+          <figcaption>One block is followed. The other three do the same at the same time. Pick a cell of C to follow another block or thread.</figcaption>
+        </figure>
+        <div class="steps">
+          <div class="step">
+            <span class="step-n">3.1</span>
+            <h3>A block loads one tile of each</h3>
+            <p>Each of its 16 threads copies one element of A and one of B into shared memory.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">3.2</span>
+            <h3>Wait for the block</h3>
+            <p><code>__syncthreads()</code> holds the block until both tiles are full.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">3.3</span>
+            <h3>Multiply from the tiles</h3>
+            <p>The inner loop now reads only shared memory.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">3.4</span>
+            <h3>Slide to the next tile</h3>
+            <p>The A tile moves along the row, the B tile down the column.</p>
+          </div>
+          <div class="step">
+            <span class="step-n">3.5</span>
+            <h3>Write once</h3>
+            <p>Two global reads per thread per tile, instead of two per multiply.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Notes -->
+    <div class="wrap">
+      <div class="band row">
+        <div class="band-name"><b>Notes</b></div>
+        <div class="c3 prose">
+          <p>Sizes are small so every cell fits on screen: <code>n = 8</code> with 4 by 4 blocks. Real kernels use 16 by 16 or 32 by 32 blocks, and the tiled kernel assumes <code>n</code> is a multiple of <code>TILE</code>.</p>
+          <p>Threads in a block do not literally step in lockstep, but they do run the same instructions in groups, and <code>__syncthreads()</code> is the one place where the whole block is guaranteed to line up.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap row">
+      <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
+      <div><b>Site</b><ul><li><a href="../work.html">Work</a></li><li><a href="../research.html">Research</a></li><li><a href="../writing.html">Writing</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="../dresden.html">TU Dresden projects</a></li><li><a href="../archive/index.html">Architecture archive</a></li></ul></div>
+      <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="../resume.html">Resume</a></li></ul></div>
+    </div>
+  </footer>
+</div>
+
+<script src="../assets/kit.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* logic:start  (pure step tables; no DOM in this part) */
+
+  var MA = [[1, 2, 0, 1], [0, 1, 3, 2], [2, 0, 1, 1], [1, 3, 2, 0]];
+  var MB = [[2, 0, 1, 3], [1, 2, 0, 1], [0, 1, 2, 2], [3, 1, 1, 0]];
+
+  /* Figure 1: step 0 is the call, then 6 steps per cell of C:
+   * sum = 0, four passes of the k loop, the write. */
+  var CPU_COUNT = 1 + 16 * 6;
+
+  function cpuStep(s) {
+    if (s === 0) return { phase: 'call', line: [1, 2], done: 0, cell: -1, i: -1, j: -1, k: -1, sum: 0 };
+    var q = s - 1;
+    var cell = Math.floor(q / 6);
+    var p = q % 6;
+    var i = Math.floor(cell / 4);
+    var j = cell % 4;
+    var st = { i: i, j: j, k: -1, cell: cell, done: cell, sum: 0 };
+    if (p === 0) {
+      st.phase = 'zero';
+      st.line = 5;
+      return st;
+    }
+    var terms = p === 5 ? 4 : p;
+    for (var k = 0; k < terms; k++) st.sum += MA[i][k] * MB[k][j];
+    if (p === 5) {
+      st.phase = 'write';
+      st.line = 9;
+      st.done = cell + 1;
+    } else {
+      st.phase = 'acc';
+      st.k = p - 1;
+      st.line = 7;
+    }
+    return st;
+  }
+
+  /* Figures 2 and 3: n = 8, blockDim = 4 x 4, grid = 2 x 2. */
+  var N = 8;
+  var BD = 4;
+
+  function threadOf(r, c) {
+    var bx = Math.floor(c / BD);
+    var by = Math.floor(r / BD);
+    return { bx: bx, by: by, tx: c % BD, ty: r % BD, block: by * 2 + bx };
+  }
+
+  /* Figure 2: every thread runs these steps at the same time. */
+  var NAIVE = (function () {
+    var s = [
+      { phase: 'launch', line: [14, 15, 16], k: -1 },
+      { phase: 'row', line: 3, k: -1 },
+      { phase: 'col', line: 4, k: -1 },
+      { phase: 'guard', line: 5, k: -1 },
+      { phase: 'zero', line: 6, k: -1 }
+    ];
+    for (var k = 0; k < N; k++) s.push({ phase: 'acc', line: 8, k: k });
+    s.push({ phase: 'write', line: 10, k: -1 });
+    return s;
+  })();
+
+  /* Figure 3: per tile: load, sync, four multiplies, sync. */
+  var TILED = (function () {
+    var s = [{ phase: 'init', line: [5, 6, 7, 8], t: -1, k: -1, mult: 0, filled: false }];
+    for (var t = 0; t < N / BD; t++) {
+      s.push({ phase: 'load', line: [10, 11], t: t, k: -1, mult: t * BD, filled: true });
+      s.push({ phase: 'sync', line: 12, t: t, k: -1, mult: t * BD, filled: true });
+      for (var k = 0; k < BD; k++) s.push({ phase: 'acc', line: 14, t: t, k: k, mult: t * BD + k + 1, filled: true });
+      s.push({ phase: 'sync', line: 15, t: t, k: -1, mult: (t + 1) * BD, filled: true });
+    }
+    s.push({ phase: 'write', line: 17, t: -1, k: -1, mult: N, filled: true });
+    return s;
+  })();
+
+  /* Which player step each scroll step jumps to. */
+  var ANCHOR1 = [0, 40, CPU_COUNT - 1];
+  var ANCHOR2 = [0, 2, 8, 13];
+  var ANCHOR3 = [1, 2, 4, 8, 15];
+
+  /* logic:end */
+
+  var S = Kit.svg;
+  var phone = window.matchMedia('(max-width: 860px)');
+
+  /* shared geometry: three 176 x 176 matrices. Wide: B above C, A left of C.
+   * Phone ("strip"): A, B, C in one row with the readout under them, so the
+   * figure is short enough to stay on screen above the text. */
+  var SIZE = 176;
+  var G;
+  function setGeom() {
+    G = phone.matches
+      ? { strip: true, W: 620, ax: 40, ay: 24, bx: 238, by: 24, cx: 436, cy: 24 }
+      : { strip: false, W: 432, ax: 28, ay: 246, bx: 228, by: 24, cx: 228, cy: 246 };
+  }
+  setGeom();
+
+  var rebuilders = [];
+  function frame(svg, h) {
+    svg.replaceChildren();
+    svg.setAttribute('viewBox', '0 0 ' + G.W + ' ' + (G.strip ? h : 448));
+    svg.classList.toggle('strip', G.strip);
+  }
+
+  function text(parent, cls, x, y, str, extra) {
+    var attrs = { class: cls, x: x, y: y, text: str || '' };
+    if (extra) Object.keys(extra).forEach(function (k) { attrs[k] = extra[k]; });
+    var t = S('text', attrs);
+    parent.appendChild(t);
+    return t;
+  }
+
+  function put(node, x, y, str) {
+    node.setAttribute('x', x);
+    node.setAttribute('y', y);
+    node.textContent = str;
+  }
+
+  function matrix(parent, x, y, n, u, opts) {
+    opts = opts || {};
+    var g = S('g', { class: opts.cls || null });
+    var cells = [];
+    for (var r = 0; r < n; r++) {
+      cells.push([]);
+      for (var c = 0; c < n; c++) {
+        var cell = { r: r, c: c };
+        cell.rect = S('rect', { class: 'cell', x: x + c * u, y: y + r * u, width: u, height: u });
+        g.appendChild(cell.rect);
+        if (opts.block) cell.rect.style.setProperty('--b', 'var(--b' + opts.block(r, c) + ')');
+        if (opts.values) {
+          cell.text = S('text', { class: 'num', x: x + c * u + u / 2, y: y + r * u + u / 2, text: opts.values === true ? '' : String(opts.values[r][c]) });
+          g.appendChild(cell.text);
+        }
+        if (opts.bars) {
+          cell.bar = S('rect', { class: 'bar', x: x + c * u + 3, y: y + r * u + u - 6, width: 0, height: 3 });
+          g.appendChild(cell.bar);
+        }
+        cells[r].push(cell);
+      }
+    }
+    parent.appendChild(g);
+    return { g: g, cells: cells, x: x, y: y, n: n, u: u };
+  }
+
+  function each(m, fn) {
+    for (var r = 0; r < m.n; r++) for (var c = 0; c < m.n; c++) fn(m.cells[r][c], r, c);
+  }
+
+  function names(svg) {
+    text(svg, 'name', G.ax, G.ay - 8, 'A');
+    text(svg, 'name', G.bx, G.by - 8, 'B');
+    text(svg, 'name', G.cx, G.cy - 8, 'C');
+  }
+
+  /* index labels that follow the active row, column and k */
+  function indexLabels(svg, u) {
+    var L = {
+      row: text(svg, 'idx', 0, 0, ''),
+      col: text(svg, 'idx', 0, 0, ''),
+      kA: text(svg, 'idx', 0, 0, ''),
+      kB: text(svg, 'idx', 0, 0, '')
+    };
+    L.set = function (rowName, r, colName, c, k) {
+      var off = G.strip ? 16 : 14;
+      put(L.row, G.ax - (G.strip ? 20 : 14), G.ay + r * u + u / 2, r >= 0 ? rowName : '');
+      put(L.col, G.bx + c * u + u / 2, G.by + SIZE + off, c >= 0 ? colName : '');
+      put(L.kA, G.ax + k * u + u / 2, G.ay + SIZE + off, k >= 0 ? 'k' : '');
+      put(L.kB, G.bx - (G.strip ? 11 : 12), G.by + k * u + u / 2, k >= 0 ? 'k' : '');
+    };
+    return L;
+  }
+
+  /* block outlines and blockIdx labels around an 8 x 8 C */
+  function blockDecor(svg) {
+    var h = SIZE / 2;
+    for (var b = 0; b < 4; b++) {
+      var box = S('rect', { class: 'block-box', x: G.cx + (b % 2) * h + 1, y: G.cy + Math.floor(b / 2) * h + 1, width: h - 2, height: h - 2 });
+      box.style.setProperty('--b', 'var(--b' + b + ')');
+      svg.appendChild(box);
+    }
+    /* in the strip the block index is read from the swatch and the readout */
+    for (var i = 0; i < 2 && !G.strip; i++) {
+      text(svg, 'axis', G.cx + i * h + h / 2, G.cy + SIZE + 18, 'blockIdx.x = ' + i);
+      var x = G.cx + SIZE + 16, y = G.cy + i * h + h / 2;
+      text(svg, 'axis', x, y, 'blockIdx.y = ' + i, { transform: 'rotate(-90 ' + x + ' ' + y + ')' });
+    }
+  }
+
+  /* make the cells of C pickable: hover, click, focus, arrow keys */
+  function inspectable(m, sel, onChange) {
+    m.g.setAttribute('class', 'inspect');
+    function set(r, c) {
+      if (r === sel.r && c === sel.c) return;
+      m.cells[sel.r][sel.c].rect.setAttribute('tabindex', -1);
+      sel.r = r;
+      sel.c = c;
+      m.cells[r][c].rect.setAttribute('tabindex', 0);
+      onChange();
+    }
+    each(m, function (cell, r, c) {
+      cell.rect.setAttribute('tabindex', r === sel.r && c === sel.c ? 0 : -1);
+      cell.rect.setAttribute('aria-label', 'Thread for row ' + r + ', column ' + c);
+      function pick() { set(r, c); }
+      cell.rect.addEventListener('mouseenter', pick);
+      cell.rect.addEventListener('click', pick);
+      cell.rect.addEventListener('focus', pick);
+    });
+    m.g.addEventListener('keydown', function (e) {
+      var d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      var r = Kit.clamp(sel.r + d[0], 0, m.n - 1);
+      var c = Kit.clamp(sel.c + d[1], 0, m.n - 1);
+      set(r, c);
+      m.cells[r][c].rect.focus();
+    });
+  }
+
+  function ringAt(ring, m, r, c) {
+    ring.setAttribute('x', m.x + c * m.u - 1);
+    ring.setAttribute('y', m.y + r * m.u - 1);
+  }
+
+  /* move the highlight and keep it visible inside the scrolling code block */
+  function mark(pre, tr, line) {
+    tr.on(line);
+    var first = tr.lines[(Array.isArray(line) ? line[0] : line) - 1];
+    if (!first || typeof first.offsetTop !== 'number') return;
+    var top = first.offsetTop, h = first.offsetHeight;
+    if (pre.scrollHeight > pre.clientHeight) pre.scrollTop = Math.max(0, top - (pre.clientHeight - h) / 2);
+  }
+
+  function wire(sectionId, playerId, count, anchors, render, interval) {
+    var player = Kit.player(document.getElementById(playerId), {
+      count: count,
+      onStep: render,
+      interval: Kit.reduced ? interval * 1.5 : interval
+    });
+    Kit.scrolly(document.getElementById(sectionId), function (i) {
+      player.go(anchors[i]);
+    });
+    render(player.index());
+    return player;
+  }
+
+  /* ---------- figure 1: CPU triple loop --------------------------------- */
+  (function () {
+    var svg = document.getElementById('fig1');
+    var pre = document.getElementById('code1');
+    var code = Kit.trace(pre, [
+      'void matmul(const float *A, const float *B,',
+      '            float *C, int n) {',
+      '  for (int i = 0; i < n; i++) {',
+      '    for (int j = 0; j < n; j++) {',
+      '      float sum = 0.0f;',
+      '      for (int k = 0; k < n; k++) {',
+      '        sum += A[i * n + k] * B[k * n + j];',
+      '      }',
+      '      C[i * n + j] = sum;',
+      '    }',
+      '  }',
+      '}'
+    ].join('\n'));
+
+    var A, B, C, L, info, player;
+
+    function build() {
+      frame(svg, 276);
+      A = matrix(svg, G.ax, G.ay, 4, 44, { values: MA });
+      B = matrix(svg, G.bx, G.by, 4, 44, { values: MB });
+      C = matrix(svg, G.cx, G.cy, 4, 44, { values: true, block: function () { return 0; } });
+      names(svg);
+      L = indexLabels(svg, 44);
+      var at = G.strip
+        ? [[40, 242], [140, 242], [240, 242], [40, 266], [240, 266]]
+        : [[28, 56], [28, 76], [28, 96], [28, 128], [28, 148]];
+      info = at.map(function (p) { return text(svg, '', p[0], p[1], ''); });
+    }
+    build();
+
+    function render(step) {
+      var st = cpuStep(step);
+      var acc = st.phase === 'acc';
+      each(A, function (cell, r, c) {
+        var hot = acc && r === st.i && c === st.k;
+        cell.rect.setAttribute('class', 'cell' + (r === st.i ? ' band' : '') + (hot ? ' hot' : ''));
+        cell.text.setAttribute('class', 'num' + (hot ? ' inv' : ''));
+      });
+      each(B, function (cell, r, c) {
+        var hot = acc && c === st.j && r === st.k;
+        cell.rect.setAttribute('class', 'cell' + (c === st.j ? ' band' : '') + (hot ? ' hot' : ''));
+        cell.text.setAttribute('class', 'num' + (hot ? ' inv' : ''));
+      });
+      each(C, function (cell, r, c) {
+        var idx = r * 4 + c;
+        var done = idx < st.done;
+        var cur = idx === st.cell;
+        cell.rect.setAttribute('class', 'cell' + (done ? ' done' : cur ? ' run' : ''));
+        cell.text.setAttribute('class', 'num' + (done ? ' inv' : ''));
+        var v = '';
+        if (cur) v = String(st.sum);
+        else if (done) v = String(cpuStep(1 + idx * 6 + 5).sum);
+        cell.text.textContent = v;
+      });
+      L.set('i', st.i, 'j', st.j, st.k);
+      var on = st.phase !== 'call';
+      info[0].textContent = on ? 'i = ' + st.i : '';
+      info[1].textContent = on ? 'j = ' + st.j : '';
+      info[2].textContent = acc ? 'k = ' + st.k : '';
+      info[3].textContent = acc ? 'sum += ' + MA[st.i][st.k] + ' * ' + MB[st.k][st.j]
+        : st.phase === 'write' ? 'C[' + st.i + '][' + st.j + '] = sum' : '';
+      info[4].textContent = on ? 'sum = ' + st.sum : '';
+      mark(pre, code, st.line);
+    }
+
+    player = wire('s1', 'player1', CPU_COUNT, ANCHOR1, render, 450);
+    rebuilders.push(function () { build(); render(player.index()); });
+  })();
+
+  /* ---------- figure 2: one thread per cell ----------------------------- */
+  (function () {
+    var svg = document.getElementById('fig2');
+    var pre = document.getElementById('code2');
+    var code = Kit.trace(pre, [
+      '__global__ void matmul(const float *A, const float *B,',
+      '                       float *C, int n) {',
+      '  int row = blockIdx.y * blockDim.y + threadIdx.y;',
+      '  int col = blockIdx.x * blockDim.x + threadIdx.x;',
+      '  if (row >= n || col >= n) return;',
+      '  float sum = 0.0f;',
+      '  for (int k = 0; k < n; k++) {',
+      '    sum += A[row * n + k] * B[k * n + col];',
+      '  }',
+      '  C[row * n + col] = sum;',
+      '}',
+      '',
+      '// host: n = 8, one thread per cell of C',
+      'dim3 block(4, 4);',
+      'dim3 grid(n / 4, n / 4);  // 2 x 2 blocks',
+      'matmul<<<grid, block>>>(dA, dB, dC, n);'
+    ].join('\n'));
+
+    var sel = { r: 5, c: 6 };
+    var step = 0;
+    var A, B, C, L, ring, swatch, info;
+
+    function build() {
+      frame(svg, 300);
+      A = matrix(svg, G.ax, G.ay, N, 22);
+      B = matrix(svg, G.bx, G.by, N, 22);
+      C = matrix(svg, G.cx, G.cy, N, 22, { bars: true, block: function (r, c) { return threadOf(r, c).block; } });
+      blockDecor(svg);
+      ring = S('rect', { class: 'ring', width: 24, height: 24 });
+      svg.appendChild(ring);
+      names(svg);
+      L = indexLabels(svg, 22);
+      var s = G.strip;
+      text(svg, 'note', s ? 40 : 28, s ? 242 : 40, 'Inspected thread, as (x, y)');
+      swatch = S('rect', { x: s ? 236 : 188, y: s ? 253 : 50, width: s ? 14 : 12, height: s ? 14 : 12 });
+      svg.appendChild(swatch);
+      var at = s
+        ? [[40, 266], [330, 266], [40, 290], [330, 290], [330, 242]]
+        : [[28, 61], [28, 80], [28, 110], [28, 129], [28, 159]];
+      info = at.map(function (p) { return text(svg, '', p[0], p[1], ''); });
+      inspectable(C, sel, function () { render(step); });
+    }
+    build();
+
+    function render(s) {
+      step = s;
+      var st = NAIVE[s];
+      var th = threadOf(sel.r, sel.c);
+      var acc = st.phase === 'acc';
+      var rowKnown = s >= 1;
+      var colKnown = s >= 2;
+      each(A, function (cell, r, c) {
+        cell.rect.setAttribute('class', 'cell' + (acc && c === st.k ? ' all' : '') +
+          (rowKnown && r === sel.r ? ' band' : '') + (acc && r === sel.r && c === st.k ? ' hot' : ''));
+      });
+      each(B, function (cell, r, c) {
+        cell.rect.setAttribute('class', 'cell' + (acc && r === st.k ? ' all' : '') +
+          (colKnown && c === sel.c ? ' band' : '') + (acc && c === sel.c && r === st.k ? ' hot' : ''));
+      });
+      each(C, function (cell) {
+        cell.rect.setAttribute('class', 'cell ' + (st.phase === 'write' ? 'done' : s >= 1 ? 'run' : 'tint'));
+        cell.bar.setAttribute('width', acc ? (22 - 6) * (st.k + 1) / N : 0);
+      });
+      ringAt(ring, C, sel.r, sel.c);
+      L.set('row', rowKnown ? sel.r : -1, 'col', colKnown ? sel.c : -1, st.k);
+      swatch.setAttribute('fill', 'var(--b' + th.block + ')');
+      info[0].textContent = 'blockIdx  = (' + th.bx + ', ' + th.by + ')';
+      info[1].textContent = 'threadIdx = (' + th.tx + ', ' + th.ty + ')';
+      info[2].textContent = 'row = ' + (rowKnown ? th.by + ' * 4 + ' + th.ty + ' = ' + sel.r : '?');
+      info[3].textContent = 'col = ' + (colKnown ? th.bx + ' * 4 + ' + th.tx + ' = ' + sel.c : '?');
+      info[4].textContent = acc ? 'k = ' + st.k + ' in every thread' : '';
+      mark(pre, code, st.line);
+    }
+
+    wire('s2', 'player2', NAIVE.length, ANCHOR2, render, 900);
+    rebuilders.push(function () { build(); render(step); });
+  })();
+
+  /* ---------- figure 3: tiles in shared memory -------------------------- */
+  (function () {
+    var svg = document.getElementById('fig3');
+    var pre = document.getElementById('code3');
+    var code = Kit.trace(pre, [
+      '#define TILE 4',
+      '__global__ void tiled(const float *A, const float *B,',
+      '                      float *C, int n) {',
+      '  __shared__ float As[TILE][TILE], Bs[TILE][TILE];',
+      '  int tx = threadIdx.x, ty = threadIdx.y;',
+      '  int row = blockIdx.y * TILE + ty;',
+      '  int col = blockIdx.x * TILE + tx;',
+      '  float sum = 0.0f;',
+      '  for (int t = 0; t < n / TILE; t++) {',
+      '    As[ty][tx] = A[row * n + t * TILE + tx];',
+      '    Bs[ty][tx] = B[(t * TILE + ty) * n + col];',
+      '    __syncthreads();',
+      '    for (int k = 0; k < TILE; k++)',
+      '      sum += As[ty][k] * Bs[k][tx];',
+      '    __syncthreads();',
+      '  }',
+      '  C[row * n + col] = sum;',
+      '}'
+    ].join('\n'));
+
+    var sel = { r: 2, c: 5 };
+    var step = 0;
+    var half = SIZE / 2;
+    var A, B, C, As, Bs, tileA, tileB, barrier, ring, note, info, status;
+
+    function build() {
+      frame(svg, 306);
+      var s = G.strip;
+      A = matrix(svg, G.ax, G.ay, N, 22);
+      B = matrix(svg, G.bx, G.by, N, 22);
+      C = matrix(svg, G.cx, G.cy, N, 22, { bars: true, block: function (r, c) { return threadOf(r, c).block; } });
+      As = s ? matrix(svg, 40, 234, BD, 16) : matrix(svg, 28, 44, BD, 18);
+      Bs = s ? matrix(svg, 124, 234, BD, 16) : matrix(svg, 120, 44, BD, 18);
+      text(svg, '', s ? 40 : 28, s ? 228 : 38, 'As');
+      text(svg, '', s ? 124 : 120, s ? 228 : 38, 'Bs');
+      blockDecor(svg);
+      tileA = S('rect', { class: 'tile-box off', x: G.ax, y: G.ay, width: half, height: half });
+      tileB = S('rect', { class: 'tile-box off', x: G.bx, y: G.by, width: half, height: half });
+      barrier = S('rect', { class: 'barrier off', width: half + 8, height: half + 8 });
+      ring = S('rect', { class: 'ring', width: 24, height: 24 });
+      [tileA, tileB, barrier, ring].forEach(function (n) { svg.appendChild(n); });
+      names(svg);
+      note = text(svg, 'note', s ? 214 : 28, s ? 246 : 134, 'Shared memory, one pair per block');
+      info = (s ? [[214, 270], [424, 270]] : [[28, 158], [28, 177]]).map(function (p) { return text(svg, '', p[0], p[1], ''); });
+      status = text(svg, 'note', s ? 214 : 28, s ? 294 : 196, '');
+      inspectable(C, sel, function () { render(step); });
+    }
+    build();
+
+    function render(s) {
+      step = s;
+      var st = TILED[s];
+      var th = threadOf(sel.r, sel.c);
+      var tOn = st.t >= 0;
+      var load = st.phase === 'load';
+      var acc = st.phase === 'acc';
+      var sync = st.phase === 'sync';
+      svg.style.setProperty('--b', 'var(--b' + th.block + ')');
+
+      each(A, function (cell, r, c) {
+        var inTile = tOn && Math.floor(r / BD) === th.by && Math.floor(c / BD) === st.t;
+        var hot = load && r === sel.r && c === st.t * BD + th.tx;
+        cell.rect.setAttribute('class', 'cell' + (inTile ? ' tile' : '') + (hot ? ' hot' : ''));
+      });
+      each(B, function (cell, r, c) {
+        var inTile = tOn && Math.floor(r / BD) === st.t && Math.floor(c / BD) === th.bx;
+        var hot = load && c === sel.c && r === st.t * BD + th.ty;
+        cell.rect.setAttribute('class', 'cell' + (inTile ? ' tile' : '') + (hot ? ' hot' : ''));
+      });
+      each(As, function (cell, r, c) {
+        var hot = (load && r === th.ty && c === th.tx) || (acc && r === th.ty && c === st.k);
+        cell.rect.setAttribute('class', 'cell' + (st.filled ? ' tile' : '') + (acc && r === th.ty ? ' band' : '') + (hot ? ' hot' : ''));
+      });
+      each(Bs, function (cell, r, c) {
+        var hot = (load && r === th.ty && c === th.tx) || (acc && c === th.tx && r === st.k);
+        cell.rect.setAttribute('class', 'cell' + (st.filled ? ' tile' : '') + (acc && c === th.tx ? ' band' : '') + (hot ? ' hot' : ''));
+      });
+      each(C, function (cell, r, c) {
+        var mine = threadOf(r, c).block === th.block;
+        var write = st.phase === 'write';
+        cell.rect.setAttribute('class', 'cell ' + (write ? 'done' : mine ? 'run' : 'tint'));
+        cell.bar.setAttribute('width', mine && !write ? (22 - 6) * st.mult / N : 0);
+      });
+
+      var t = tOn ? st.t : (st.phase === 'write' ? N / BD - 1 : 0);
+      tileA.style.transform = 'translate(' + t * half + 'px, ' + th.by * half + 'px)';
+      tileB.style.transform = 'translate(' + th.bx * half + 'px, ' + t * half + 'px)';
+      tileA.setAttribute('class', 'tile-box' + (tOn ? '' : ' off'));
+      tileB.setAttribute('class', 'tile-box' + (tOn ? '' : ' off'));
+      barrier.setAttribute('x', G.cx + th.bx * half - 4);
+      barrier.setAttribute('y', G.cy + th.by * half - 4);
+      barrier.setAttribute('class', 'barrier' + (sync ? '' : ' off'));
+      ringAt(ring, C, sel.r, sel.c);
+
+      note.textContent = 'Shared memory of block (' + th.bx + ', ' + th.by + ')';
+      info[0].textContent = 'threadIdx = (' + th.tx + ', ' + th.ty + ')';
+      info[1].textContent = tOn ? 't = ' + st.t + (acc ? ', k = ' + st.k : '') : '';
+      status.textContent = load ? '16 threads load one element each'
+        : sync ? 'All 16 threads wait here'
+        : acc ? 'Reads come from As and Bs'
+        : st.phase === 'write' ? 'Each thread writes its cell' : '';
+      mark(pre, code, st.line);
+    }
+
+    wire('s3', 'player3', TILED.length, ANCHOR3, render, 1000);
+    rebuilders.push(function () { build(); render(step); });
+  })();
+
+  /* crossing the phone breakpoint: redraw the three figures in the other layout */
+  function relayout() {
+    setGeom();
+    rebuilders.forEach(function (fn) { fn(); });
+  }
+  if (phone.addEventListener) phone.addEventListener('change', relayout);
+  else if (phone.addListener) phone.addListener(relayout);
+})();
+</script>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

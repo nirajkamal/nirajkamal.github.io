@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects from Germany · Niraj Kamal Karunanidhi</title>
+  <meta name="description" content="Nine architecture, urban design and research projects from a 2020 research exchange at TU Dresden and an internship with Ruairí O'Brien, shown as drawing plates.">
+  <link rel="stylesheet" href="assets/system.css">
+  <style>
+    /* Page quirk: architectural plates with a title block. The accent is the
+       site's one servo blue (brand, D65); everything else is system.css. */
+    :root {
+      --sheet: #ffffff;
+    }
+
+    .plate {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--line);
+      padding-block: var(--s7) var(--s8);
+    }
+
+    .plate-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--s2);
+    }
+
+    .plate-grid > * {
+      grid-area: var(--at);
+      min-width: 0;
+    }
+
+    /* one image on the sheet */
+    .shot {
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--edge);
+      border-radius: var(--r-card);
+      overflow: hidden;
+    }
+
+    .shot-btn {
+      display: block;
+      position: relative;
+      width: 100%;
+      aspect-ratio: var(--ar);
+      padding: 0;
+      border: 0;
+      background: var(--paper-2);
+      color: inherit;
+      font: inherit;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .shot-btn img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .shot-btn:hover {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .shot-btn:focus-visible {
+      outline-offset: -3px;
+      border-radius: 0;
+    }
+
+    /* line drawings sit whole on white paper */
+    .shot--paper .shot-btn {
+      background: var(--sheet);
+    }
+
+    .shot--paper .shot-btn img {
+      object-fit: contain;
+    }
+
+    /* takes the height of its row instead of setting it */
+    .shot--fill {
+      align-self: stretch;
+    }
+
+    .shot--fill .shot-btn {
+      aspect-ratio: auto;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .shot figcaption {
+      padding: var(--s2) var(--s3);
+      border-top: 1px solid var(--line);
+      font-size: var(--t-small);
+      line-height: 1.4;
+      color: var(--ink-2);
+    }
+
+    /* title block */
+    .tb {
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--edge);
+      border-radius: var(--r-card);
+      overflow: hidden;
+    }
+
+    .tb--end {
+      align-self: end;
+    }
+
+    .tb-head,
+    .tb-text {
+      padding: var(--s4);
+    }
+
+    .tb-no {
+      font-size: var(--t-small);
+      font-weight: 500;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      margin-bottom: var(--s2);
+    }
+
+    .tb h2 {
+      font-size: 1.5rem;
+      overflow-wrap: anywhere;
+    }
+
+    .tb-text {
+      border-top: 1px solid var(--line-strong);
+      font-size: var(--t-meta);
+      color: var(--ink-2);
+    }
+
+    .tb-text p + p {
+      margin-top: var(--s3);
+    }
+
+    .tb dl {
+      margin: 0;
+      font-size: var(--t-small);
+      line-height: 1.4;
+    }
+
+    .tb dl > div {
+      display: grid;
+      grid-template-columns: 4.6em minmax(0, 1fr);
+      gap: var(--s3);
+      padding: var(--s2) var(--s4);
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .tb dt {
+      color: var(--ink-3);
+    }
+
+    .tb dd {
+      margin: 0;
+    }
+
+    .tb .draft-note {
+      margin: 0;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    /* the same block laid out as a strip along a sheet edge */
+    @media (min-width: 861px) {
+      .tb--strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-self: stretch;
+      }
+
+      .tb--strip .tb-text {
+        border-top: 0;
+        border-left: 1px solid var(--line-strong);
+      }
+
+      .tb--strip dl {
+        grid-column: span 2;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-content: start;
+        border-left: 1px solid var(--line-strong);
+      }
+
+      .tb--strip dl > div {
+        border-top: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .tb--strip .draft-note {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .plate {
+        padding-block: var(--s6) var(--s7);
+      }
+
+      .plate-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .plate-grid > * {
+        grid-area: auto;
+      }
+
+      .shot-btn,
+      .shot--fill .shot-btn {
+        aspect-ratio: auto;
+        flex: none;
+      }
+
+      .shot-btn img {
+        position: static;
+        height: auto;
+        max-height: 85vh;
+        object-fit: contain;
+      }
+    }
+
+    /* larger view */
+    .lb {
+      width: fit-content;
+      max-width: min(96vw, 1680px);
+      max-height: 96vh;
+      padding: 0;
+      border: 0;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .lb::backdrop {
+      background: rgba(23, 23, 23, 0.84);
+    }
+
+    .lb-img {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: calc(96vh - 76px);
+      margin-inline: auto;
+      object-fit: contain;
+      background: var(--sheet);
+    }
+
+    .lb-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--s3);
+      padding: var(--s3) var(--s4);
+      font-size: var(--t-small);
+    }
+
+    .lb-cap {
+      flex: 1;
+      min-width: 0;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+    }
+
+    .lb-count {
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.75;
+    }
+
+    .lb .btn {
+      border-color: var(--paper);
+      color: var(--paper);
+      flex: none;
+    }
+
+    .lb .btn:hover {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .lb :focus-visible {
+      outline-color: var(--paper);
+    }
+
+    @media (max-width: 560px) {
+      .lb-bar {
+        flex-wrap: wrap;
+      }
+
+      .lb-cap {
+        flex-basis: 100%;
+      }
+
+      .lb-count {
+        flex: 1;
+      }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Projects from Germany · Niraj Kamal Karunanidhi">
+  <meta property="og:description" content="Nine architecture, urban design and research projects from a 2020 research exchange at TU Dresden and an internship with Ruairí O'Brien, shown as drawing plates.">
+</head>
+<body>
+<div class="page">
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-id" href="index.html" aria-label="Niraj Kamal Karunanidhi, home">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>
+        <span>Niraj Kamal Karunanidhi</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="work.html">Work</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Title block -->
+    <div class="wrap">
+      <div class="row post-head">
+        <div class="c3">
+          <p class="post-kind">Architecture and research, 2020</p>
+          <h1>Projects from Germany</h1>
+          <p class="lead">Nine projects from January to July 2020: research at the Knowledge Architecture Laboratory, TU Dresden, on a DAAD-funded exchange, and part-time training with the architect Ruairí O'Brien.</p>
+          <p class="post-meta">The story of the stay is in <a href="https://watchout.iitr.ac.in/2020/12/summer-diaries-TU-Dresden">Summer 2020 diaries: TU Dresden</a>. Select any image to see it larger. Source for all of it: my <a href="https://www.researchgate.net/publication/372648888_Professional_Training_Thesis_Report">Professional Training Thesis Report</a>.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. Project ADAM -->
+    <section class="plate wrap" aria-labelledby="p-adam">
+      <div class="plate-grid">
+        <header class="tb tb--strip" style="--at: 3 / 1 / 4 / 5">
+          <div class="tb-head">
+            <p class="tb-no">Sheet 1 of 9</p>
+            <h2 id="p-adam">Project ADAM: programmable surfaces</h2>
+          </div>
+          <div class="tb-text">
+            <p>Auxetic tessellations let a sheet expand, contract and shear, so its Gaussian curvature can be changed. The surface is either pre-programmed during fabrication or programmed in place.</p>
+          </div>
+          <dl>
+            <div><dt>Place</dt><dd>Knowledge Architecture Laboratory, TU Dresden</dd></div>
+            <div><dt>Year</dt><dd>2020</dd></div>
+            <div><dt>Role</dt><dd>Research project in charge: conception, prototypes, drawings, simulation, authoring</dd></div>
+            <div><dt>With</dt><dd>Jörg Rainer Noennig, Thomas Wallmersperger, Martin Sobczyk, Sebastian Wiesenhütter, Konstantin Doll, Adam Urban</dd></div>
+            <div><dt>Output</dt><dd><a href="https://doi.org/10.1007/s10853-023-08751-6">Paper in the Journal of Materials Science</a></dd></div>
+          </dl>
+        </header>
+
+        <figure class="shot shot--paper" style="--at: 1 / 1 / 2 / 4; --ar: 1216 / 952">
+          <button class="shot-btn" type="button"><img src="assets/dresden/adam-auxetic-tessellation.jpg" alt="Drawing of a doubly curved surface made of magenta square plates joined at their corners, with white gaps opening between the plates where the surface stretches." width="1216" height="952" loading="lazy"></button>
+          <figcaption>Auxetic tessellation taking a curved form</figcaption>
+        </figure>
+        <figure class="shot shot--paper shot--fill" style="--at: 1 / 4 / 2 / 5">
+          <button class="shot-btn" type="button"><img src="assets/dresden/adam-crease-patterns.jpg" alt="Three Ron Resch origami crease patterns stacked vertically, with mountain folds in red and valley folds in blue, each with one base unit outlined." width="579" height="1600" loading="lazy"></button>
+          <figcaption>Ron Resch crease patterns, modified at the base</figcaption>
+        </figure>
+        <figure class="shot" style="--at: 2 / 1 / 3 / 3; --ar: 1600 / 1131">
+          <button class="shot-btn" type="button"><img src="assets/dresden/adam-prototypes-home-office.jpg" alt="Paper and foam prototypes of triangular and square tessellations laid out on a floor beside a paper cutter and a drawer full of yellow foam offcuts." width="1600" height="1131" loading="lazy"></button>
+          <figcaption>Prototypes made in the home office</figcaption>
+        </figure>
+        <figure class="shot" style="--at: 2 / 3 / 3 / 5; --ar: 1600 / 1131">
+          <button class="shot-btn" type="button"><img src="assets/dresden/adam-pavilion-render.jpg" alt="Rendering of a low white dome made of triangular folded plates on a paved plain, with a cyclist standing beside it for scale." width="1600" height="900" loading="lazy"></button>
+          <figcaption>The tessellation at the scale of a shelter</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Kyiv NAUPROSTIR -->
+    <section class="plate wrap" aria-labelledby="p-kyiv">
+      <div class="plate-grid">
+        <header class="tb" style="--at: 1 / 1 / 2 / 2">
+          <div class="tb-head">
+            <p class="tb-no">Sheet 2 of 9</p>
+            <h2 id="p-kyiv">NAUPROSTIR science and art space</h2>
+          </div>
+          <div class="tb-text">
+            <p>A decommissioned wind tunnel, a metal pipe 170 m long, kept as a gallery. A new block beside it hosts incubator spaces for startups and student groups.</p>
+          </div>
+          <dl>
+            <div><dt>Place</dt><dd>National Aviation University, Kyiv, Ukraine</dd></div>
+            <div><dt>Year</dt><dd>2020, proposal stage</dd></div>
+            <div><dt>Role</dt><dd>Project in charge: analysis, meetings with the client, preliminary design</dd></div>
+            <div><dt>With</dt><dd>Jörg Rainer Noennig, Olga Kyselova, David Hick, Adam Urban, Nikhil Duggal</dd></div>
+            <div><dt>Lab</dt><dd>Knowledge Architecture Laboratory, TU Dresden</dd></div>
+          </dl>
+        </header>
+
+        <figure class="shot shot--paper" style="--at: 1 / 2 / 2 / 5; --ar: 1289 / 812">
+          <button class="shot-btn" type="button"><img src="assets/dresden/kyiv-nauprostir-axonometric.jpg" alt="Axonometric line drawing of the university site in Kyiv: a group of flat-roofed blocks around the wind tunnel, with a pink shared deck between them and trees along a curving road." width="1289" height="812" loading="lazy"></button>
+          <figcaption>Axonometric of the proposal</figcaption>
+        </figure>
+        <figure class="shot" style="--at: 2 / 1 / 3 / 3; --ar: 3 / 2">
+          <button class="shot-btn" type="button"><img src="assets/dresden/kyiv-requirements-wall.jpg" alt="A wall covered with about eighty hand-drawn cards, grouped under headings such as stakeholder, space concept, concepts and strategies." width="1600" height="1200" loading="lazy"></button>
+          <figcaption>Requirements analysis on the lab wall</figcaption>
+        </figure>
+        <figure class="shot shot--paper" style="--at: 2 / 3 / 3 / 5; --ar: 3 / 2">
+          <button class="shot-btn" type="button"><img src="assets/dresden/kyiv-preliminary-ideas.jpg" alt="Annotated axonometric of the site with callouts for interactive rooftops, bridges, mezzanine floors, an amphitheatre and a potential cafe." width="727" height="479" loading="lazy"></button>
+          <figcaption>Preliminary ideas</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. Chemnitz -->
+    <section class="plate wrap" aria-labelledby="p-chemnitz">
+      <div class="plate-grid">
+        <header class="tb tb--end" style="--at: 2 / 4 / 3 / 5">
+          <div class="tb-head">
+            <p class="tb-no">Sheet 3 of 9</p>
+            <h2 id="p-chemnitz">Urban mobility study, Chemnitz</h2>
+          </div>
+          <div class="tb-text">
+            <p>Data-driven analysis of the city's mobility, topology and morphology, to find feasible bicycle routes that citizens then vote on.</p>
+          </div>
+          <dl>
+            <div><dt>Place</dt><dd>Chemnitz, Saxony</dd></div>
+            <div><dt>Year</dt><dd>2020, urban analysis stage</dd></div>
+            <div><dt>Role</dt><dd>Early workflow for urban analysis in Grasshopper, especially the bike scores</dd></div>
+            <div><dt>With</dt><dd>Sebastian Wiesenhütter, Anja Jannack, Jörg Rainer Noennig</dd></div>
+            <div><dt>Lab</dt><dd>Knowledge Architecture Laboratory, NUMIC project</dd></div>
+          </dl>
+        </header>
+
+        <figure class="shot" style="--at: 1 / 1 / 2 / 5; --ar: 16 / 9">
+          <button class="shot-btn" type="button"><img src="assets/dresden/chemnitz-bike-score-3d.jpg" alt="Three-dimensional map of central Chemnitz on a dark ground, each building coloured from blue through yellow to red by its normalised bike score averaged over all categories." width="1600" height="1132" loading="lazy"></button>
+          <figcaption>Bike score, normalised, average of all categories</figcaption>
+        </figure>
+        <figure class="shot shot--paper" style="--at: 2 / 1 / 3 / 3; --ar: 1523 / 1600">
+          <button class="shot-btn" type="button"><img src="assets/dresden/chemnitz-city-layers.jpg" alt="Four maps of Chemnitz at the same scale: figure-ground plan, street network, bike paths, and green paths with agriculture." width="1523" height="1600" loading="lazy"></button>
+          <figcaption>Four layers of the city</figcaption>
+        </figure>
+        <figure class="shot shot--paper shot--fill" style="--at: 2 / 3 / 3 / 4">
+          <button class="shot-btn" type="button"><img src="assets/dresden/chemnitz-bike-score-maps.jpg" alt="Two pairs of plan maps of central Chemnitz. In each pair the left map colours buildings by bike score for one category of destination and the right map highlights the destinations themselves." width="1192" height="1600" loading="lazy"></button>
+          <figcaption>Scores by category of destination</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. Hoheneck -->
+    <section class="plate wrap" aria-labelledby="p-hoheneck">
+      <div class="plate-grid">
+        <header class="tb tb--strip" style="--at: 3 / 1 / 4 / 5">
+          <div class="tb-head">
+            <p class="tb-no">Sheet 4 of 9</p>
+            <h2 id="p-hoheneck">Hoheneck prison museum</h2>
+          </div>
+          <div class="tb-text">
+            <p>The concept is to make the walls of the cell unfold and speak the story. The 2 m by 4 m cell walls were unfolded at their true dimensions and their configurations studied.</p>
+          </div>
+          <dl>
+            <div><dt>Place</dt><dd>Hoheneck Castle, Stollberg, Saxony</dd></div>
+            <div><dt>Year</dt><dd>2020, proposal stage</dd></div>
+            <div><dt>Role</dt><dd>Concept design of the panel elements, their internal plan, modelling and rendering</dd></div>
+            <div><dt>Office</dt><dd>Ruairí O'Brien. Architecture. Light. Spatial design.</dd></div>
+            <div><dt>Client</dt><dd>City of Stollberg</dd></div>
+          </dl>
+        </header>
+
+        <figure class="shot shot--paper shot--fill" style="--at: 1 / 1 / 2 / 2">
+          <button class="shot-btn" type="button"><img src="assets/dresden/hoheneck-west-wing-plan.jpg" alt="Dimensioned floor plan of a long, narrow castle wing with two stair cores. Folded zigzag panel elements stand inside six of the rooms." width="772" height="1600" loading="lazy"></button>
+          <figcaption>West wing, preliminary room programme</figcaption>
+        </figure>
+        <figure class="shot" style="--at: 1 / 2 / 2 / 5; --ar: 16 / 9">
+          <button class="shot-btn" type="button"><img src="assets/dresden/hoheneck-courtyard-elements.jpg" alt="Rendering of a paved courtyard between plain white building volumes. On the left a folded wall forms a gateway, on the right a field of tall upright slabs, with a tree between them." width="1600" height="900" loading="lazy"></button>
+          <figcaption>Unfolded cell walls as elements in the yard</figcaption>
+        </figure>
+        <figure class="shot" style="--at: 2 / 1 / 3 / 3; --ar: 16 / 9">
+          <button class="shot-btn" type="button"><img src="assets/dresden/hoheneck-elements-aerial.jpg" alt="The same two elements seen from above: a white folded ribbon wall beside a tree, and a staggered grid of upright slabs casting long shadows." width="1600" height="900" loading="lazy"></button>
+          <figcaption>The elements from above</figcaption>
+        </figure>
+        <figure class="shot" style="--at: 2 / 3 / 3 / 5; --ar: 16 / 9">
+          <button class="shot-btn" type="button"><img src="assets/dresden/hoheneck-unfolded-cells.jpg" alt="Model of about ten separate wall fragments on a sand-coloured ground, each one a different way of unfolding a small rectangular cell." width="1600" height="900" loading="lazy"></button>
+          <figcaption>Study of cell configurations</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. Neustadt -->
+    <section class="plate wrap" aria-labelledby="p-neustadt">
+      <div class="plate-grid">
+        <header class="tb" style="--at: 2 / 1 / 3 / 2">
+          <div class="tb-head">
+            <p class="tb-no">Sheet 5 of 9</p>
+            <h2 id="p-neustadt">Neustadt guidance system</h2>
+          </div>
+          <div class="tb-text">
+            <p>Posts, parking signs, notice boards and way signs as one family of street elements that guide visitors to destinations, paths and routes.</p>
+          </div>
+          <dl>
+            <div><dt>Place</dt><dd>Neustadt in Sachsen, Saxony</dd></div>
+            <div><dt>Year</dt><dd>2020, design and urban planning stage</dd></div>
+            <div><dt>Role</dt><dd>Preliminary design of the elements and their details, model</dd></div>
+            <div><dt>Office</dt><dd>Ruairí O'Brien. Architecture. Light. Spatial design.</dd></div>
+            <div><dt>Client</dt><dd>City of Neustadt in Sachsen</dd></div>
+          </dl>
+        </header>
+
+        <figure class="shot" style="--at: 1 / 1 / 2 / 3; --ar: 16 / 9">
+          <button class="shot-btn" type="button"><img src="assets/dresden/neustadt-signpost.jpg" alt="Rendering of a tall grey signpost with four direction blades and a panel below, a standing man and a woman in a wheelchair beside it for scale." width="1600" height="900" loading="lazy"></button>
+          <figcaption>Way sign</figcaption>
+        </figure>
+        <figure class="shot" style="--at: 1 / 3 / 2 / 5; --ar: 16 / 9">
+          <button class="shot-btn" type="button"><img src="assets/dresden/neustadt-notice-board.jpg" alt="Rendering of a three-bay notice board on four posts under a thin projecting roof, with a woman reaching towards the central glazed panel." width="1600" height="900" loading="lazy"></button>
+          <figcaption>Notice board with roof</figcaption>
+        </figure>
+        <figure class="shot" style="--at: 2 / 2 / 3 / 5; --ar: 5 / 4">
+          <button class="shot-btn" type="button"><img src="assets/dresden/neustadt-element-family.jpg" alt="Elevations of the whole family of elements in three rows on a pale pink sheet: small panels on two posts, larger boards, and single posts with flags and blades." width="1600" height="1466" loading="lazy"></button>
+          <figcaption>The family of elements in elevation</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 6. The cloud, Potsdam -->
+    <section class="plate wrap" aria-labelledby="p-cloud">
+      <div class="plate-grid">
+        <header class="tb tb--strip" style="--at: 1 / 1 / 2 / 5">
+          <div class="tb-head">
+            <p class="tb-no">Sheet 6 of 9</p>
+            <h2 id="p-cloud">The cloud, an urban stage</h2>
+          </div>
+          <div class="tb-text">
+            <p>A stage in the market square where artists can perform spontaneously. A suspended cloud is the focal point and reflects the light at night.</p>
+          </div>
+          <dl>
+            <div><dt>Place</dt><dd>Potsdam, for the festival Potsdam Unterwegs im Licht 2021</dd></div>
+            <div><dt>Year</dt><dd>2020, proposal stage</dd></div>
+            <div><dt>Role</dt><dd>Preliminary design of the elements and their details, model</dd></div>
+            <div><dt>Office</dt><dd>Ruairí O'Brien. Architecture. Light. Spatial design.</dd></div>
+          </dl>
+        </header>
+
+        <figure class="shot shot--paper shot--fill" style="--at: 2 / 1 / 3 / 2">
+          <button class="shot-btn" type="button"><img src="assets/dresden/potsdam-cloud-truss-drawing.jpg" alt="Plan and elevation of a square stage truss. Dimension lines read 10.8 across the plan and 12.767 across the base of the elevation." width="922" height="1600" loading="lazy"></button>
+          <figcaption>Truss, plan and elevation, drawn at 1:100</figcaption>
+        </figure>
+        <figure class="shot" style="--at: 2 / 2 / 3 / 4; --ar: 16 / 9">
+          <button class="shot-btn" type="button"><img src="assets/dresden/potsdam-cloud-suspended.jpg" alt="Rendering of a white cloud-shaped form hung on cables inside a four-legged truss frame at dusk, with speaker stacks at the base." width="766" height="431" loading="lazy"></button>
+          <figcaption>The cloud hung in the truss</figcaption>
+        </figure>
+        <figure class="shot shot--fill" style="--at: 2 / 4 / 3 / 5">
+          <button class="shot-btn" type="button"><img src="assets/dresden/potsdam-cloud-stage.jpg" alt="Rendering from above of a white stage deck inside the truss frame on a paved square, with a few people walking around it." width="992" height="780" loading="lazy"></button>
+          <figcaption>Stage deck</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 7. Office design -->
+    <section class="plate wrap" aria-labelledby="p-office">
+      <div class="plate-grid">
+        <header class="tb tb--strip" style="--at: 2 / 1 / 3 / 5">
+          <div class="tb-head">
+            <p class="tb-no">Sheet 7 of 9</p>
+            <h2 id="p-office">Office design</h2>
+          </div>
+          <div class="tb-text">
+            <p>Offices, research laboratories and visitor spaces for 115 people. The exact planning cannot be disclosed, so the plan shown is cropped, distorted and jumbled.</p>
+          </div>
+          <dl>
+            <div><dt>Place</dt><dd>Dresden</dd></div>
+            <div><dt>Year</dt><dd>2020</dd></div>
+            <div><dt>Role</dt><dd>Design, planning and ArchiCAD model of the interior, through several revisions</dd></div>
+            <div><dt>Office</dt><dd>Ruairí O'Brien. Architecture. Light. Spatial design.</dd></div>
+            <div><dt>Client</dt><dd>Undisclosed</dd></div>
+          </dl>
+        </header>
+
+        <figure class="shot" style="--at: 1 / 1 / 2 / 3; --ar: 4 / 3">
+          <button class="shot-btn" type="button"><img src="assets/dresden/office-interior-model-2.jpg" alt="Cutaway view of a three-dimensional office model: a row of cellular offices with meeting tables along a window wall, opening onto a lounge with sofas and green tables." width="1600" height="1199" loading="lazy"></button>
+          <figcaption>ArchiCAD model, offices and lounge</figcaption>
+        </figure>
+        <figure class="shot shot--fill" style="--at: 1 / 3 / 2 / 4">
+          <button class="shot-btn" type="button"><img src="assets/dresden/office-interior-model-1.jpg" alt="The same model from directly above: four small meeting rooms, a kitchen counter and an informal area with round sofas and two green tables." width="1600" height="1199" loading="lazy"></button>
+          <figcaption>Meeting rooms and informal area</figcaption>
+        </figure>
+        <figure class="shot shot--paper shot--fill" style="--at: 1 / 4 / 2 / 5">
+          <button class="shot-btn" type="button"><img src="assets/dresden/office-room-layout.jpg" alt="Two colour-coded fragments of the room layout with a legend: meeting rooms in green, toilets and kitchen in purple, a server room in red, storage in blue and an informal meeting area with folding walls." width="1233" height="1600" loading="lazy"></button>
+          <figcaption>Room layout, fragments only</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 8. Volkssolidarität Trachenberge -->
+    <section class="plate wrap" aria-labelledby="p-trach">
+      <div class="plate-grid">
+        <header class="tb" style="--at: 1 / 4 / 2 / 5">
+          <div class="tb-head">
+            <p class="tb-no">Sheet 8 of 9</p>
+            <h2 id="p-trach">Volkssolidarität Trachenberge</h2>
+          </div>
+          <div class="tb-text">
+            <p>Drawings for the renovation and fire planning of a People's Solidarity house, made from the old building data. A warm-up task in the lab.</p>
+          </div>
+          <dl>
+            <div><dt>Place</dt><dd>Trachenberge, Dresden</dd></div>
+            <div><dt>Year</dt><dd>2020</dd></div>
+            <div><dt>Role</dt><dd>Building drawings in AutoCAD, especially the section</dd></div>
+            <div><dt>With</dt><dd>Konstantin Doll</dd></div>
+            <div><dt>Office</dt><dd>An architecture office in Dresden, with the Knowledge Architecture Laboratory</dd></div>
+          </dl>
+        </header>
+
+        <figure class="shot shot--paper" style="--at: 1 / 1 / 2 / 3; --ar: 4 / 3">
+          <button class="shot-btn" type="button"><img src="assets/dresden/trachenberge-stair-section.jpg" alt="Section through a five-level house with a mansard roof, cut through the staircase from cellar to attic, with level marks and build-up notes in German." width="1600" height="1153" loading="lazy"></button>
+          <figcaption>Section through the staircase</figcaption>
+        </figure>
+        <figure class="shot shot--paper shot--fill" style="--at: 1 / 3 / 2 / 4">
+          <button class="shot-btn" type="button"><img src="assets/dresden/trachenberge-first-floor-plan.jpg" alt="Dimensioned first-floor plan with rooms tinted by use: treatment rooms in pink, care bathroom and toilets in blue, day rooms in green and a staff room in yellow." width="1486" height="1221" loading="lazy"></button>
+          <figcaption>First floor plan</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 9. Memorial -->
+    <section class="plate wrap" aria-labelledby="p-memorial">
+      <div class="plate-grid">
+        <header class="tb" style="--at: 1 / 4 / 2 / 5">
+          <div class="tb-head">
+            <p class="tb-no">Sheet 9 of 9</p>
+            <h2 id="p-memorial">Berlin war memorial</h2>
+          </div>
+          <dl>
+            <div><dt>Year</dt><dd>2020</dd></div>
+            <div><dt>Role</dt><dd>Modelling and visualisation</dd></div>
+            <div><dt>Office</dt><dd>Ruairí O'Brien. Architecture. Light. Spatial design.</dd></div>
+          </dl>
+        </header>
+
+        <figure class="shot" style="--at: 1 / 1 / 2 / 4; --ar: 16 / 9">
+          <button class="shot-btn" type="button"><img src="assets/dresden/memorial-render.jpg" alt="Rendering of a slender spire that flares out at its base into a shallow circular basin, set in the middle of a wide stepped disc under a clear sky." width="1600" height="900" loading="lazy"></button>
+          <figcaption>Model of the memorial</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Smaller pieces, no plates -->
+    <div class="wrap">
+      <div class="band row">
+        <div class="band-name"><b>Also in these months</b>No plates yet. Source: <a href="https://www.researchgate.net/publication/372648888_Professional_Training_Thesis_Report">Professional Training Thesis Report</a></div>
+        <div class="c3 flush">
+          <ul class="entries">
+            <li class="entry">
+              <div class="entry-head"><h3>SCORE</h3><p class="entry-meta">Horizon 2020 proposal, February 2020</p></div>
+              <div class="entry-body"><p>Brainstorming and conceptual diagrams for a proposal on resilience in public health emergencies, headed by Xiaoping Xie at the lab.</p></div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><h3>AI and architecture workshop</h3><p class="entry-meta">With Adam Urban and David Hick</p></div>
+              <div class="entry-body"><p>Basic image processing on urban spaces in Python, with the data visualised in QGIS.</p></div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><h3>German office design standards</h3><p class="entry-meta">Study at Ruairí O'Brien's office</p></div>
+              <div class="entry-body"><p>A model office as a demonstrator for the current standards, read again in the context of the pandemic.</p></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap row">
+      <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
+      <div><b>Site</b><ul><li><a href="work.html">Work</a></li><li><a href="research.html">Research</a></li><li><a href="writing.html">Writing</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="dresden.html" aria-current="page">TU Dresden projects</a></li><li><a href="archive/index.html">Architecture archive</a></li></ul></div>
+      <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="resume.html">Resume</a></li></ul></div>
+    </div>
+  </footer>
+</div>
+
+<dialog class="lb" id="lb" aria-label="Larger image">
+  <img class="lb-img" id="lb-img" alt="">
+  <div class="lb-bar">
+    <p class="lb-cap" id="lb-cap"></p>
+    <span class="lb-count" id="lb-count"></span>
+    <button class="btn" type="button" id="lb-prev">Previous</button>
+    <button class="btn" type="button" id="lb-next">Next</button>
+    <button class="btn" type="button" id="lb-close">Close</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+  var shots = Array.prototype.slice.call(document.querySelectorAll('.shot-btn'));
+  var dlg = document.getElementById('lb');
+  var big = document.getElementById('lb-img');
+  var cap = document.getElementById('lb-cap');
+  var count = document.getElementById('lb-count');
+  var index = 0;
+  var opener = null;
+
+  function show(n) {
+    index = (n + shots.length) % shots.length;
+    var img = shots[index].querySelector('img');
+    var fig = shots[index].parentNode.querySelector('figcaption');
+    big.src = img.getAttribute('src');
+    big.alt = img.alt;
+    big.width = img.getAttribute('width');
+    big.height = img.getAttribute('height');
+    cap.textContent = fig ? fig.textContent : img.alt;
+    count.textContent = (index + 1) + ' of ' + shots.length;
+  }
+
+  shots.forEach(function (btn, i) {
+    btn.addEventListener('click', function () {
+      if (typeof dlg.showModal !== 'function') {
+        window.open(btn.querySelector('img').getAttribute('src'), '_blank');
+        return;
+      }
+      opener = btn;
+      show(i);
+      dlg.showModal();
+    });
+  });
+
+  document.getElementById('lb-prev').addEventListener('click', function () { show(index - 1); });
+  document.getElementById('lb-next').addEventListener('click', function () { show(index + 1); });
+  document.getElementById('lb-close').addEventListener('click', function () { dlg.close(); });
+
+  // a click on the backdrop lands on the dialog element itself
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg) dlg.close();
+  });
+
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
+
+  dlg.addEventListener('close', function () {
+    big.removeAttribute('src');
+    if (opener) opener.focus();
+  });
+})();
+</script>
+<script src="assets/search.js" defer></script>
+</body>
+</html>

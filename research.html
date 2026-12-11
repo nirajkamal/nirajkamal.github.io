@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · Niraj Kamal Karunanidhi</title>
+  <meta name="description" content="Papers, projects and talks by Niraj Kamal Karunanidhi, including a preprint on kirigami derived from auxetic mechanisms.">
+  <link rel="stylesheet" href="assets/system.css">
+  <style>
+    .page-head { padding-block: var(--s8) var(--s6); }
+    .page-head .lead { margin-top: var(--s5); max-width: 40ch; }
+
+    .sec { position: relative; z-index: 1; padding-block: var(--s7); }
+    .sec > .wrap > h2 { padding-inline: var(--cell); font-size: var(--t-section); letter-spacing: -0.025em; }
+
+    /* cards sit on the page edges, as on Home and Work; their words start one cell in */
+    .sheets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--s5);
+      margin-top: var(--s6);
+    }
+
+    .sheets .media { aspect-ratio: 16 / 10; }
+    .sheets .media.fit { background: var(--surface); }
+    .sheets .media.fit img { object-fit: contain; padding: var(--s4); }
+    .sheets .media.sheet-ground { background: #e7e5df; }
+    .sheets .media.sheet-ground img { object-fit: contain; padding: var(--s3); }
+
+    /* every research card carries its type tag top right, as on Work and Home (D58) */
+    .sheet-card { position: relative; }
+
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--s5);
+      margin-top: var(--s6);
+    }
+
+    .notes.three { grid-template-columns: repeat(3, 1fr); }
+    .notes .card-body { display: flex; flex-direction: column; flex: 1; }
+    .notes h3 { font-size: 1.125rem; }
+    .notes .draft-note { margin-top: var(--s4); }
+    .notes .more { margin-top: auto; padding-top: var(--s4); font-weight: 500; }
+    .notes .card:target { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+
+    .jumps { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin-top: var(--s5); padding: 0; list-style: none; font-weight: 500; }
+    .jumps a { display: inline-block; padding-block: 10px; }  /* 44 px to tap */
+
+    /* threads are not publications: plain ruled rows, not paper cards */
+    .threads { margin: var(--s5) var(--cell) 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+    .threads li { border-bottom: 1px solid var(--line); }
+    .threads li > a, .threads li > div {
+      display: grid;
+      /* name in the first column, words across the next two, the source in the last:
+         every gap straddles a guide line (--guide-gap) */
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--s1) var(--guide-gap);
+      align-items: baseline;
+      padding-block: var(--s4);
+      text-decoration: none;
+    }
+    .threads b { font-weight: 600; font-size: 1.125rem; }
+    .threads li > a:hover b { text-decoration: underline; }
+    .threads span { grid-column: span 2; color: var(--ink-2); }
+    .threads i { font-style: normal; font-size: var(--t-meta); color: var(--ink-2); text-align: right; }
+    .threads .draft-note { margin: 0 0 var(--s4); }
+
+
+    @media (max-width: 860px) {
+      .threads li > a, .threads li > div { grid-template-columns: 1fr; gap: var(--s1); }
+      .threads span { grid-column: auto; }
+      .threads i { text-align: left; }
+      /* three jump links as an even grid, not two and one */
+      .jumps { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 var(--s6); }
+    }
+
+
+    @media (max-width: 1000px) {
+      .notes, .notes.three { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .sheets, .notes, .notes.three { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .nav-id span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Research · Niraj Kamal Karunanidhi">
+  <meta property="og:description" content="Papers, projects and talks by Niraj Kamal Karunanidhi, including a preprint on kirigami derived from auxetic mechanisms.">
+</head>
+<body>
+<div class="page">
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-id" href="index.html" aria-label="Niraj Kamal Karunanidhi, home">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>
+        <span>Niraj Kamal Karunanidhi</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="work.html">Work</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="row page-head">
+        <div class="c3">
+          <h1>Research</h1>
+          <p class="lead">My research is in computational geometry, on kirigami and auxetic mechanisms. Earlier papers and projects cover building performance and city planning.</p>
+          <ul class="jumps" aria-label="On this page"><li><a href="#papers">Papers and projects</a></li><li><a href="#threads">Other projects</a></li><li><a href="#talks">Talks</a></li></ul>
+        </div>
+      </div>
+    </div>
+
+    <section class="sec" id="papers" aria-labelledby="papers-h" style="padding-top: 0">
+      <div class="wrap">
+        <h2 id="papers-h">Papers and projects</h2>
+        <div class="sheets">
+          <a class="card sheet-card" id="paper" href="projects/kirigami.html">
+            <span class="tag">Paper</span>
+            <div class="media fit"><img src="assets/research/kirigami-fig20-prototype.png" width="409" height="312" alt="Four photographs of a folded paper kirigami prototype with servo wires."></div>
+            <div class="card-body">
+              <p class="card-meta">Preprint, arXiv, December 2026</p>
+              <h3>Programmable geometry using kirigami</h3>
+              <p>One actuated hinge carries a flat sheet to a chosen shape.</p>
+            </div>
+          </a>
+          <a class="card sheet-card" id="auxetic" href="projects/auxetic-mechanisms.html">
+            <span class="tag">Paper</span>
+            <div class="media"><img src="assets/dresden/adam-auxetic-tessellation.jpg" width="1216" height="952" loading="lazy" alt="An auxetic tessellation of pink quadrilateral plates opening into a curved outline."></div>
+            <div class="card-body">
+              <p class="card-meta">Journal of Materials Science, 2023</p>
+              <h3>Multi-layered auxetic mechanisms</h3>
+              <p>Stacked layers whose pairing decides scale and curvature.</p>
+            </div>
+          </a>
+          <a class="card sheet-card" id="humanscapes" href="blog/humanscapes.html">
+            <span class="tag">Paper</span>
+            <div class="media"><img src="assets/research/humanscapes/building.jpg" width="1713" height="960" loading="lazy" alt="Three-storey apartment buildings in brick and concrete with vaulted roofs, seen across a lawn."></div>
+            <div class="card-body">
+              <p class="card-meta">PLEA 2022, Santiago</p>
+              <h3>Humanscapes Habitat</h3>
+              <p>Thirteen months of measurements in occupied apartments in Auroville.</p>
+            </div>
+          </a>
+          <a class="card sheet-card" id="destech" href="projects/destech.html">
+            <span class="tag">Project</span>
+            <div class="media sheet-ground"><img src="assets/research/destech/city-model.jpg" width="1800" height="1329" loading="lazy" alt="Isometric drawing of a city block with an elevated train, a hospital, factories, a stacked farm and houses."></div>
+            <div class="card-body">
+              <p class="card-meta">DesTech Challenge 2017</p>
+              <h3>DESTECH: smart city solutions</h3>
+              <p>Services for a city that plans with its own data.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="threads" aria-labelledby="threads-h">
+      <div class="wrap">
+        <h2 id="threads-h">Other projects</h2>
+        <ul class="threads merged-rows">
+          <li><a href="blog/campus-sustainability.html"><b>Campus Sustainability Challenge</b><span>Low-cost occupancy sensing for washrooms, hostel rooms and the library.</span><i>Inter IIT Tech Meet, 2018</i></a></li>
+          <li><a href="projects/origami-robot.html"><b>Origami robot</b><span>Folded mechanisms that walk and change shape.</span><i>From 2016</i></a></li>
+          <li><a href="blog/shape-grammars.html"><b>Shape grammars and the Shape Machine</b><span>Rules that rewrite drawings, and the machine that applies them.</span><i>Georgia Tech</i></a></li>
+          <li><a href="dresden.html"><b>Research exchange at TU Dresden</b><span>Where the work on programmable materials started.</span><i>DAAD, 2020</i></a></li>
+          <li><div><b>Kirigami and auxetic simulators</b><span>Public forks: <a href="https://github.com/nirajkamal/OrigamiSimulator">OrigamiSimulator</a> and <a href="https://github.com/nirajkamal/bistable-auxetic-surface-structures">bistable-auxetic-surface-structures</a>.</span><i>Code</i></div>
+</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="talks" aria-labelledby="talks-h">
+      <div class="wrap">
+        <h2 id="talks-h">Talks</h2>
+        <div class="notes three">
+          <div class="card" id="talk-cognizance">
+            <div class="card-body">
+              <p class="card-meta">Keynote, Cognizance, IIT Roorkee, March 2024</p>
+              <h3>Driving the autonomous future</h3>
+              <p>Advances in autonomous driving, perception and the problems of real-world deployment.</p>
+              <p class="more"><a href="blog/driving-talk.html">Read the explainer and watch the recording</a></p>
+              
+            </div>
+          </div>
+          <div class="card" id="talk-data-science">
+            <div class="card-body">
+              <p class="card-meta">Tech talk, IIT Roorkee, March 2025</p>
+              <h3>Autonomous driving and data science</h3>
+              <p>For the Mehta Family School of Data Science.</p>
+            </div>
+          </div>
+          <div class="card" id="talk-dev-day">
+            <div class="card-body">
+              <p class="card-meta">Lightning talk, Georgia Tech Dev-Day, August 2025</p>
+              <h3>PyTorch and foundation models</h3>
+              <p>Hosted by IBM in the Klaus research wing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap row">
+      <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
+      <div><b>Site</b><ul><li><a href="work.html">Work</a></li><li><a href="research.html">Research</a></li><li><a href="writing.html">Writing</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="dresden.html">TU Dresden projects</a></li><li><a href="archive/index.html">Architecture archive</a></li></ul></div>
+      <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="resume.html">Resume</a></li></ul></div>
+    </div>
+  </footer>
+</div>
+<script src="assets/search.js" defer></script>
+</body>
+</html>

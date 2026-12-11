@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Sustainability Challenge · Niraj Kamal Karunanidhi</title>
+  <meta name="description" content="How a student team at IIT Roorkee sensed whether washrooms, hostel rooms and library tables were in use, and switched the lights to match. Inter IIT Tech Meet 2018.">
+  <link rel="stylesheet" href="../assets/system.css">
+  <link rel="stylesheet" href="../assets/figure.css">
+  <style>
+    .head { position: relative; z-index: 1; padding: var(--s8) var(--cell) var(--s6); }
+    .head .kind { font-size: var(--t-meta); font-weight: 500; color: var(--accent); margin-bottom: var(--s3); }
+    .head h1 { max-width: 16ch; }
+    .head .lead { margin-top: var(--s5); max-width: 48ch; }
+    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); margin: var(--s6) 0 0; font-size: var(--t-meta); }
+    .facts div { border-top: 1px solid var(--line-strong); padding-top: var(--s3); padding-right: var(--s4); }
+    .facts dt { color: var(--ink-3); font-size: var(--t-small); }
+    .facts dd { margin: var(--s1) 0 0; }
+
+    .sec { position: relative; z-index: 1; padding: var(--s7) 0; border-top: 1px solid var(--line); }
+    .sec h2 { padding-inline: var(--cell); font-size: var(--t-section); letter-spacing: -0.025em; }
+    .sec h3 { margin: var(--s6) var(--cell) 0; font-size: var(--t-h2); line-height: 1.15; }
+    .sec .draft-note, .head + .draft-note { margin: var(--s4) var(--cell) 0; max-width: 70ch; }
+    .head + .draft-note { margin-bottom: var(--s6); } /* does not touch the rule of the first section */
+
+    /* the article: prose, then the pictures it talks about */
+    .prose { margin: var(--s5) var(--cell) 0; max-width: 62ch; font-size: 1.0625rem; line-height: 1.6; }
+    .sec h2 + .prose, .sec h3 + .prose { margin-top: var(--s4); }
+    .slides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s5); }
+    .slides.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .slides.one { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+    .slides.one .slide { grid-column: 1; }
+    .slide { margin: 0; border: 1px solid var(--edge); border-radius: var(--r-media); overflow: hidden; background: var(--surface); display: flex; flex-direction: column; }
+    .slide a { display: block; }
+    .slide img { display: block; width: 100%; height: auto; }
+    .slides.crop .slide img { aspect-ratio: 4 / 3; object-fit: cover; }
+    .slide figcaption { flex: 1 0 auto; padding: var(--s2) var(--s3); border-top: 1px solid var(--line); background: var(--paper); font-size: var(--t-small); line-height: 1.4; color: var(--ink-2); }
+    .slide figcaption span { display: block; font-family: var(--mono); color: var(--ink-3); }
+
+    /* a table copied from the team's documents */
+    .sheet-table { margin: var(--s5) var(--cell) 0; max-width: 62ch; }
+    .sheet-table.wide { max-width: none; }
+    .sheet-table table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--edge); font-size: var(--t-meta); }
+    .sheet-table caption { caption-side: bottom; text-align: left; padding-top: var(--s2); font-size: var(--t-small); color: var(--ink-2); }
+    .sheet-table caption span { display: block; font-family: var(--mono); color: var(--ink-3); }
+    .sheet-table th, .sheet-table td { padding: var(--s2) var(--s3); border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .sheet-table thead th { border-top: 0; font-weight: 500; color: var(--ink-3); font-size: var(--t-small); }
+    .sheet-table td.num { font-family: var(--mono); white-space: nowrap; }
+    .sheet-table td.src { font-family: var(--mono); font-size: var(--t-small); color: var(--ink-3); }
+    .sheet-table tr.off td { background: var(--f-card); font-weight: 500; }
+
+    .code { margin: var(--s5) var(--cell) 0; max-width: 78ch; }
+    .code pre { margin: 0; padding: var(--s4); overflow-x: auto; background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-media); font-family: var(--mono); font-size: var(--t-small); line-height: 1.55; color: var(--ink); }
+    .code figcaption { padding-top: var(--s2); font-size: var(--t-small); color: var(--ink-2); }
+    .code figcaption span { display: block; font-family: var(--mono); color: var(--ink-3); }
+
+    /* the operable figure: the camera frame with the tagged zones, and what the code does with it.
+       Marks follow assets/figure.css: filled shapes carry the weight, labels sit at the thing they name. */
+    .stage { margin: var(--s5) 0 0; }
+    .cam { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); }
+    .cam-pic { background: var(--f-card); }
+    #frame { display: block; width: 100%; height: auto; touch-action: none; }
+    #frame .floor { fill: var(--f-card); }
+    #frame .zone { fill: var(--f-g2); transition: fill 160ms ease-out; }
+    #frame .zone.on { fill: var(--f-s4); }
+    #frame .zone.unsent { fill: var(--f-pill); }
+    #frame .zone.unsent.on { fill: var(--f-hair); }
+    #frame .tag circle { fill: var(--f-badge); }
+    #frame .tag text { font-family: var(--sans, system-ui, sans-serif); font-size: 9px; font-weight: 700; fill: #fff; text-anchor: middle; }
+    #frame .lbl { font-size: 9px; }
+    #person { cursor: grab; outline: none; }
+    #person:active { cursor: grabbing; }
+    #person rect { fill: var(--f-s1); fill-opacity: 0.72; }
+    #person .ring { fill: none; stroke: none; }
+    #person:focus-visible .ring { stroke: var(--f-sel); stroke-width: 2; }
+    #person text { font-family: var(--mono); font-size: 9px; fill: #fff; text-anchor: middle; pointer-events: none; }
+    .out { margin: 0; padding: var(--s4); border-left: 1px solid var(--f-panel-line); background: var(--f-panel); font-family: var(--mono); font-size: var(--t-small); color: var(--f-muted); }
+    .out h3 { margin: 0 0 var(--s3); font-family: var(--sans, system-ui, sans-serif); font-size: var(--t-meta); font-weight: 600; color: var(--f-ink); }
+    .out ol { margin: 0; padding: 0; list-style: none; }
+    .out li { display: grid; grid-template-columns: 22px 1fr 1fr; gap: var(--s2); align-items: center; padding-block: 5px; border-top: 1px solid var(--f-panel-line); }
+    .out li b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--f-badge); color: #fff; font-family: var(--sans, system-ui, sans-serif); font-size: 0.72rem; }
+    .out li.on { color: var(--f-ink); }
+    .out li.on b { background: var(--f-s4); color: var(--f-ink); }
+    .out .msg { margin: var(--s3) 0 0; padding-top: var(--s3); border-top: 1px solid var(--f-panel-line); color: var(--f-ink); }
+    .out .msg code { font-family: var(--mono); font-size: 1.05rem; letter-spacing: 0.12em; }
+    .step-note { display: grid; grid-template-columns: 1fr 2fr; gap: var(--s5); padding: var(--s5) var(--s4); border-top: 1px solid var(--f-panel-line); background: var(--f-panel); min-height: 7.5rem; }
+    .step-note h3 { margin: 0; font-size: var(--t-h2); line-height: 1.15; }
+    .step-note p { color: var(--ink-2); max-width: 58ch; }
+
+    .sources { margin: var(--s5) var(--cell) 0; padding: 0; list-style: none; columns: 2; column-gap: var(--s6); font-size: var(--t-meta); color: var(--ink-2); }
+    .sources li { padding-block: var(--s2); border-top: 1px solid var(--line); break-inside: avoid; }
+
+    @media (prefers-reduced-motion: reduce) { #frame .zone { transition: none; } }
+
+    @media (max-width: 860px) {
+      .head, .sec h2 { padding-inline: 0; }
+      .sec h3 { margin-inline: 0; }
+      .facts { grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s2); }
+      .prose, .sheet-table, .code { margin-inline: 0; }
+      .slides, .slides.three, .slides.one { grid-template-columns: 1fr; }
+      .cam { grid-template-columns: 1fr; }
+      .out { border-left: 0; border-top: 1px solid var(--f-panel-line); }
+      .step-note { grid-template-columns: 1fr; gap: var(--s2); min-height: 11rem; }
+      .sources { margin-inline: 0; columns: 1; }
+      .sec .draft-note, .head + .draft-note { margin-inline: 0; }
+      .sheet-table { overflow-x: auto; }
+    }
+
+    @media (max-width: 560px) {
+      .nav-id span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Campus Sustainability Challenge · Niraj Kamal Karunanidhi">
+  <meta property="og:description" content="How a student team at IIT Roorkee sensed whether washrooms, hostel rooms and library tables were in use, and switched the lights to match. Inter IIT Tech Meet 2018.">
+</head>
+<body>
+<div class="page">
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-id" href="../index.html" aria-label="Niraj Kamal Karunanidhi, home">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>
+        <span>Niraj Kamal Karunanidhi</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="../work.html">Work</a></li>
+        <li><a href="../research.html">Research</a></li>
+        <li><a href="../writing.html" aria-current="page">Writing</a></li>
+        <li><a href="../resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="head head--fig">
+        <div class="head-text">
+        <p class="kind"><span class="tag">Project</span></p>
+        <h1>Campus Sustainability Challenge</h1>
+        <p class="lead">Three low-cost ways to sense whether a washroom, a hostel room or a library table is in use, built by our team at IIT Roorkee for the 7th Inter IIT Tech Meet.</p>
+        </div>
+        <figure class="head-fig slide"><a href="../assets/explainers/campus-sustainability/s01.jpg"><img src="../assets/explainers/campus-sustainability/s01.jpg" width="1600" height="900" alt="Title slide: Campus Sustainability Challenge, IIT Roorkee, with a drawing of a green city growing from a recycling symbol"></a><figcaption>The opening slide of the team's presentation. <span>CSC_IITR_PPT, slide 1</span></figcaption></figure>
+        <dl class="facts">
+          <div><dt>Event</dt><dd>Campus Sustainability Challenge, 7th Inter IIT Tech Meet 2018, IIT Bombay</dd></div>
+          <div><dt>Result</dt><dd>First position</dd></div>
+          <div><dt>Energy team</dt><dd>Niraj Kamal K, Archit Dangayech, Amit Khaushal, Manoj Parihar, Ashish Anand</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/nirajkamal/CampusSustainabilityChallenge">The camera sensing, on GitHub</a></dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <section class="sec" aria-labelledby="prob-h">
+      <div class="wrap">
+        <h2 id="prob-h">The problem</h2>
+        <p class="prose">The entry looked at waste on our own campus. We began with an online survey of 250 students. From it the team put the electricity wasted at 33 units per student a year. Across 7000 residents that is 2,31,000 units, or Rs. 11,08,800 a year.</p>
+        <p class="prose">The campus also produces 5 tonnes of solid waste a day. Only 11% of it goes through any basic treatment.</p>
+        <div class="slides one">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/s02.jpg"><img src="../assets/explainers/campus-sustainability/s02.jpg" width="1600" height="900" alt="Slide titled Problems. Energy wastage: 1 student 33 units a year, 7000 residents 2,31,000 units a year, Rs. 11,08,800 a year. Solid waste: 5 tonnes per day, only 11% treated."></a><figcaption>Two problems: wasted energy and untreated waste. <span>CSC_IITR_PPT, slide 2</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="seven-h">
+      <div class="wrap">
+        <h2 id="seven-h">Seven proposals</h2>
+        <p class="prose">The team answered with seven proposals: three to save energy and four to handle waste. This page follows the three energy ones. Each one senses in a different way whether a space is occupied.</p>
+        <div class="slides one">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/s03.jpg"><img src="../assets/explainers/campus-sustainability/s03.jpg" width="1600" height="900" alt="Slide titled Solutions. Energy conservation: washrooms, rooms, libraries lobbies and labs. Waste management: horticulture waste, plastic waste, food waste, paper waste."></a><figcaption>Washrooms, rooms and the library on the left. Horticulture, plastic, food and paper waste on the right. <span>CSC_IITR_PPT, slide 3</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="wash-h">
+      <div class="wrap">
+        <h2 id="wash-h">Washrooms</h2>
+        <p class="prose">Some hostel washrooms already had a motion sensor on the lights. Its range does not reach inside the cubicles. A minute after the last movement at the door the lights go out, with someone still inside. So the system was never rolled out across campus.</p>
+        <p class="prose">Our fix adds a magnetic reed switch to the latch of each cubicle and wires it in with the motion sensor. A latched cubicle is an occupied one, and the lights stay on.</p>
+        <div class="slides one">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/s04.jpg"><img src="../assets/explainers/campus-sustainability/s04.jpg" width="1600" height="900" alt="Slide titled Washrooms. Two washroom plans show the red range of the motion sensor stopping short of the cubicles. In the second plan a latched cubicle is green and the lights are on."></a><figcaption>Red is what the motion sensor sees. Green is a latched cubicle. <span>CSC_IITR_PPT, slide 4</span></figcaption></figure>
+        </div>
+        <p class="prose">This unit needs no code. The board carries the motion sensor, the reed switch input, a relay for the lights, a 5 V regulator and a small transformer. The costing lists six reed switches to a unit.</p>
+        <div class="slides three crop">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/washroom-prototype.jpg"><img src="../assets/explainers/campus-sustainability/washroom-prototype.jpg" width="780" height="1040" loading="lazy" alt="A hand-soldered perfboard with a white dome motion sensor, a transformer, a relay and a lit green LED"></a><figcaption>The first prototype, on perfboard.</figcaption></figure>
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/washroom-board-model.jpg"><img src="../assets/explainers/campus-sustainability/washroom-board-model.jpg" width="1490" height="1496" loading="lazy" alt="3D model of the washroom board with blocks labelled transformer 220 V to 9 V, relay, reed, load, fuse and LM7805"></a><figcaption>The board as modelled. <span>Solutions pamphlet</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/printed-boards.jpg"><img src="../assets/explainers/campus-sustainability/printed-boards.jpg" width="774" height="1032" loading="lazy" alt="One populated circuit board and four bare green boards on a workbench"></a><figcaption>The printed boards, one populated.</figcaption></figure>
+        </div>
+        <div class="slides one">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/cost-washroom.jpg"><img src="../assets/explainers/campus-sustainability/cost-washroom.jpg" width="1200" height="685" loading="lazy" alt="Costing table for the washroom unit, listing a motion sensor, a relay, six reed switches and other parts, total 212 plus labour 50, beside the board layout marked IIT Roorkee"></a><figcaption>Parts, cost and layout of the washroom unit: Rs. 212 in parts and Rs. 50 in labour. <span>Energy conservation sheet</span></figcaption></figure>
+        </div>
+        <h3>Simulated saving</h3>
+        <p class="prose">The saving across campus was simulated. A short script in R draws 1000 random months of use and adds up the energy in each. Three lights use 38.8 kWh a month today. In the simulation they use 20.26 kWh.</p>
+        <div class="slides one">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/s05.jpg"><img src="../assets/explainers/campus-sustainability/s05.jpg" width="1600" height="900" loading="lazy" alt="Slide titled Simulated energy predictions. A histogram of simulated monthly energy use centred near 17000 Wh, against 38000 Wh today. Current consumption 38.8 kWh, after implementation 20.26 kWh."></a><figcaption>The spread of the 1000 simulated months, against today's use at the far right. <span>CSC_IITR_PPT, slide 5</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="room-h">
+      <div class="wrap">
+        <h2 id="room-h">Hostel rooms</h2>
+        <p class="prose">A hostel door has two bolts, one inside and one outside. Nobody bolts a door from outside while they are in the room. So the frame gets a reed switch near each bolt and each bolt gets a magnet. This gives four cases, and in one of them the room is empty.</p>
+        <div class="sheet-table">
+          <table>
+            <caption>The team's table. In the one empty case a relay cuts the lights and the fan. <span>Solutions pamphlet, hostel rooms</span></caption>
+            <thead><tr><th scope="col">Internal latch</th><th scope="col">External latch</th><th scope="col">Room</th></tr></thead>
+            <tbody>
+              <tr><td>On</td><td>On</td><td>Occupied</td></tr>
+              <tr><td>On</td><td>Off</td><td>Occupied</td></tr>
+              <tr><td>Off</td><td>Off</td><td>Occupied</td></tr>
+              <tr class="off"><td>Off</td><td>On</td><td>Unoccupied</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="slides crop">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/video-magnet.jpg"><img src="../assets/explainers/campus-sustainability/video-magnet.jpg" width="1280" height="720" loading="lazy" alt="Video frame captioned Magnets: a round magnet fixed to a door bolt"></a><figcaption>A magnet on the bolt. <span>CSC_IITR_VID</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/video-reed.jpg"><img src="../assets/explainers/campus-sustainability/video-reed.jpg" width="1280" height="720" loading="lazy" alt="Video frame captioned Reed switch: thin red wires running into the edge of a door frame"></a><figcaption>The reed switch in the frame. <span>CSC_IITR_VID</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/video-switchboard.jpg"><img src="../assets/explainers/campus-sustainability/video-switchboard.jpg" width="1280" height="720" loading="lazy" alt="Video frame captioned Switch board: a white panel with a socket and switches mounted on a room wall"></a><figcaption>The unit by the room's switches. <span>CSC_IITR_VID</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/door-mockup.jpg"><img src="../assets/explainers/campus-sustainability/door-mockup.jpg" width="1040" height="780" loading="lazy" alt="A fibreboard panel with two small hinged doors cut into it, standing on a workshop table"></a><figcaption>A mock-up with two small latched doors.</figcaption></figure>
+        </div>
+        <div class="slides one">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/cost-hostel.jpg"><img src="../assets/explainers/campus-sustainability/cost-hostel.jpg" width="1200" height="590" loading="lazy" alt="Costing table for the hostel room unit, listing a relay, reed switches, two magnets and other parts, total cost 141.9, beside the board layout"></a><figcaption>Parts, cost and layout of the room unit. <span>Energy conservation sheet</span></figcaption></figure>
+        </div>
+        <h3>Ten-day trial in two rooms</h3>
+        <p class="prose">This unit was tested in use. Two rooms got their own energy meters for ten days. The normal room used 17 kWh. The demo room, with the unit fitted, used 7 kWh.</p>
+        <div class="slides one">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/s06.jpg"><img src="../assets/explainers/campus-sustainability/s06.jpg" width="1600" height="900" loading="lazy" alt="Slide titled Hostel rooms. A pie chart of how often students switch off lights and fans, a door frame with magnets and reed switches at both latches, and two energy meters. Normal room 17 kWh, demo room 7 kWh over 10 days."></a><figcaption>The survey question, the door and the two meters. <span>CSC_IITR_PPT, slide 6</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="lib-h">
+      <div class="wrap">
+        <h2 id="lib-h">Library</h2>
+        <p class="prose">The library has 108 tables and is open from 9 in the morning to midnight. A motion sensor does not work well here. Its signal weakens with distance, and every zone would need a sensor of its own. The library already has security cameras, and one camera sees many tables.</p>
+        <div class="slides one">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/s07.jpg"><img src="../assets/explainers/campus-sustainability/s07.jpg" width="1600" height="900" loading="lazy" alt="Slide titled Library, labs and lobbies. Problems with motion sensors, a cost comparison of Rs. 605 with motion sensors and Rs. 268 with image processing, and a diagram: image from the camera, person detection and proximity with tables, change in status of lights."></a><figcaption>The reasons for using a camera, and the steps from image to light. <span>CSC_IITR_PPT, slide 7</span></figcaption></figure>
+        </div>
+        <p class="prose">My part was the code that finds people in the camera image, and the wifi module that switches the lights. It works in four steps.</p>
+        <p class="prose">First, someone marks each table once as a rectangle on a camera image. Second, a detector finds the people in every frame and puts a box around each. Third, the code checks every table against every person: if the two rectangles overlap, the table counts one more person. Fourth, a small board on the wifi network asks a computer for the counts about every two seconds, and sets one output pin for each table.</p>
+        <p class="prose">The picture below is the camera frame, 640 by 516 pixels, with the eight zones from the file in the project. Drag the person, or select it and use the arrow keys.</p>
+
+        <figure class="stage fig-panel" id="stage">
+          <div class="cam">
+            <div class="cam-pic">
+              <svg id="frame" viewBox="0 0 640 516" role="group" aria-label="The camera frame with eight tagged zones and one movable person box">
+                <rect class="floor" x="0" y="0" width="640" height="516"/>
+                <g id="zones"></g>
+                <text class="lbl" x="8" y="16">frame 640 x 516 px</text>
+                <g id="person" tabindex="0" role="slider" aria-roledescription="movable box" aria-valuenow="0" aria-label="Person box. Arrow keys move it" aria-valuetext="" aria-describedby="note-p">
+                  <rect x="0" y="0" width="70" height="130"/>
+                  <rect class="ring" x="-3" y="-3" width="76" height="136"/>
+                  <text x="35" y="68">person</text>
+                </g>
+              </svg>
+            </div>
+            <div class="out">
+              <h3>Count per zone, and the pin it sets</h3>
+              <ol id="rows"></ol>
+              <p class="msg">Sent to the board: <code id="msg">000000</code></p>
+            </div>
+          </div>
+          <div class="fig-pills" role="group" aria-label="Position of the person">
+            <button type="button" aria-pressed="true" data-x="25" data-y="375"><b>1</b>Nobody at a table</button>
+            <button type="button" aria-pressed="false" data-x="415" data-y="165"><b>2</b>At zone 0</button>
+            <button type="button" aria-pressed="false" data-x="88" data-y="165"><b>3</b>Between zones 1 and 2</button>
+            <button type="button" aria-pressed="false" data-x="440" data-y="60"><b>4</b>At zone 7</button>
+          </div>
+          <div class="step-note" aria-live="polite">
+            <h3 id="note-h">All lights off</h3>
+            <p id="note-p">The person box touches no zone. Every count is 0, and the board sets all six pins low.</p>
+          </div>
+          <figcaption class="fig-legend"><span><i style="background:var(--f-s1)"></i>box around a detected person</span><span><i style="background:var(--f-g2)"></i>zone, empty</span><span><i style="background:var(--f-s4)"></i>zone, occupied</span><span><i style="background:var(--f-pill)"></i>zone counted but not sent</span></figcaption>
+        </figure>
+        <p class="prose">The zone positions, the overlap test, the six-digit message and the pin numbers are taken from the code. The size of the person box is mine, for the drawing: in the real system it comes from the detector and changes with every frame. The board has six relays, and the server passes on the first six counts only.</p>
+
+        <figure class="code">
+          <pre><code>xdi = abs(pxav - txav)
+ydi = abs(pyav - tyav)
+if (xdi &lt;= (abs(result[v]['bottomright']['x'] - result[v]['topleft']['x'])
+            + abs(data[w][1] - data[w][3]))/2):
+    if (ydi &lt;= (abs(result[v]['topleft']['y'] - result[v]['bottomright']['y'])
+                + abs(data[w][2] - data[w][4]))/2): status[w][1] = status[w][1] + 1</code></pre>
+          <figcaption>The overlap test. The centres of person and table must be closer than half their combined width, and half their combined height. <span>pyhhonfinalvideo.py, in the GitHub repository</span></figcaption>
+        </figure>
+
+        <p class="prose">The detector is YOLO, run through the darkflow library, keeping only the boxes labelled as a person. The board is a NodeMCU with an ESP8266 wifi chip, six relays and a driver chip. Each relay sits in series with a light switch.</p>
+        <div class="slides crop">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/detection-screen.jpg"><img src="../assets/explainers/campus-sustainability/detection-screen.jpg" width="1210" height="1000" loading="lazy" alt="Photo of a computer screen showing a black and white camera view of a lab from above, with a thin box drawn around one seated person"></a><figcaption>The detector running on the lab camera, with a box around the one person in view. <span>Solutions pamphlet</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/board-library-model.jpg"><img src="../assets/explainers/campus-sustainability/board-library-model.jpg" width="501" height="536" loading="lazy" alt="3D model of the library board with blocks labelled Node MCU, transformer, ULN2803 and relays 1 to 6"></a><figcaption>The module as modelled: NodeMCU, transformer, six relays. <span>Solutions pamphlet</span></figcaption></figure>
+        </div>
+        <div class="slides one">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/cost-library.jpg"><img src="../assets/explainers/campus-sustainability/cost-library.jpg" width="1200" height="555" loading="lazy" alt="Costing table for the library and lab module, listing a Node MCU, six relays, a ULN2803 and other parts, total 287.13 with casing, beside the board layout"></a><figcaption>Parts, cost and layout of the module: Rs. 287.13 with its casing. <span>Energy conservation sheet</span></figcaption></figure>
+        </div>
+
+        <h3>Simulated saving</h3>
+        <p class="prose">The library saving was simulated in the same way. The script gives each of 13 hours its own chance that a table is in use, and draws 1000 random months. A light panel uses 42.12 kWh a month today. In the simulation it uses 24.127 kWh.</p>
+        <div class="slides one">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/s08.jpg"><img src="../assets/explainers/campus-sustainability/s08.jpg" width="1600" height="900" loading="lazy" alt="Slide titled Simulated energy predictions, library. A histogram of simulated monthly energy use per light panel centred near 24000 Wh, against 42000 Wh today. Current consumption 42.12 kWh, after implementation 24.127 kWh."></a><figcaption>The simulated months for one light panel. <span>CSC_IITR_PPT, slide 8</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="lab-h">
+      <div class="wrap">
+        <h2 id="lab-h">Lab test</h2>
+        <p class="prose">The camera system was tried in a working lab, the NET-ZED laboratory of the Department of Architecture and Planning. It has a ceiling camera and six benches with LED table lamps. A power logger on the lamp circuit recorded the load before and after.</p>
+        <div class="slides three crop">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/lab-room.jpg"><img src="../assets/explainers/campus-sustainability/lab-room.jpg" width="1400" height="1050" loading="lazy" alt="An empty lab seen from below: a camera on the ceiling beam, a fan, benches and posters along the wall"></a><figcaption>The lab, with the camera on the beam. <span>Project photos, December 2018</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/relay-box.jpg"><img src="../assets/explainers/campus-sustainability/relay-box.jpg" width="1400" height="1867" loading="lazy" alt="A clear plastic box on a wall holding a relay board, with many thin wires and a yellow current clamp"></a><figcaption>The relay module in its box. <span>Project photos, December 2018</span></figcaption></figure>
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/lab-test-bench.jpg"><img src="../assets/explainers/campus-sustainability/lab-test-bench.jpg" width="1800" height="1350" loading="lazy" alt="The relay box on the wall wired to a yellow power logger resting on a chair"></a><figcaption>The power logger, wired in. <span>Project photos, December 2018</span></figcaption></figure>
+        </div>
+        <p class="prose">The six benches drew 16.59 W on average before the module and 11.09 W with it. Table lamps draw little power, so the payback is 8.71 months, against 2.57 months for the library's light panels.</p>
+        <div class="slides one">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/s09.jpg"><img src="../assets/explainers/campus-sustainability/s09.jpg" width="1600" height="900" loading="lazy" alt="Slide titled Implementation, lab. Average energy consumption for 6 benches: current 16.59 W, after implementation 11.0891 W. A graph of power over a day is flat in the first half and lower and uneven in the second."></a><figcaption>Power over one day. The flat half is before, the uneven half is with the module switching lamps. <span>CSC_IITR_PPT, slide 9</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="impact-h">
+      <div class="wrap">
+        <h2 id="impact-h">Summary of savings</h2>
+        <p class="prose">These are the team's own figures, as printed on the slides. Two are measured. The rest are simulated or scaled up from the survey.</p>
+        <div class="sheet-table wide">
+          <table>
+            <caption>Rupee figures are per year, in the Indian grouping the team used. <span>CSC_IITR_PPT</span></caption>
+            <thead><tr><th scope="col">Where</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">How it was found</th><th scope="col">Value a year, scaled up</th><th scope="col">Slide</th></tr></thead>
+            <tbody>
+              <tr><td>Washroom, 3 lights</td><td class="num">38.8 kWh a month</td><td class="num">20.26 kWh a month</td><td>Simulated</td><td class="num">Rs. 2,93,700, 275 washrooms</td><td class="src">5, 15</td></tr>
+              <tr><td>Hostel room</td><td class="num">17 kWh in 10 days</td><td class="num">7 kWh in 10 days</td><td>Measured, two rooms</td><td class="num">Rs. 72,57,600, 7000 students at 60% occupancy</td><td class="src">6, 15</td></tr>
+              <tr><td>Library, 1 light panel</td><td class="num">42.12 kWh a month</td><td class="num">24.127 kWh a month</td><td>Simulated</td><td class="num">Rs. 93,275, 10 months</td><td class="src">8, 15</td></tr>
+              <tr><td>Lab, 6 bench lamps</td><td class="num">16.59 W average</td><td class="num">11.0891 W average</td><td>Measured, one day</td><td class="num">Rs. 32.95 a month per module</td><td class="src">9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="prose">With the four waste proposals added, the team put the total value at Rs. 1,75,59,035 a year. The energy-only version of the slides gives Rs. 76,45,025.</p>
+        <div class="slides one">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/s15.jpg"><img src="../assets/explainers/campus-sustainability/s15.jpg" width="1600" height="900" loading="lazy" alt="Slide titled Impact. A table of energy saved and savings per year for washrooms, rooms and library, and waste processed and profit per year for plastic, horticulture and food waste. Total value generated Rs. 1,75,59,035."></a><figcaption>The closing table. <span>CSC_IITR_PPT, slide 15</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="waste-h">
+      <div class="wrap">
+        <h2 id="waste-h">Waste proposals</h2>
+        <p class="prose">The waste half of the entry proposed bins matched to what each part of campus throws away, a small sorting facility, and a use for each sorted stream: compost and incense sticks from garden waste, products from plastic, a paper brick the team called Fibrete, and food waste sold on.</p>
+        <div class="slides one">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/s10.jpg"><img src="../assets/explainers/campus-sustainability/s10.jpg" width="1600" height="900" loading="lazy" alt="Slide titled Segregation and management of solid waste: targeted dustbins for hostels, departments and streets, a micro material recovery facility, and a bar chart of waste generated daily by type"></a><figcaption>Targeted bins and a micro material recovery facility. <span>CSC_IITR_PPT, slide 10</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="end-h">
+      <div class="wrap">
+        <h2 id="end-h">Inter IIT Tech Meet</h2>
+        <p class="prose">The entry was a set of slides, a short film and this sheet, for the 7th Inter IIT Tech Meet at IIT Bombay. IIT Roorkee took first position in the Campus Sustainability Challenge.</p>
+        <div class="slides one">
+          <figure class="slide"><a href="../assets/explainers/campus-sustainability/sheet-full.jpg"><img src="../assets/explainers/campus-sustainability/sheet-full.jpg" width="1600" height="1200" loading="lazy" alt="The full energy conservation sheet: costing tables and board layouts in the left column, then problems, solutions, simulations and the lab test in a grid of panels"></a><figcaption>The energy conservation sheet. <span>csc sheet</span></figcaption></figure>
+        </div>
+        <h3>Sources</h3>
+        <ul class="sources">
+          <li>CSC_IITR_PPT: the team's presentation, 16 slides.</li>
+          <li>csc sheet: the energy conservation sheet, with costing and team names.</li>
+          <li>Energy conservation and management, solutions pamphlet: latch table, R scripts, board models.</li>
+          <li>Inter IIT Tech Meet report, 3 pages: survey, existing systems, proposals.</li>
+          <li>CSC_IITR_VID: the team's short film.</li>
+          <li><a href="https://github.com/nirajkamal/CampusSustainabilityChallenge">github.com/nirajkamal/CampusSustainabilityChallenge</a>: the camera sensing code.</li>
+        </ul>
+      </div>
+    </section>
+    <div class="wrap"><p class="prose" style="padding-bottom: var(--s7)"><a href="../projects/campus-sustainability.html">All drawings and photographs from this project</a></p></div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap row">
+      <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
+      <div><b>Site</b><ul><li><a href="../work.html">Work</a></li><li><a href="../research.html">Research</a></li><li><a href="../writing.html">Writing</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="../dresden.html">TU Dresden projects</a></li><li><a href="../archive/index.html">Architecture archive</a></li></ul></div>
+      <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="../resume.html">Resume</a></li></ul></div>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  // Zones: tag1.csv in the project (id, x1, y1, x2, y2), drawn on a 640 x 516 frame.
+  var ZONES = [[0, 314, 263, 595, 387], [1, 124, 252, 282, 291], [2, 19, 252, 122, 278], [3, 197, 182, 307, 191], [4, 299, 178, 377, 191], [5, 534, 170, 638, 209], [6, 305, 147, 368, 159], [7, 442, 135, 540, 157]];
+  // Output pins, in order: the ESP8266 sketch, pin[6] = {16, 5, 4, 0, 2, 14}. The server sends the first six counts.
+  var PINS = [16, 5, 4, 0, 2, 14];
+  var W = 640, H = 516, PW = 70, PH = 130; // PW, PH: size of the drawn person box (for the figure only)
+  var NS = 'http://www.w3.org/2000/svg';
+  var svg = document.getElementById('frame');
+  var zg = document.getElementById('zones');
+  var person = document.getElementById('person');
+  var rows = document.getElementById('rows');
+  var pills = Array.prototype.slice.call(document.querySelectorAll('#stage .fig-pills button'));
+  var px = 25, py = 375;
+
+  function el(name, attrs, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  var zrects = ZONES.map(function (z, i) {
+    var r = el('rect', { 'class': 'zone' + (i > 5 ? ' unsent' : ''), x: z[1], y: z[2], width: z[3] - z[1], height: z[4] - z[2] });
+    zg.appendChild(r);
+    return r;
+  });
+  ZONES.forEach(function (z) {
+    var g = el('g', { 'class': 'tag', 'aria-hidden': 'true' });
+    g.appendChild(el('circle', { cx: z[1] + 3, cy: z[2] - 3, r: 7.5 }));
+    g.appendChild(el('text', { x: z[1] + 3, y: z[2] + 0.2 }, String(z[0])));
+    zg.appendChild(g);
+  });
+  var lis = ZONES.map(function (z, i) {
+    var li = document.createElement('li');
+    li.innerHTML = '<b>' + z[0] + '</b><span class="c"></span><span class="p"></span>';
+    rows.appendChild(li);
+    return li;
+  });
+
+  // The test in pyhhonfinalvideo.py: centres closer than half the summed widths, and half the summed heights.
+  function overlaps(z) {
+    var txav = (z[1] + z[3]) / 2, tyav = (z[2] + z[4]) / 2;
+    var pxav = px + PW / 2, pyav = py + PH / 2;
+    return Math.abs(pxav - txav) <= (PW + Math.abs(z[1] - z[3])) / 2 &&
+           Math.abs(pyav - tyav) <= (PH + Math.abs(z[2] - z[4])) / 2;
+  }
+  function list(a) {
+    if (a.length === 1) return String(a[0]);
+    return a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  }
+  function render() {
+    person.setAttribute('transform', 'translate(' + px + ' ' + py + ')');
+    var msg = '', hit = [], high = [], unsent = [];
+    ZONES.forEach(function (z, i) {
+      var on = overlaps(z);
+      zrects[i].classList.toggle('on', on);
+      lis[i].classList.toggle('on', on);
+      lis[i].querySelector('.c').textContent = 'count ' + (on ? 1 : 0);
+      if (i < 6) {
+        msg += on ? '1' : '0';
+        lis[i].querySelector('.p').textContent = 'pin ' + PINS[i] + (on ? ' high' : ' low');
+        if (on) high.push(PINS[i]);
+      } else {
+        lis[i].querySelector('.p').textContent = 'not sent';
+        if (on) unsent.push(z[0]);
+      }
+      if (on) hit.push(z[0]);
+    });
+    document.getElementById('msg').textContent = msg;
+    var h, p;
+    if (!hit.length) {
+      h = 'All lights off';
+      p = 'The person box touches no zone. Every count is 0, and the board sets all six pins low.';
+    } else {
+      h = (hit.length === 1 ? 'Zone ' : 'Zones ') + list(hit) + ' occupied';
+      p = 'The person box overlaps ' + (hit.length === 1 ? 'zone ' : 'zones ') + list(hit) + ', so ' + (hit.length === 1 ? 'it counts' : 'each counts') + ' 1. ';
+      p += high.length ? 'The server sends ' + msg + ' and the board sets ' + (high.length === 1 ? 'pin ' : 'pins ') + list(high) + ' high.' : 'The server sends ' + msg + '.';
+      if (unsent.length) p += ' ' + (unsent.length === 1 ? 'Zone ' : 'Zones ') + list(unsent) + (unsent.length === 1 ? ' is' : ' are') + ' counted, but only the first six counts are sent.';
+    }
+    document.getElementById('note-h').textContent = h;
+    document.getElementById('note-p').textContent = p;
+    person.setAttribute('aria-valuetext', hit.length ? 'Over ' + (hit.length === 1 ? 'zone ' : 'zones ') + list(hit) : 'Over no zone');
+  }
+  function place(x, y, fromPill) {
+    px = Math.max(0, Math.min(W - PW, x));
+    py = Math.max(0, Math.min(H - PH, y));
+    if (!fromPill) pills.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    render();
+  }
+  pills.forEach(function (b) {
+    b.addEventListener('click', function () {
+      pills.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+      place(Number(b.getAttribute('data-x')), Number(b.getAttribute('data-y')), true);
+    });
+  });
+  person.addEventListener('keydown', function (e) {
+    var s = e.shiftKey ? 30 : 10, dx = 0, dy = 0;
+    if (e.key === 'ArrowLeft') dx = -s; else if (e.key === 'ArrowRight') dx = s;
+    else if (e.key === 'ArrowUp') dy = -s; else if (e.key === 'ArrowDown') dy = s; else return;
+    e.preventDefault();
+    place(px + dx, py + dy, false);
+  });
+  function toFrame(e) {
+    var r = svg.getBoundingClientRect();
+    return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height];
+  }
+  var grab = null;
+  person.addEventListener('pointerdown', function (e) {
+    var p = toFrame(e);
+    grab = [p[0] - px, p[1] - py];
+    person.setPointerCapture(e.pointerId);
+    e.preventDefault();
+    person.focus({ preventScroll: true });
+  });
+  person.addEventListener('pointermove', function (e) {
+    if (!grab) return;
+    var p = toFrame(e);
+    place(p[0] - grab[0], p[1] - grab[1], false);
+  });
+  function drop() { grab = null; }
+  person.addEventListener('pointerup', drop);
+  person.addEventListener('pointercancel', drop);
+  render();
+  // campus-sustainability.html#p3 opens on the third preset, so a state can be linked
+  var m = /^#p([1-4])$/.exec(location.hash);
+  if (m) pills[Number(m[1]) - 1].click();
+})();
+</script>
+<script src="../assets/search.js" defer></script>
+</body>
+</html>

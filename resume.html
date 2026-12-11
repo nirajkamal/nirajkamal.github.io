@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume · Niraj Kamal Karunanidhi</title>
+  <meta name="description" content="Resume of Niraj Kamal Karunanidhi as a one-page PDF, with a short timeline of study, work and talks.">
+  <link rel="stylesheet" href="assets/system.css">
+  <style>
+    .page-head { padding-block: var(--s8) var(--s7); }
+    .page-head .lead { margin-top: var(--s5); max-width: 46ch; }
+    .page-head .btn { margin-top: var(--s6); }
+
+    /* band name set as a real h2: undo the heading metrics for its second line */
+    h2.band-name { line-height: 1.4; letter-spacing: 0; font-variation-settings: 'wdth' 100; text-wrap: pretty; }
+    h2.band-name b { margin-bottom: var(--s1); }
+
+    /* timeline: the shared .entry row, period in the first column */
+    .timeline .entry:first-child > * { padding-top: 0; }
+    .timeline .entry:last-child > * { padding-bottom: 0; }
+    .timeline .period { color: var(--ink-2); font-size: var(--t-small); padding-top: 0.3em; }
+    .timeline .entry-body p { margin-top: var(--s2); color: var(--ink-2); max-width: 56ch; }
+    .timeline .entry-body .draft-note { margin-top: var(--s4); }
+    .timeline + .draft-note { margin: var(--s6) var(--cell) 0; }
+
+    .pdf {
+      display: block;
+      width: 100%;
+      aspect-ratio: 612 / 830;
+      min-height: 480px;
+      max-height: 1240px;
+      border: 0;
+      background: var(--paper-2);
+    }
+    .pdf-fallback { padding: var(--s6) var(--s5); }
+
+    @media (max-width: 860px) {
+      .timeline .entry-head { padding-block: var(--s4) var(--s1); }
+      .timeline .entry-body { padding-bottom: var(--s4); }
+      .timeline .period { padding-top: 0; }
+      .pdf { aspect-ratio: auto; height: 72vh; }
+    }
+
+    /* Small screens: the full name does not fit beside four links. */
+    @media (max-width: 560px) {
+      .nav-id span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Resume · Niraj Kamal Karunanidhi">
+  <meta property="og:description" content="Resume of Niraj Kamal Karunanidhi as a one-page PDF, with a short timeline of study, work and talks.">
+</head>
+<body>
+<div class="page">
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-id" href="index.html" aria-label="Niraj Kamal Karunanidhi, home">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>
+        <span>Niraj Kamal Karunanidhi</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="work.html">Work</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="resume.html" aria-current="page">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="row page-head">
+        <div class="c3">
+          <h1>Resume</h1>
+          <p class="lead">One page as a PDF. The main dates are listed below, and the full document is embedded at the end of this page.</p>
+          <a class="btn btn--solid" href="assets/resume/Niraj_Kamal_Resume.pdf" download>Download resume (PDF)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Study and work -->
+    <div class="wrap">
+      <section class="band row" aria-labelledby="b-timeline">
+        <h2 class="band-name" id="b-timeline"><b>Timeline</b> Study and work, newest first</h2>
+        <div class="c3 flush">
+          <ol class="entries timeline">
+            <li class="entry">
+              <div class="entry-head"><p class="mono period">Oct 2026 to now</p></div>
+              <div class="entry-body">
+                <h3>ML research engineer</h3>
+                <p>Samsung Research America, Advanced Intelligence Lab, Mountain View. Proactive agents.</p>
+              </div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="mono period">Jan to May 2026</p></div>
+              <div class="entry-body">
+                <h3>Machine learning intern</h3>
+                <p>Mercedes-Benz Research and Development, San Jose. Autonomous driving.</p>
+              </div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="mono period">Aug 2024 to Aug 2026</p></div>
+              <div class="entry-body">
+                <h3>MS Computer Science</h3>
+                <p>Georgia Institute of Technology, computational perception and robotics. Head TA for CS 6492, TA for CS 7650 (NLP), graduate research assistant in the Shape Computation Lab.</p>
+              </div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="mono period">May to Aug 2025</p></div>
+              <div class="entry-body">
+                <h3>Open source AI research intern</h3>
+                <p>IBM Research, Raleigh. Lessons and labs for the PyTorch Associate certification course by IBM and the PyTorch Foundation; second place in the PyTorch Docathon 2025.</p>
+              </div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="mono period">Dec 2022 to Jul 2024</p></div>
+              <div class="entry-body">
+                <h3>Software development engineer</h3>
+                <p>Mercedes-Benz Research and Development, Bangalore. Autonomous driving; Bronze Star award.</p>
+              </div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="mono period">May to Oct 2022</p></div>
+              <div class="entry-body">
+                <h3>Product manager and data scientist</h3>
+                <p>Snaptrude, Bangalore. Building energy prediction.</p>
+              </div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="mono period">Jul 2021 to May 2022</p></div>
+              <div class="entry-body">
+                <h3>Product analyst</h3>
+                <p>UniAcco, Mumbai.</p>
+              </div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="mono period">2020</p></div>
+              <div class="entry-body">
+                <h3>DAAD research exchange</h3>
+                <p>TU Dresden.</p>
+              </div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="mono period">2016 to 2021</p></div>
+              <div class="entry-body">
+                <h3>Bachelor of Architecture and Planning</h3>
+                <p>IIT Roorkee. Gold medal in the computer vision track of the Inter IIT Tech Meet; Heritage Award three years running.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </div>
+
+    <!-- Talks -->
+    <div class="wrap">
+      <section class="band row" aria-labelledby="b-talks">
+        <h2 class="band-name" id="b-talks"><b>Talks</b> Three, newest first</h2>
+        <div class="c3 flush">
+          <ol class="entries timeline">
+            <li class="entry">
+              <div class="entry-head"><p class="mono period">Aug 2025</p></div>
+              <div class="entry-body">
+                <h3>PyTorch and foundation models</h3>
+                <p>Lightning talk at Georgia Tech Dev-Day, hosted by IBM in the Klaus research wing.</p>
+              </div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="mono period">Mar 2025</p></div>
+              <div class="entry-body">
+                <h3>Autonomous driving and data science</h3>
+                <p>Tech talk for the Mehta Family School of Data Science at IIT Roorkee.</p>
+              </div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="mono period">Mar 2024</p></div>
+              <div class="entry-body">
+                <h3>Driving the autonomous future</h3>
+                <p>Keynote at Cognizance, IIT Roorkee, on perception and the problems of deploying autonomous driving on real roads.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </div>
+
+    <!-- The document -->
+    <div class="wrap">
+      <section class="band row" aria-labelledby="b-pdf">
+        <h2 class="band-name" id="b-pdf"><b>Document</b> One page, US letter</h2>
+        <div class="c3">
+          <figure class="figure">
+            <object class="pdf" data="assets/resume/Niraj_Kamal_Resume.pdf#view=FitH" type="application/pdf" aria-label="Resume of Niraj Kamal Karunanidhi, PDF">
+              <p class="pdf-fallback">This browser cannot show the PDF inline. <a href="assets/resume/Niraj_Kamal_Resume.pdf">Open the resume PDF</a> instead.</p>
+            </object>
+            <figcaption>If the page above stays blank, <a href="assets/resume/Niraj_Kamal_Resume.pdf">open the PDF in its own tab</a>.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap row">
+      <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
+      <div><b>Site</b><ul><li><a href="work.html">Work</a></li><li><a href="research.html">Research</a></li><li><a href="writing.html">Writing</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="dresden.html">TU Dresden projects</a></li><li><a href="archive/index.html">Architecture archive</a></li></ul></div>
+      <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="resume.html">Resume</a></li></ul></div>
+    </div>
+  </footer>
+</div>
+<script src="assets/search.js" defer></script>
+</body>
+</html>

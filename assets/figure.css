@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Figure style for embedded interactions and drawn figures.
+
+   Source: Niraj's figure design system
+   (Research_Boilerplate/paper/figures/DESIGN_SYSTEM.md, review/figure_rules.md)
+   and the Tracker Finder studio (app/studio/app.css).
+
+   The rules, in short:
+   - Weight is carried by filled shapes, not outlines. No uniform-outline line art.
+   - Flat pastel fills; saturated colour only for the marks that carry the point.
+   - Hairlines for guides, grids and leaders. No outline on coloured marks.
+   - Near-white panel; light cards behind separate steps.
+   - Number badges, pill headers, mono for small labels and numbers.
+   - A label sits at the thing it names. The legend shows every mark used.
+   - Earlier states faint, the current state solid.
+   ========================================================================== */
+
+:root {
+  --f-ink: #222222;
+  --f-muted: #6b6b6b;
+  --f-hair: #666666;
+  --f-edge: #4a4a4a;
+  --f-divider: #c9c9c4;
+  --f-panel: #fdfdfd;
+  --f-panel-line: #e4e4e4;
+  --f-card: #f4f4f1;
+  --f-box: #ececE6;
+  --f-pill: #e2e2de;
+  --f-badge: #5e5e5e;
+  --f-cream: #f0e4b4;
+  --f-blue: #2f6fd0;
+  --f-red: #e8696b;
+  /* group fills, pastel then saturated, same order */
+  --f-g1: #fca8a8; --f-g2: #a8b4f0; --f-g3: #f0a8e4; --f-g4: #c0f0a8; --f-g5: #9fe3da; --f-g6: #ffd0a1;
+  --f-s1: #f0605d; --f-s2: #4f8ff0; --f-s3: #f06bd8; --f-s4: #7cc642; --f-s5: #35b8a8; --f-s6: #f28b50;
+  --f-sel: #0d99ff;
+}
+
+/* the panel a figure sits in */
+.fig-panel { background: var(--f-panel); border: 1px solid var(--f-panel-line); }
+/* a whole figure is one piece of card on the mat (brand, D65) */
+.stage.fig-panel { border-color: var(--edge, var(--f-panel-line)); border-radius: var(--r-fig, 0px); overflow: hidden; }
+.fig-panel svg { display: block; width: 100%; height: auto; }
+
+/* marks inside an SVG figure */
+.fig-panel .hair { fill: none; stroke: var(--f-hair); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+.fig-panel .lbl { font-family: var(--mono); font-size: 14px; fill: var(--f-muted); }
+.fig-panel .lbl-ink { fill: var(--f-ink); }
+.fig-panel .badge circle { fill: var(--f-badge); }
+.fig-panel .badge text { font-family: var(--sans, system-ui, sans-serif); font-size: 13px; font-weight: 700; fill: #fff; text-anchor: middle; }
+
+/* pill headers: the named states or steps of a figure */
+.fig-pills { display: flex; flex-wrap: wrap; gap: var(--s2); padding: var(--s3) var(--s4); border-top: 1px solid var(--f-panel-line); background: var(--f-panel); }
+.fig-pills button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 40px;
+  padding: 0 var(--s4) 0 var(--s2);
+  border: 0;
+  border-radius: 999px;
+  background: var(--f-pill);
+  color: var(--f-ink);
+  font: inherit;
+  font-size: var(--t-meta);
+  font-weight: 500;
+  cursor: pointer;
+}
+.fig-pills button b {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--f-badge);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.fig-pills button[aria-selected="true"], .fig-pills button[aria-pressed="true"] { background: var(--f-ink); color: #fff; }
+.fig-pills button[aria-selected="true"] b, .fig-pills button[aria-pressed="true"] b { background: #fff; color: var(--f-ink); }
+.fig-pills button:focus-visible { outline: 2px solid var(--f-sel); outline-offset: 2px; }
+
+/* legend: every mark that is used, once */
+.fig-legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); padding: var(--s3) var(--s4); border-top: 1px solid var(--f-panel-line); background: var(--f-panel); font-family: var(--mono); font-size: var(--t-small); color: var(--f-muted); }
+.fig-legend i { display: inline-block; width: 20px; height: 11px; margin-right: var(--s2); border-radius: 3px; vertical-align: -1px; }
+
+@media (max-width: 560px) {
+  .fig-pills { gap: var(--s1); padding: var(--s2); }
+  .fig-pills button { min-height: 44px; padding: 0 var(--s3) 0 var(--s1); font-size: var(--t-small); }
+}
