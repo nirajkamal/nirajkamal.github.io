@@ -94,6 +94,11 @@
       text-decoration: none;
     }
     .proj + .proj { margin-top: var(--s7); }
+    /* picture and words are one card (staging note: "it's two cards everywhere") */
+    .proj { gap: 0; align-items: stretch; border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--surface); overflow: hidden; transition: border-color var(--fast) var(--ease); }
+    .proj:hover { border-color: var(--ink); }
+    .proj .shot { border: 0; border-right: 1px solid var(--edge); border-radius: 0; }
+    .proj .tb { display: flex; flex-direction: column; justify-content: flex-end; border: 0; border-radius: 0; }
 
     .shot {
       grid-column: 1 / 4;
@@ -109,7 +114,7 @@
     .shot--fig { background: #fdfdfd; }
     .shot--fig svg { object-fit: contain; }
     .proj:hover .shot img { transform: scale(1.02); }
-    .proj:hover .shot { border-color: var(--ink); }
+
 
     .tb { border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--surface); padding: var(--s4); overflow: hidden; }
     .tb-no { font-size: var(--t-small); font-weight: 500; color: var(--accent); margin-bottom: var(--s2); }
@@ -124,20 +129,27 @@
     /* smaller plates share a row; the picture carries them and the words stay short */
     .tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s6) var(--s2); margin-top: var(--s7); }
     .sec-head + .tiles { margin-top: 0; }
-    .tile { display: block; color: var(--ink); text-decoration: none; }
+    .tile { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--surface); overflow: hidden; transition: border-color var(--fast) var(--ease); }
+    .tile .shot { border: 0; border-bottom: 1px solid var(--edge); border-radius: 0; }
+    .tile-text { flex: 1; }
+    .tile dl { margin: var(--s4) calc(-1 * var(--cell)) 0; font-size: var(--t-small); }
+    .tile dl div { display: grid; grid-template-columns: 5ch 1fr; gap: var(--s3); padding: var(--s2) var(--cell); border-top: 1px solid var(--line); }
+    .tile dt { color: var(--ink-3); }
+    .tile dd { margin: 0; }
     .tile.half { grid-column: span 6; }
     .tile.third { grid-column: span 4; }
     .tile.small { grid-column: span 3; }
     .tile .shot { aspect-ratio: 16 / 10; }
     .tile.third .shot { aspect-ratio: 4 / 3; }
     /* words are inset by one cell, like every heading, so they never start on a guide line (H2) */
-    .tile-text { padding: var(--s3) var(--cell) 0; }
+    .tile-text { padding: var(--s3) var(--cell) var(--s4); }
+    .tile-text:has(dl) { padding-bottom: 0; }
     .shot { position: relative; }
     .shot > .tag { position: absolute; top: var(--s3); right: var(--s3); z-index: 2; }
     .tile h3 { font-size: var(--t-h3); line-height: 1.2; }
     .tile.small h3 { font-size: 1.05rem; }
     .tile p:not(.tb-no) { margin-top: var(--s2); font-size: var(--t-meta); color: var(--ink-2); max-width: 46ch; }
-    .tile:hover .shot { border-color: var(--ink); }
+    .tile:hover { border-color: var(--ink); }
     .tile:hover .shot img { transform: scale(1.02); }
     .tile:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
     .shot--sheet { background: #e7e5df; }
@@ -161,6 +173,8 @@
     }
     .shot--ph span { padding: var(--s2) var(--s3); background: var(--paper); border: 1px solid var(--line-strong); font-size: var(--t-small); color: var(--ink-2); }
     .tile--ph h3 { color: var(--ink-2); }
+    .tile--ph { border-style: dashed; background: transparent; }
+    .tile--ph .shot--ph { border: 0; border-bottom: 1px dashed var(--line-strong); }
 
     /* planned work takes a row, not a plate; it becomes a card when it has a real result */
     .soon { margin: var(--s6) var(--cell) 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
@@ -207,7 +221,8 @@
       .sec-head { flex-wrap: wrap; row-gap: var(--s2); }
       .sec-head a { white-space: nowrap; }
       .aside { grid-template-columns: 1fr; gap: var(--s4); }
-      .aside-line, .aside-pic { grid-column: 1; }
+      .aside-line { grid-column: 1; }
+      .aside-pic { display: none; }
       .proj { grid-template-columns: 1fr; }
       .tiles { gap: var(--s5) var(--s2); margin-top: var(--s6); }
       .soon li { grid-template-columns: 1fr auto; gap: var(--s1) var(--s4); }
@@ -216,7 +231,7 @@
       .tile.half, .tile.third { grid-column: span 12; }
       .tile.small { grid-column: span 6; }
       .shot { grid-column: 1; aspect-ratio: 16 / 10; }
-      .tb { margin-top: calc(-1 * var(--s2) - 1px); }
+      .proj .shot { border-right: 0; border-bottom: 1px solid var(--edge); }
       .proj + .proj { margin-top: var(--s6); }
       .more-card { grid-template-columns: 1fr; padding: var(--s4); }
       .more-card .more-n, .more-card .more-go { grid-row: auto; grid-column: 1; }
@@ -352,14 +367,14 @@
         <div class="tiles">
           <a class="tile half" href="projects/auxetic-mechanisms.html">
             <div class="shot shot--paper"><img src="assets/dresden/adam-auxetic-tessellation.jpg" width="1216" height="952" loading="lazy" alt="An auxetic tessellation of pink quadrilateral plates opening into a curved outline."><span class="tag">Paper</span></div>
-            <div class="tile-text"><p class="tb-no">Research, 2023</p><h3>Multi-layered auxetic mechanisms</h3><p>Stacked layers whose pairing decides how far the sheet opens and how it curves.</p></div>
+            <div class="tile-text"><p class="tb-no">Research, 2023</p><h3>Multi-layered auxetic mechanisms</h3><p>Stacked layers whose pairing decides how far the sheet opens and how it curves.</p><dl><div><dt>Paper</dt><dd>Journal of Materials Science</dd></div><div><dt>Field</dt><dd>Programmable materials</dd></div></dl></div>
           </a>
           <a class="tile half" href="blog/humanscapes.html">
             <div class="shot"><img src="assets/research/humanscapes/building.jpg" width="1713" height="960" loading="lazy" alt="Three-storey apartment buildings in brick and concrete with vaulted roofs, seen across a lawn."><span class="tag">Paper</span></div>
             <div class="tile-text"><p class="tb-no">Research, 2022</p><h3>Humanscapes Habitat</h3><p>Thirteen months of measurements in occupied apartments in Auroville.</p></div>
           </a>
           <a class="tile half" href="projects/destech.html">
-            <div class="shot shot--sheet"><img src="assets/research/destech/city-model.jpg" loading="lazy" alt="Isometric drawing of a city block with an elevated train, a hospital, factories and houses."><span class="tag">Project</span></div>
+            <div class="shot shot--sheet"><img src="assets/research/destech/city-model.jpg" loading="lazy" alt="Isometric drawing of a city block with an elevated train, a hospital, factories and houses."><span class="tag">Poster</span></div>
             <div class="tile-text"><p class="tb-no">City planning, 2017</p><h3>DESTECH: smart city solutions</h3><p>Services for a city that plans with its own data.</p></div>
           </a>
           <a class="tile half" href="blog/campus-sustainability.html">

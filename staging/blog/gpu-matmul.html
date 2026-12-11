@@ -195,12 +195,10 @@
       .fig-body { grid-template-columns: minmax(0, 1fr); }
       .fig-body svg { display: block; max-height: calc(var(--vh) * 40 - 78px); touch-action: pan-y pinch-zoom; }
 
-      .fig-body .trace { overflow: hidden; padding: var(--s1) 0; font-size: min(0.64rem, 2.6vw); }
-      /* the other lines keep zero height (not display: none) so the line numbers still count */
-      .fig-body .trace .ln { height: 0; padding-right: var(--s2); overflow: hidden; text-overflow: ellipsis; }
+      /* a window of five lines; mark() keeps the running line in the middle */
+      .fig-body .trace { overflow: hidden; padding: var(--s1) 0; font-size: min(0.64rem, 2.6vw); height: calc(5 * 1.7em + 2 * var(--s1)); }
+      .fig-body .trace .ln { padding-right: var(--s2); overflow: hidden; text-overflow: ellipsis; }
       .fig-body .trace .ln::before { width: 1.6em; margin-right: var(--s2); }
-      .fig-body .trace .ln.is-on { height: auto; }
-      .fig-body .trace .ln.is-on ~ .ln.is-on { height: 0; }
 
       .stage .player { padding: 3px var(--s2); }
 
@@ -624,9 +622,7 @@
     var first = tr.lines[(Array.isArray(line) ? line[0] : line) - 1];
     if (!first || typeof first.offsetTop !== 'number') return;
     var top = first.offsetTop, h = first.offsetHeight;
-    if (top < pre.scrollTop || top + h > pre.scrollTop + pre.clientHeight) {
-      pre.scrollTop = Math.max(0, top - pre.clientHeight / 2);
-    }
+    if (pre.scrollHeight > pre.clientHeight) pre.scrollTop = Math.max(0, top - (pre.clientHeight - h) / 2);
   }
 
   function wire(sectionId, playerId, count, anchors, render, interval) {

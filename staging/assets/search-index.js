@@ -89,7 +89,7 @@ window.SITE_SEARCH = [
 },
 {
 "u": "projects/destech.html",
-"k": "Project",
+"k": "Poster",
 "g": "Work",
 "t": "DESTECH: smart city solutions",
 "d": "A roadmap and a set of services for a city that plans with its own data: zoning that adapts to where people travel, traffic mapped from citizens' phones, medicine dispensed at any hour, and planning applications checked against a shared city model.",
