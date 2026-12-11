@@ -40,6 +40,14 @@ window.SITE_SEARCH = [
 "w": "Abstract The building and the climate Instrumentation Measurements Results Damping and time lag Thermal comfort Electricity use and solar production The code Inputs Outputs Cite Sources "
 },
 {
+"u": "blog/pytorch-course.html",
+"k": "Blog",
+"g": "Writing",
+"t": "Teaching PyTorch with pictures",
+"d": "Seven hands-on labs I designed for the PyTorch Foundation’s associate training course, during my internship at IBM Research.",
+"w": "Introduction Snack-sized lessons Behind the scenes The problem with abstract courses A picture for every step The model class Datasets and DataLoaders Launch at the PyTorch Conference What I learned Beyond the course Appendix: the common lesson pattern Sources IBM Research, summer 2025 7, in the PyTorch Associate Training course PyTorch Conference 2025 21 October 2025"
+},
+{
 "u": "blog/shape-grammars.html",
 "k": "Blog",
 "g": "Writing",
