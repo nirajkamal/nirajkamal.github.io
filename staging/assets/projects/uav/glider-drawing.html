@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glider · Dimensional Drawing</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;600;700&display=swap">
+<style>
+/* Layout: one Apple-style dimensional drawing sheet (notes · section · plan · tables · details · layouts · title block), black on white, single light theme by design. */
+:root{--paper:#ececec;--sheet:#ffffff;--ink:#111;--ink2:#444;--ink3:#7a7a7a;--fill:#f3f3f3;--fill2:#e6e6e6;--f:'Arimo','Helvetica Neue',Helvetica,Arial,sans-serif;color-scheme:light}
+body{background:var(--paper);color:var(--ink);font-family:var(--f)}
+.wrap{max-width:1760px;margin:0 auto;padding-block:24px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.scroll{overflow-x:auto;background:var(--sheet);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+svg{display:block;width:100%;min-width:1100px;height:auto}
+.tb{background:var(--sheet);border:1.5px solid var(--ink);display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;margin-bottom:24px}
+.tb>div{border-right:1px solid #d0d0d0;border-bottom:1px solid #d0d0d0;padding:10px 12px;min-width:0}
+.tb .big{grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.tb h1{font-size:clamp(26px,4vw,40px);line-height:1;margin:0;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.lbl{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--ink3);font-weight:600}
+.tb .v{font-size:13px;margin-top:2px;font-variant-numeric:tabular-nums}
+.tb .notes{grid-column:1/-1;border-right:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 24px;font-size:13px;color:var(--ink2)}
+.tb .notes ol{margin:4px 0 0;padding-left:18px}
+.tb .figs{grid-column:1/-1;border-right:0;border-bottom:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 18px}
+.tb .figs .v{font-size:17px}
+@media (max-width:640px){.tb{grid-template-columns:1fr 1fr}.tb .big{grid-column:1/-1;grid-row:auto}}
+.sheetwrap{margin-bottom:28px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink2);padding:10px 2px 0}
+.foot b{font-weight:600;color:var(--ink)}
+/* drawing */
+.u{font-family:var(--f);text-transform:uppercase;letter-spacing:.07em}
+.border{fill:none;stroke:var(--ink);stroke-width:1.2}
+.obj{fill:var(--sheet);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.well{fill:var(--fill);stroke:var(--ink);stroke-width:1}
+.slot{fill:none;stroke:var(--ink2);stroke-width:.8;stroke-dasharray:4 3}
+.hug{fill:var(--fill2);stroke:var(--ink);stroke-width:1}
+.thin{fill:none;stroke:var(--ink);stroke-width:.8}
+.ph{fill:none;stroke:var(--ink3);stroke-width:.8;stroke-dasharray:14 3 3 3}
+.cl{fill:none;stroke:var(--ink3);stroke-width:.7;stroke-dasharray:16 3 2 3}
+.cut{stroke:var(--ink);stroke-width:2}
+.dl{stroke:var(--ink);stroke-width:.7;fill:none}
+.ext{stroke:var(--ink);stroke-width:.55;fill:none}
+.arrow{fill:var(--ink)}
+.hl{stroke:var(--ink2);stroke-width:.7}
+.hs{stroke:var(--ink);stroke-width:.8}
+.env{fill:none;stroke:var(--ink);stroke-width:.8;stroke-dasharray:10 3 2 3}
+.dt{font:400 11px var(--f);fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
+.dts{font:400 9.5px var(--f);fill:var(--ink2);letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:var(--sheet);stroke-width:3px}
+.sl{font:400 9px var(--f);fill:var(--ink2);letter-spacing:.08em;text-transform:uppercase}
+.nt{font:400 11.5px var(--f);fill:var(--ink);letter-spacing:.06em;text-transform:uppercase}
+.nth{font:700 13px var(--f);fill:var(--ink);letter-spacing:.06em}
+.vt{font:400 12px var(--f);fill:var(--ink);letter-spacing:.1em;text-transform:uppercase}
+.vtb{font:400 20px var(--f);fill:var(--ink);letter-spacing:.06em}
+.nb{fill:var(--sheet);stroke:var(--ink);stroke-width:.9}
+.nbt{font:400 9.5px var(--f);fill:var(--ink)}
+.lead{stroke:var(--ink);stroke-width:.7;fill:none}
+.dot{fill:var(--ink)}
+.th{font:400 10.5px var(--f);fill:var(--ink);letter-spacing:.05em;text-transform:uppercase}
+.tc{font:400 10.5px var(--f);fill:var(--ink)}
+.tbk{font:400 7px var(--f);fill:var(--ink2);letter-spacing:.04em;text-transform:uppercase}
+.tbt{font:700 15px var(--f);fill:var(--ink)}
+.tbv{font:400 17px var(--f);fill:var(--ink);letter-spacing:.06em}
+
+/* title block restyled to match the drawing sheet: thin black rules, plain caps lettering */
+.tb{border:1.2px solid var(--ink);border-radius:16px;overflow:hidden}
+.tb>div{border-right:.8px solid var(--ink);border-bottom:.8px solid var(--ink);padding:10px 14px}
+.tb>div:nth-child(4),.tb>div:nth-child(7){border-right:0}
+.tb .lbl{font-size:9.5px;font-weight:400;letter-spacing:.06em;color:var(--ink2)}
+.tb h1{font-weight:400;letter-spacing:.1em;font-size:clamp(28px,4vw,44px);margin-top:4px}
+.tb .v{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.tb .big .v{font-size:11px;color:var(--ink2);line-height:1.6}
+.tb .notes{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);line-height:1.9}
+.tb .notes ol{padding-left:20px}
+.tb .nh{font-weight:700;font-size:13px;letter-spacing:.06em}
+.tb .nh span{font-weight:400;font-size:11.5px;margin-left:6px}
+.tb .figs>div{border-left:.8px solid var(--ink);padding-left:14px}
+.tb .figs>div:first-child{border-left:0;padding-left:0}
+.tb .figs .v{font-size:18px;letter-spacing:.06em;text-transform:none;margin-top:4px}
+.foot{font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.foot b{font-weight:700}
+</style>
+
+<style>body{margin:0}</style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Glider · Dimensional Drawing">
+</head>
+<body>
+<div class="wrap">
+  <header class="tb">
+    <div class="big">
+      <div><div class="lbl">Model aircraft · dimensional drawing</div><h1>Glider</h1></div>
+      <div class="v" style="color:var(--ink2)">Planform, section and removable modules of a 154 cm foam glider, from the team&rsquo;s plan drawing.</div>
+    </div>
+    <div><div class="lbl">Dwg no.</div><div class="v">AERO-GLD-001</div></div>
+    <div><div class="lbl">Rev</div><div class="v">A · 2026-12-11</div></div>
+    <div><div class="lbl">Sheets</div><div class="v">1</div></div>
+    <div><div class="lbl">Units</div><div class="v">cm</div></div>
+    <div><div class="lbl">Scale</div><div class="v">As noted per view</div></div>
+    <div><div class="lbl">Source</div><div class="v">Plan drawing and entry document, 2018</div></div>
+    <div class="notes">
+      <div><span class="nh">NOTES:<span>(UNLESS OTHERWISE SPECIFIED)</span></span><ol>
+        <li>Do not scale from screen. Read the numbers.</li>
+        <li>All dimensions in cm. Values marked DIM are printed on the plan; values marked SCALED are measured off the plan at 1 : 1 of its 154 cm span.</li>
+        <li>Every dimension is a variable (W1, C2, T1…). Values are in the tables.</li></ol></div>
+      <div><span class="nh" aria-hidden="true">&nbsp;</span><ol start="4">
+        <li>[TBD] = not on the plan. Drawn as a proportional schematic.</li>
+        <li>Removable modules are drawn with a long-dash line.</li>
+        <li>Grayscale by design.</li></ol></div>
+    </div>
+    <div class="figs">
+      <div><div class="lbl">W1 · wingspan</div><div class="v">154</div></div>
+      <div><div class="lbl">L1 · length</div><div class="v">102</div></div>
+      <div><div class="lbl">C1 · root chord</div><div class="v">20</div></div>
+      <div><div class="lbl">C2 · tip chord</div><div class="v">&asymp; 14</div></div>
+      <div><div class="lbl">T1 × T2 · tailplane</div><div class="v">38 × 13</div></div>
+      <div><div class="lbl">AF · airfoil</div><div class="v">NACA 4411</div></div>
+      <div><div class="lbl">M · mass</div><div class="v">&le; 700 g</div></div>
+    </div>
+  </header>
+  <div class="sheetwrap"><div class="scroll"><svg id="sh1" viewBox="0 0 1700 1060" role="img" aria-label="Single sheet: plan view with coded dimensions, front view, section A-A through the NACA 4411 wing, details of the removable central stabiliser and the payload dropper, and variable tables"></svg></div>
+  <div class="foot"><span>2026-12-11 &nbsp;|&nbsp; Model aircraft reference</span><span><b>Glider, planform and modules</b> &nbsp;|&nbsp; 1</span></div></div>
+</div>
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';let sv,A,HAT,uid=0;
+function mk(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)if(a[k]!=null)e.setAttribute(k,a[k]);(p||sv).appendChild(e);return e}
+function tx(x,y,s,c,a,p){const t=mk('text',Object.assign({x:x,y:y,class:c||'dt'},a||{}),p);t.textContent=s;return t}
+function begin(id){sv=document.getElementById(id);sv.innerHTML='';const n=uid++;const d=mk('defs',{});const m=mk('marker',{id:'ar'+n,viewBox:'0 0 10 10',refX:10,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse',markerUnits:'userSpaceOnUse'},d);mk('path',{d:'M0,1.7 L10,5 L0,8.3 z',class:'arrow'},m);
+ const pt=mk('pattern',{id:'hat'+n,width:5,height:5,patternUnits:'userSpaceOnUse',patternTransform:'rotate(45)'},d);mk('line',{x1:0,y1:0,x2:0,y2:5,class:'hl'},pt);A='url(#ar'+n+')';HAT='url(#hat'+n+')';rr(20,20,1660,1020,16,'border')}
+
+/* ---- kit ---- */
+function dimH(x1,x2,y,e1,e2,l,o){o=o||{};[[x1,e1],[x2,e2]].forEach(([x,e])=>{if(e==null)return;const s=Math.sign(y-e)||1;mk('line',{x1:x,y1:e+s*3,x2:x,y2:y+s*5,class:'ext'})});
+ if(x2-x1>=28)mk('line',{x1:x1,y1:y,x2:x2,y2:y,class:'dl','marker-start':A,'marker-end':A});else{mk('line',{x1:x1-13,y1:y,x2:x1,y2:y,class:'dl','marker-end':A});mk('line',{x1:x2+13,y1:y,x2:x2,y2:y,class:'dl','marker-end':A});mk('line',{x1:x1,y1:y,x2:x2,y2:y,class:'dl'})}
+ tx((x1+x2)/2+(o.dx||0),(o.below?y+13:y-4)+(o.dy||0),l,o.c||'dt',{'text-anchor':'middle'})}
+function dimV(y1,y2,x,e1,e2,l,o){o=o||{};[[y1,e1],[y2,e2]].forEach(([y,e])=>{if(e==null)return;const s=Math.sign(x-e)||1;mk('line',{x1:e+s*3,y1:y,x2:x+s*5,y2:y,class:'ext'})});
+ if(y2-y1>=28)mk('line',{x1:x,y1:y1,x2:x,y2:y2,class:'dl','marker-start':A,'marker-end':A});else{mk('line',{x1:x,y1:y1-13,x2:x,y2:y1,class:'dl','marker-end':A});mk('line',{x1:x,y1:y2+13,x2:x,y2:y2,class:'dl','marker-end':A});mk('line',{x1:x,y1:y1,x2:x,y2:y2,class:'dl'})}
+ const c=(y1+y2)/2;if(o.side){const r=o.side==='r';tx(r?x+6:x-6,c+4,l,o.c||'dt',{'text-anchor':r?'start':'end'})}else tx(x-5,c,l,o.c||'dt',{'text-anchor':'middle',transform:'rotate(-90 '+(x-5)+' '+c+')'})}
+function callout(px,py,ex,ey,l,dir,c){const s=dir||(ex>=px?1:-1);mk('circle',{cx:px,cy:py,r:1.8,class:'dot'});mk('polyline',{points:px+','+py+' '+ex+','+ey+' '+(ex+s*10)+','+ey,class:'lead'});tx(ex+s*14,ey+4,l,c||'dt',{'text-anchor':s>0?'start':'end'})}
+function rad(cx,cy,r,c,l,L){const sx=c.includes('l')?-1:1,sy=c.includes('t')?-1:1;const ox=cx-sx*r,oy=cy-sy*r;const px=ox+sx*r*Math.SQRT1_2,py=oy+sy*r*Math.SQRT1_2;callout(px,py,px+sx*L,py+sy*L,l,sx)}
+function nb(x,y,n){mk('rect',{x:x-6,y:y-6,width:12,height:12,class:'nb'});tx(x,y+3.5,String(n),'nbt',{'text-anchor':'middle'})}
+function rr(x,y,w,h,r,c){return mk('rect',{x:x,y:y,width:w,height:h,rx:r,class:c})}
+function slotLabel(x,y,w,h,l,al){tx(al==='l'?x+6:x+w/2,y+h/2+3.2,l,'sl',{'text-anchor':al==='l'?'start':'middle'})}
+function title(x,y,t,s){tx(x,y,t,'vt',{'text-anchor':'middle'});if(s)tx(x,y+14,s,'dts',{'text-anchor':'middle'})}
+function notes(list,extra){const NX=50,NY=58;tx(NX,NY,'NOTES:','nth');tx(NX+62,NY,'(UNLESS OTHERWISE SPECIFIED)','nt');
+ list.forEach(([n,t],i)=>{const y=NY+30+i*24;if(n){nb(NX+6,y-4,n);tx(NX+22,y,t,'nt')}else tx(NX,y,t,'nt')})}
+function table(x,y,ttl,rows){const ws=[40,88,96],rh=17;tx(x,y-8,ttl,'vt');
+ const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+12,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
+function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
+
+begin('sh1');
+notes([[1,'WING CENTRE SECTION IS STRAIGHT, CHORD C1.'],[2,'OUTER PANELS TAPER TO C2 WITH LEADING EDGE SWEEP SW.'],[3,'CENTRAL STABILISER: REMOVABLE MODULE.'],[4,'DROPPER: REMOVABLE MODULE AT CENTRE OF MASS.'],[5,'SERVOS IN FUSELAGE, RODS RUN INSIDE THE WING.'],[0,'FIN HEIGHTS, DIHEDRAL AND DROPPER SIZE [TBD].']]);
+
+// ---- plan view, k px per cm; nose at top
+const k=5.0, cx=990, yN=112;               // fuselage centreline x, nose y
+const X=c=>cx+c*k, Y=c=>yN+c*k;            // c in cm from centreline / nose
+const LE=16;                                // wing leading edge 16 cm behind the nose (SCALED)
+title(cx,44,'PLAN VIEW','SCALE 1:20 (SHEET) · NOSE UP');
+// wing outline: tips at ±77, breaks at ±39.25
+const wing=[[ -77,LE+3.2],[-39.25,LE],[39.25,LE],[77,LE+3.2],[77,LE+3.2+14],[39.25,LE+20],[-39.25,LE+20],[-77,LE+3.2+14]];
+mk('polygon',{points:wing.map(p=>X(p[0])+','+Y(p[1])).join(' '),class:'obj'});
+[-39.25,39.25].forEach(s=>mk('line',{x1:X(s),y1:Y(LE),x2:X(s),y2:Y(LE+20),class:'thin'}));
+// spar line and ailerons
+mk('line',{x1:X(-77),y1:Y(LE+7.5),x2:X(77),y2:Y(LE+7.5),class:'ph'});
+[[-73,-56],[56,73],[-31,-8],[8,31]].forEach(([a,b])=>mk('rect',{x:X(a),y:Y(LE+15.5),width:(b-a)*k,height:2.8*k,class:'hug'}));
+// winglets
+[-77,77].forEach(s=>mk('rect',{x:X(s)-(s<0?3:0),y:Y(LE+4),width:3,height:12*k,class:'hug'}));
+// fuselage: 5.4 wide at nose region to 1.4 at tail, length 102
+mk('polygon',{points:[[-2.5,0],[2.5,0],[2.7,LE+20],[0.7,102],[-0.7,102],[-2.7,LE+20]].map(p=>X(p[0])+','+Y(p[1])).join(' '),class:'obj'});
+// tailplane ellipse 38 x 13, leading edge at 79.6 from nose (SCALED)
+mk('ellipse',{cx:X(0),cy:Y(86.1),rx:19*k,ry:6.5*k,class:'obj'});
+mk('line',{x1:cx,y1:Y(-2),x2:cx,y2:Y(104),class:'cl'});
+// central stabiliser footprint (removable)
+mk('rect',{x:X(-0.6),y:Y(LE+2),width:1.2*k,height:14*k,class:'ph'}); nb(X(5),Y(LE+4)-10,3);
+mk('rect',{x:X(-3),y:Y(LE+3),width:6*k,height:7*k,class:'ph'}); nb(X(-8),Y(LE+12),4);
+nb(X(-58),Y(LE)-14,2); nb(X(-20),Y(LE)-14,1); nb(X(14),Y(LE+20)+14,5);
+// dimensions
+dimH(X(-77),X(77),Y(-3.5),Y(LE+3.2),Y(LE+3.2),'W1  154  DIM');
+dimH(X(-39.25),X(39.25),Y(LE+30),Y(LE+20),Y(LE+20),'S1  78.5  SCALED',{below:true});
+dimV(Y(LE),Y(LE+20),X(-48),X(-39.25),X(-39.25),'C1  20  DIM');
+dimV(Y(LE+3.2),Y(LE+17.2),X(-83),X(-77),X(-77),'C2  ≈14',{side:'l'});
+dimV(Y(0),Y(102),X(-98),X(-2.5),X(-0.7),'L1  102  DIM');
+dimV(Y(0),Y(LE),X(20),X(2.5),X(39.25),'N1  16',{side:'r'});
+dimH(X(-19),X(19),Y(98),Y(86.1),Y(86.1),'T1  38  DIM',{below:true});
+dimV(Y(79.6),Y(92.6),X(26),X(19),X(19),'T2  13  DIM',{side:'r'});
+dimV(Y(LE+20),Y(79.6),X(48),X(39.25),X(19),'X1′  ≈44  TE TO TAIL LE',{side:'r'});
+detailRef(X(0),Y(LE+8),34,'DETAIL C · D',X(40),Y(LE+52));
+detailRef(X(-58),Y(LE+11),26,'SECTION A–A',X(-58)-10,Y(LE+44));
+mk('line',{x1:X(-58),y1:Y(LE-4),x2:X(-58),y2:Y(LE+24),class:'cut'});
+tx(X(-58)+6,Y(LE-5),'A','vt');tx(X(-58)+6,Y(LE+27),'A','vt');
+
+// ---- front view (bottom left)
+const fx=360, fy=820, fk=2.6;
+title(fx,742,'FRONT VIEW','SCALE 1:38 · SCHEMATIC, DIHEDRAL [TBD]');
+mk('rect',{x:fx-77*fk,y:fy-1,width:154*fk,height:2.4,class:'obj'});
+[-77,77].forEach(s=>mk('rect',{x:fx+s*fk-(s<0?2:0),y:fy-12,width:2,height:12,class:'hug'}));
+mk('rect',{x:fx-2.7*fk,y:fy-2,width:5.4*fk,height:6*fk,class:'obj'});
+mk('line',{x1:fx,y1:fy-44,x2:fx,y2:fy-2,class:'ph'});tx(fx+6,fy-34,'3','nbt');
+mk('rect',{x:fx-3*fk,y:fy+6*fk,width:6*fk,height:4*fk,class:'ph'});nb(fx+16,fy+6*fk+6,4);
+mk('line',{x1:fx-80*fk,y1:fy,x2:fx+80*fk,y2:fy,class:'cl'});
+dimH(fx-77*fk,fx+77*fk,fy+58,fy+2,fy+2,'W1  154',{below:true});
+
+// ---- section A-A: NACA 4411 at chord C1, scale 2:1 on sheet
+const ax=560, ay=965, ac=20*13;
+title(ax+ac/2,846,'SECTION A–A','NACA 4411 · CHORD C1');
+function naca(n){const up=[],lo=[];for(let i=0;i<=n;i++){const x=(1-Math.cos(Math.PI*i/n))/2,m=.04,p=.4,t=.11;const yt=5*t*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1015*x**4);const yc=x<p?m/(p*p)*(2*p*x-x*x):m/((1-p)**2)*(1-2*p+2*p*x-x*x);up.push([x,yc+yt]);lo.push([x,yc-yt])}return up.concat(lo.reverse())}
+mk('polygon',{points:naca(40).map(p=>(ax+p[0]*ac)+','+(ay-p[1]*ac)).join(' '),class:'obj'});
+mk('rect',{x:ax+.25*ac,y:ay-.1*ac,width:.1*ac,height:.135*ac,style:'fill:'+HAT,class:'hs'});
+mk('line',{x1:ax-10,y1:ay,x2:ax+ac+10,y2:ay,class:'cl'});
+dimH(ax,ax+ac,ay+44,ay+2,ay+2,'C1  20',{below:true});
+callout(ax+.3*ac,ay-.03*ac,ax+.3*ac-30,ay+30,'SPAR: FOAM CORE BETWEEN CORRUGATED SHEETS',-1);
+callout(ax+.4*ac,ay-.115*ac,ax+ac+20,ay-78,'MAX CAMBER 4% AT 40% CHORD');
+callout(ax+.3*ac,ay-.13*ac,ax+ac+20,ay-52,'THICKNESS 11%');
+
+// ---- detail C: central stabiliser (removable)
+const cxd=1060, cyd=960;
+title(cxd,846,'DETAIL C','CENTRAL STABILISER · SCHEMATIC');
+mk('rect',{x:cxd-90,y:cyd,width:180,height:10,class:'obj'});
+mk('polygon',{points:[[cxd+50,cyd],[cxd-60,cyd],[cxd-45,cyd-60],[cxd+10,cyd-60]].map(p=>p.join(',')).join(' '),class:'hug'});
+dimV(cyd-60,cyd,cxd-80,cyd-60,cyd,'FH [TBD]',{side:'l'});
+callout(cxd+30,cyd-30,cxd+60,cyd-78,'NEAR CENTRE OF MASS');
+
+// ---- detail D: dropper (removable)
+const dx=1380, dy=965;
+title(dx,846,'DETAIL D','DROPPER · SCHEMATIC');
+mk('rect',{x:dx-50,y:dy-30,width:100,height:14,class:'obj'});
+mk('rect',{x:dx-28,y:dy-16,width:56,height:44,class:'hug'});
+mk('line',{x1:dx-34,y1:dy+6,x2:dx+34,y2:dy+6,class:'cut'});
+mk('line',{x1:dx+34,y1:dy+6,x2:dx+62,y2:dy+6,class:'thin'});
+callout(dx,dy+20,dx-60,dy+48,'OBJECT 50 g',-1);
+callout(dx+20,dy+6,dx+76,dy+38,'RUBBER BAND');
+callout(dx+62,dy+6,dx+92,dy-14,'PULL ROD TO SERVO');
+callout(dx+40,dy-23,dx+70,dy-62,'HOUSING, UPSIDE DOWN');
+
+// ---- tables (right column)
+let ty=110;
+ty=table(1450,ty,'Planform',[['W1','wingspan','154 DIM'],['L1','length','102 DIM'],['C1','root chord','20 DIM'],['C2','tip chord','≈14 SCALED'],['S1','centre span','78.5 SCALED'],['SW','tip LE sweep','≈3 SCALED'],['N1','nose to LE','≈16 SCALED']]);
+ty=table(1450,ty,'Tail',[['T1','tail span','38 DIM'],['T2','tail chord','13 DIM'],['X1′','TE to tail LE','≈44 SCALED'],['FH','fin height','[TBD]']]);
+ty=table(1450,ty,'Section',[['AF','airfoil','NACA 4411'],['t/c','thickness','11%'],['m','max camber','4%'],['p','camber at','40% C']]);
+ty=table(1450,ty,'Mass and power',[['M','mass','≤ 700 g EST'],['P','prop','10 × 4.5'],['BAT','battery','2200 mAh 3S']]);
+
+})();
+</script>
+<script src="../../../assets/staging-feedback.js" defer></script>
+</body>
+</html>
