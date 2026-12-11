@@ -72,9 +72,14 @@
   --gutter: clamp(16px, 4vw, 40px);
   --page: min(1200px, 100vw - 2 * var(--gutter));
   --cell: var(--s5);
-  --radius: 4px;              /* small controls */
+  /* gap between the columns of a ruled list set one cell in from the page edge
+     on repeat(4, 1fr): each gap straddles a column guide, so words stay one cell
+     clear of every guide line */
+  --guide-gap: calc(2 * var(--cell));
+  --radius: 4px;             /* small controls */
   --r-card: 6px;              /* cards, figures, openers */
-  --r-media: 3px;             /* pictures inside cards, slides, small panels */
+  --r-media: 0px;             /* pictures inside cards, slides, small panels: square (D77) */
+  --r-fig: 0px;               /* drawings, plates, plots and figure panels: square sheet edge (D77) */
 
   /* motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -288,6 +293,28 @@ pre,
   background: linear-gradient(var(--paper), var(--paper)) 1px 0 / calc(100% - 2px) 100% no-repeat;
 }
 
+/* Merged cells in a ruled list. A list set one cell in, with rows on
+   repeat(4, 1fr) and a --guide-gap between columns, has its gaps on the guide
+   lines. A cell that spans columns (by default the 2nd and 3rd) covers a guide;
+   the row paints that cell paper, full height, so the guide does not run
+   through its words. Set --merge-from and --merge-span on the list for other
+   spans. */
+.merged-rows > li {
+  position: relative;
+}
+
+.merged-rows > li::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: calc((var(--merge-from, 2) - 1) * ((100% - 3 * var(--guide-gap)) / 4 + var(--guide-gap)));
+  width: calc(var(--merge-span, 2) * (100% - 3 * var(--guide-gap)) / 4 + (var(--merge-span, 2) - 1) * var(--guide-gap));
+  background: var(--paper);
+  pointer-events: none;
+}
+
 /* a band is one horizontal section, ruled at the top */
 .band {
   position: relative;
@@ -357,8 +384,11 @@ pre,
   height: 22px;
 }
 
+/* the links and the search pill share one centre line, the middle of the bar;
+   each link is a 44 px tall target */
 .nav-links {
   display: flex;
+  align-items: center;
   gap: var(--s5);
   list-style: none;
   padding: 0;
@@ -366,9 +396,11 @@ pre,
 }
 
 .nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   text-decoration: none;
   color: var(--ink-2);
-  padding-block: var(--s2);
 }
 
 .nav-links a:hover,
@@ -878,6 +910,11 @@ body {
     margin-top: var(--s5);
   }
 
+  /* one column: no guide to cover */
+  .merged-rows > li::before {
+    display: none;
+  }
+
   .band {
     padding-block: var(--s7);
   }
@@ -1059,8 +1096,10 @@ a.card:hover,
   border-color: var(--ink);
 }
 
+/* words in a card start one cell in, so a card on the page edge lines its
+   text up with the headings above it */
 .card-body {
-  padding: var(--s5);
+  padding: var(--s5) var(--cell);
 }
 
 .card-body h3 {
@@ -1171,7 +1210,7 @@ a:hover > .media > img,
 /* v2: a figure is a piece of card: hairline edge, card radius */
 .figure {
   border: 1px solid var(--edge);
-  border-radius: var(--r-card);
+  border-radius: var(--r-fig, 0px);
   overflow: hidden;
   background: var(--surface);
 }
@@ -1207,14 +1246,14 @@ a:hover > .media > img,
 .head--fig .head-fig {
   margin: 0;
   border: 1px solid var(--edge);
-  border-radius: var(--r-card);
+  border-radius: var(--r-fig, 0px);
   overflow: hidden;
   background: var(--surface);
 }
 .head--fig .head-fig a { display: block; }
 .head--fig .head-fig :is(img, svg) { display: block; width: 100%; height: auto; }
 .head--fig .facts { grid-column: 1 / -1; margin-top: 0; }
-.post-head .cover--fig { align-self: end; border: 1px solid var(--edge); border-radius: var(--r-card); overflow: hidden; background: var(--surface); }
+.post-head .cover--fig { align-self: end; border: 1px solid var(--edge); border-radius: var(--r-fig, 0px); overflow: hidden; background: var(--surface); }
 .post-head .cover--fig svg { display: block; width: 100%; max-width: none; height: auto; margin: 0; }
 
 .post-head .cover--own { align-self: end; }

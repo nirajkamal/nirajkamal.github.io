@@ -21,7 +21,8 @@
     .sec { position: relative; z-index: 1; padding: var(--s7) 0; border-top: 1px solid var(--line); }
     .sec h2 { padding-inline: var(--cell); font-size: var(--t-section); letter-spacing: -0.025em; }
     .sec h3 { margin: var(--s6) var(--cell) 0; font-size: var(--t-h2); line-height: 1.15; }
-    .sec .draft-note { margin: var(--s4) var(--cell) 0; max-width: 70ch; }
+    .sec .draft-note, .head + .draft-note { margin: var(--s4) var(--cell) 0; max-width: 70ch; }
+    .head + .draft-note { margin-bottom: var(--s6); } /* does not touch the rule of the first section */
 
     /* the article: prose, then the pictures it talks about */
     .prose { margin: var(--s5) var(--cell) 0; max-width: 62ch; font-size: 1.0625rem; line-height: 1.6; }
@@ -34,7 +35,7 @@
     .slide a { display: block; }
     .slide img { display: block; width: 100%; height: auto; }
     .slides.crop .slide img { aspect-ratio: 4 / 3; object-fit: cover; }
-    .slide figcaption { margin-top: auto; padding: var(--s2) var(--s3); border-top: 1px solid var(--line); background: var(--paper); font-size: var(--t-small); line-height: 1.4; color: var(--ink-2); }
+    .slide figcaption { flex: 1 0 auto; padding: var(--s2) var(--s3); border-top: 1px solid var(--line); background: var(--paper); font-size: var(--t-small); line-height: 1.4; color: var(--ink-2); }
     .slide figcaption span { display: block; font-family: var(--mono); color: var(--ink-3); }
 
     /* a table copied from the team's documents */
@@ -102,7 +103,7 @@
       .out { border-left: 0; border-top: 1px solid var(--f-panel-line); }
       .step-note { grid-template-columns: 1fr; gap: var(--s2); min-height: 11rem; }
       .sources { margin-inline: 0; columns: 1; }
-      .sec .draft-note { margin-inline: 0; }
+      .sec .draft-note, .head + .draft-note { margin-inline: 0; }
       .sheet-table { overflow-x: auto; }
     }
 

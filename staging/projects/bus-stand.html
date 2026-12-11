@@ -15,6 +15,12 @@
     @media (max-width: 560px) {
       .nav-id span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     }
+    /* alignment pass: in a row of plates, a drawing takes its neighbour's frame (contained, never cropped), so frames and captions line up */
+    @media (min-width: 861px) {
+      .plate img.match { aspect-ratio: var(--r); object-fit: contain; background: #fff; background-clip: content-box; }
+      /* its neighbour is padded too: the ratio is for the drawing inside the padding */
+      .plate.pad img.match { box-sizing: content-box; width: calc(100% - 2 * var(--s5)); }
+    }
   </style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
   <meta name="theme-color" content="#f7f7f5">
@@ -75,7 +81,7 @@
             <figcaption><b>Site</b> Roads on three sides, the highway along one.</figcaption>
           </figure>
           <figure class="plate pad">
-            <a href="../assets/projects/bus-stand/passenger-movement.jpg"><img src="../assets/projects/bus-stand/passenger-movement.jpg" width="1112" height="615" loading="lazy" alt="Two site diagrams showing where passengers gather along the main road"></a>
+            <a href="../assets/projects/bus-stand/passenger-movement.jpg"><img class="match" style="--r: 1207 / 884" src="../assets/projects/bus-stand/passenger-movement.jpg" width="1112" height="615" loading="lazy" alt="Two site diagrams showing where passengers gather along the main road"></a>
             <figcaption><b>Passengers</b> People gather where they expect their bus.</figcaption>
           </figure>
           <figure class="plate pad">
@@ -87,7 +93,7 @@
         <h2 class="plates-title">Concept</h2>
         <div class="plates">
           <figure class="plate pad">
-            <a href="../assets/projects/bus-stand/concept-zoning.jpg"><img src="../assets/projects/bus-stand/concept-zoning.jpg" width="1175" height="664" loading="lazy" alt="Zoning diagram of the site with a note on separating passenger and bus flow"></a>
+            <a href="../assets/projects/bus-stand/concept-zoning.jpg"><img class="match" style="--r: 1416 / 857" src="../assets/projects/bus-stand/concept-zoning.jpg" width="1175" height="664" loading="lazy" alt="Zoning diagram of the site with a note on separating passenger and bus flow"></a>
             <figcaption><b>Zoning</b> Passenger flow and bus flow are separated.</figcaption>
           </figure>
           <figure class="plate pad">
@@ -111,7 +117,7 @@
             <figcaption><b>Plan</b> Scale 1:250 on the sheet. Guide tiles for visually disabled passengers run through the platforms.</figcaption>
           </figure>
           <figure class="plate pad">
-            <a href="../assets/projects/bus-stand/site-plan.jpg"><img src="../assets/projects/bus-stand/site-plan.jpg" width="1800" height="691" loading="lazy" alt="Site plan showing the roof outline, bus paths and landscaped areas"></a>
+            <a href="../assets/projects/bus-stand/site-plan.jpg"><img class="match" style="--r: 1800 / 763" src="../assets/projects/bus-stand/site-plan.jpg" width="1800" height="691" loading="lazy" alt="Site plan showing the roof outline, bus paths and landscaped areas"></a>
             <figcaption><b>Site plan</b> Buses circulate anticlockwise.</figcaption>
           </figure>
           <figure class="plate pad">

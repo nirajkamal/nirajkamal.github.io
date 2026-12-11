@@ -14,12 +14,12 @@
     .sec { position: relative; z-index: 1; padding-block: var(--s7); }
     .sec > .wrap > h2 { padding-inline: var(--cell); font-size: var(--t-section); letter-spacing: -0.025em; }
 
+    /* cards sit on the page edges, as on Home and Work; their words start one cell in */
     .sheets {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: var(--s5);
       margin-top: var(--s6);
-      padding-inline: var(--cell);
     }
 
     .sheets .media { aspect-ratio: 16 / 10; }
@@ -36,7 +36,6 @@
       grid-template-columns: repeat(4, 1fr);
       gap: var(--s5);
       margin-top: var(--s6);
-      padding-inline: var(--cell);
     }
 
     .notes.three { grid-template-columns: repeat(3, 1fr); }
@@ -48,28 +47,34 @@
 
 
     .jumps { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin-top: var(--s5); padding: 0; list-style: none; font-weight: 500; }
-    .jumps a { display: inline-block; padding-block: var(--s2); }
+    .jumps a { display: inline-block; padding-block: 10px; }  /* 44 px to tap */
 
     /* threads are not publications: plain ruled rows, not paper cards */
     .threads { margin: var(--s5) var(--cell) 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
     .threads li { border-bottom: 1px solid var(--line); }
     .threads li > a, .threads li > div {
       display: grid;
-      grid-template-columns: 1.1fr 2fr 1fr;
-      gap: var(--s5);
+      /* name in the first column, words across the next two, the source in the last:
+         every gap straddles a guide line (--guide-gap) */
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--s1) var(--guide-gap);
       align-items: baseline;
       padding-block: var(--s4);
       text-decoration: none;
     }
     .threads b { font-weight: 600; font-size: 1.125rem; }
     .threads li > a:hover b { text-decoration: underline; }
-    .threads span { color: var(--ink-2); }
+    .threads span { grid-column: span 2; color: var(--ink-2); }
     .threads i { font-style: normal; font-size: var(--t-meta); color: var(--ink-2); text-align: right; }
     .threads .draft-note { margin: 0 0 var(--s4); }
 
+
     @media (max-width: 860px) {
       .threads li > a, .threads li > div { grid-template-columns: 1fr; gap: var(--s1); }
+      .threads span { grid-column: auto; }
       .threads i { text-align: left; }
+      /* three jump links as an even grid, not two and one */
+      .jumps { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 var(--s6); }
     }
 
 
@@ -175,7 +180,7 @@
     <section class="sec" id="threads" aria-labelledby="threads-h">
       <div class="wrap">
         <h2 id="threads-h">Other projects</h2>
-        <ul class="threads">
+        <ul class="threads merged-rows">
           <li><a href="blog/campus-sustainability.html"><b>Campus Sustainability Challenge</b><span>Low-cost occupancy sensing for washrooms, hostel rooms and the library.</span><i>Inter IIT Tech Meet, 2018</i></a></li>
           <li><a href="projects/origami-robot.html"><b>Origami robot</b><span>Folded mechanisms that walk and change shape.</span><i>From 2016</i></a></li>
           <li><a href="blog/shape-grammars.html"><b>Shape grammars and the Shape Machine</b><span>Rules that rewrite drawings, and the machine that applies them.</span><i>Georgia Tech</i></a></li>

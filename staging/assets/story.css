@@ -97,7 +97,7 @@
   display: block;
   background: var(--surface);
   border: 1px solid var(--edge);
-  border-radius: var(--r-card);
+  border-radius: var(--r-fig, 0px);
   overflow: hidden;
 }
 
@@ -258,7 +258,7 @@
   margin-inline: auto;
   grid-template-columns: 3fr 2fr;
   gap: var(--s2);
-  align-items: end;
+  align-items: stretch;   /* picture and title block share top and bottom (H46) */
   min-height: 0;
   background: transparent;
   color: var(--ink);
@@ -266,9 +266,12 @@
 
 .opener-pic,
 .opener-pic.sheet-ground {
-  aspect-ratio: 3 / 2;
+  /* fills the row beside the title block; at least 3:2 of its own column (3fr of the page) */
+  aspect-ratio: auto;
+  min-width: 0;
+  min-height: calc((var(--page) - var(--s2)) * 0.4);
   border: 1px solid var(--edge);
-  border-radius: var(--r-card);
+  border-radius: var(--r-fig, 0px);
   background: var(--surface);
 }
 
@@ -315,7 +318,7 @@
 
 /* parts as cards (H11): three soft cards in a row, each a picture with its name and
    one observation at the bottom. Nothing to press; composition from the MRS poster. */
-.pcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+.pcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5); }
 .pcard { margin: 0; display: flex; flex-direction: column; padding: var(--s3); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-card); }
 .pcard-pic { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--r-media); background: var(--ink); }
 .pcard-pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 300ms var(--ease); }
@@ -368,3 +371,16 @@
   .eco-who ul { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) { .eco-cards { grid-template-columns: 1fr; } .eco-card:nth-child(1) { display: block; } .eco-card:nth-child(1) > .eco-gear { grid-template-columns: repeat(3, 1fr); } .eco-card:nth-child(1) > .eco-gear img { aspect-ratio: 4 / 3; } .eco-card:nth-child(2) ul { display: block; } }
+
+/* ---- text sits one cell in from the page edge, like the header and footer (H46).
+   Pictures and cards stay on the edge; words never touch the 120 guide. ---- */
+.story-crumb,
+.plates-title,
+.plates-title + p,
+.plate figcaption,
+.credit { padding-inline: var(--cell); }
+
+@media (max-width: 860px) {
+  .opener-pic,
+  .opener-pic.sheet-ground { aspect-ratio: 3 / 2; min-height: 0; }
+}

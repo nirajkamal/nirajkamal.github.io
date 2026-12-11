@@ -34,14 +34,16 @@
     .ds .body { margin-top: var(--s6); }
 
     .rows { list-style: none; margin: 0; padding: 0 var(--cell); border-top: 1px solid var(--line-strong); }
-    .rows li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); gap: var(--s5); align-items: center; padding-block: var(--s3); border-bottom: 1px solid var(--line); font-size: var(--t-meta); }
+    /* a row takes the four columns: name, value across two, use; every gap straddles a guide line (--guide-gap) */
+    .rows li { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3) var(--guide-gap); align-items: center; padding-block: var(--s3); border-bottom: 1px solid var(--line); font-size: var(--t-meta); }
     .rows code, .rows .mono { font-size: 0.8rem; color: var(--ink-2); overflow-wrap: anywhere; }
     .rows span { color: var(--ink-2); }
     .chipc { display: inline-block; width: 44px; height: 28px; margin-right: var(--s3); vertical-align: middle; border-radius: 8px; border: 1px solid var(--edge); background: var(--c); }
     .rows b { font-weight: 600; }
+    .rows li > :nth-child(2) { grid-column: span 2; }
 
     .pr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s4); margin: 0; padding: 0; list-style: none; }
-    .pr li { padding: var(--s5); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-card); }
+    .pr li { padding: var(--s5) var(--cell); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-card); }
     .pr h3 { font-size: var(--t-h3); font-style: italic; font-weight: 700; line-height: 1.15; }
     .pr p { margin-top: var(--s3); font-size: var(--t-meta); color: var(--ink-2); }
 
@@ -57,7 +59,9 @@
     .ts-small { font-size: var(--t-small); color: var(--ink-2); }
     .ts-it { font-size: var(--t-h3); font-style: italic; font-weight: 700; }
     .ts-mono { font-family: var(--mono); font-size: var(--t-small); color: var(--ink-2); }
-    .tscale li { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+    .tscale li > :first-child { grid-column: span 3; }
+    .tscale { --merge-from: 1; --merge-span: 3; }
+    .tscale li > :nth-child(2) { grid-column: auto; }
 
     .space-bar { display: inline-block; height: 12px; width: var(--w); background: var(--ink); border-radius: 2px; vertical-align: middle; }
     .radii { display: flex; flex-wrap: wrap; gap: var(--s5); padding-inline: var(--cell); }
@@ -95,10 +99,13 @@
 
     @media (max-width: 1100px) { .pr { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 860px) {
-      .ds h2, .ds .sub, .rows, .spec, .radii { padding-inline: 0; }
       .rows li { grid-template-columns: 1fr; gap: var(--s1); }
+      .rows li > *, .tscale li > :first-child { grid-column: auto; }
       .demo-2, .demo-3, .dd { grid-template-columns: 1fr; }
       .toc ol { columns: 2; }
+      /* contents links are 44 px to tap on a phone */
+      .toc li + li { margin-top: 0; }
+      .toc a { display: inline-block; padding-block: 11px; }
     }
     @media (max-width: 560px) { .pr { grid-template-columns: 1fr; } }
   </style>
@@ -170,7 +177,7 @@
         <h2 id="h-col">Colour</h2>
         <p class="sub">Paper and ink do almost everything. Servo blue is the one accent on every page; posts do not change it. Pastels only tell groups apart inside figures.</p>
         <div class="body">
-          <ul class="rows">
+          <ul class="rows merged-rows">
             <li><span><i class="chipc" style="--c:var(--paper)"></i><b>Mat paper</b></span><code>--paper <span data-token="--paper">#f7f7f5</span></code><span>Page ground</span></li>
             <li><span><i class="chipc" style="--c:var(--surface)"></i><b>Card</b></span><code>--surface <span data-token="--surface">#fcfcfb</span></code><span>Every surface on the mat</span></li>
             <li><span><i class="chipc" style="--c:var(--paper-2)"></i><b>Mat, darker</b></span><code>--paper-2 <span data-token="--paper-2">#ececE8</span></code><span>Footer strip, picture grounds</span></li>
@@ -196,7 +203,7 @@
         <h2 id="h-mat">Material and finish</h2>
         <p class="sub">The page is a cutting mat: minor lines every cell, major lines on the four column guides. The cell is the page width over 44 (over 24 below 860 px), so the guides always land on grid lines. Below 860 px the major lines go and the minor grid stays.</p>
         <div class="body">
-          <ul class="rows">
+          <ul class="rows merged-rows">
             <li><b>Minor grid</b><code>--grid <span data-token="--grid">rgba(23,23,23,.045)</span></code><span>Every cell</span></li>
             <li><b>Major lines</b><code>--grid-major <span data-token="--grid-major">rgba(23,23,23,.1)</span></code><span>The four column guides</span></li>
             <li><b>Grid cell</b><code>var(--page) / 44</code><span><span data-resolve="--page">1200px</span> page</span></li>
@@ -211,7 +218,7 @@
         <h2 id="h-type">Type</h2>
         <p class="sub">Archivo, variable in width (62 to 125): reading at width 100, headings at 108 to 112. IBM Plex Mono only for code, shapes, measurements and credits.</p>
         <div class="body">
-          <ul class="rows tscale" id="type-scale">
+          <ul class="rows tscale merged-rows" id="type-scale">
             <li><span class="sample ts-display">Display</span><code>--t-display, 650, wdth 112</code></li>
             <li><span class="sample ts-h1">Page title</span><code>--t-h1, 600, wdth 108</code></li>
             <li><span class="sample ts-section">Section head</span><code>--t-section, 620, wdth 110</code></li>
@@ -233,7 +240,7 @@
         <h2 id="h-sp">Spacing and radius</h2>
         <p class="sub">Nine steps on a 4 px base. Three radii: card, picture, pill.</p>
         <div class="body">
-          <ul class="rows">
+          <ul class="rows merged-rows">
             <li><b>--s1 to --s3</b><span><i class="space-bar" style="--w:var(--s1)"></i> <i class="space-bar" style="--w:var(--s2)"></i> <i class="space-bar" style="--w:var(--s3)"></i></span><span>4, 8, 12: inside a component</span></li>
             <li><b>--s4 to --s6</b><span><i class="space-bar" style="--w:var(--s4)"></i> <i class="space-bar" style="--w:var(--s5)"></i> <i class="space-bar" style="--w:var(--s6)"></i></span><span>16, 24, 32: between components</span></li>
             <li><b>--s7 to --s9</b><span><i class="space-bar" style="--w:var(--s7)"></i> <i class="space-bar" style="--w:var(--s8)"></i> <i class="space-bar" style="--w:var(--s9)"></i></span><span>48, 72, 112: between sections</span></li>

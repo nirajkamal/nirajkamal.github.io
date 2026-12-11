@@ -214,6 +214,8 @@
     .xcard--in a { flex: 1; }
     .xcard--in img { height: 100%; object-fit: cover; }
     .xcard--in h3 { font-size: var(--t-h3); }
+    /* alignment pass: the input takes four cells and six cards follow, so the last row would be half empty; its two cards take two columns each */
+    @media (min-width: 1001px) { .onphoto-grid > .xcard:nth-last-child(-n+2) { grid-column: span 2; } }
     @media (max-width: 1000px) { .onphoto-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .xcard--in { grid-row: auto; } }
     @media (max-width: 560px) { .onphoto-grid { grid-template-columns: 1fr; padding-inline: 0; } .xcard--in { grid-column: auto; } }
   </style>

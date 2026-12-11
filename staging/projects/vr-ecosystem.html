@@ -13,6 +13,15 @@
     @media (max-width: 560px) {
       .nav-id span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     }
+    /* alignment pass: in a row of plates, a drawing takes its neighbour's frame (contained, never cropped), so frames and captions line up */
+    @media (min-width: 861px) {
+      .plate img.match { aspect-ratio: var(--r); object-fit: contain; background: #fff; background-clip: content-box; }
+      /* its neighbour is padded too: the ratio is for the drawing inside the padding */
+      .plate.pad img.match { box-sizing: content-box; width: calc(100% - 2 * var(--s5)); }
+    }
+    /* alignment pass: a note never touches the block above it; the ecosystem sheet sits off its heading */
+    .wrap > .draft-note { margin-top: var(--s6); }
+    .plates-title + .eco { margin-top: var(--s4); }
   </style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
   <meta name="theme-color" content="#f7f7f5">
@@ -64,7 +73,7 @@
         <h2 class="plates-title">3D scanner</h2>
         <div class="plates">
           <figure class="plate pad">
-            <a href="../assets/projects/vr-ecosystem/scanner-unfolding.jpg"><img src="../assets/projects/vr-ecosystem/scanner-unfolding.jpg" width="512" height="224" loading="lazy" alt="Line drawings of the scanner folded, half open and fully open"></a>
+            <a href="../assets/projects/vr-ecosystem/scanner-unfolding.jpg"><img class="match" style="--r: 512 / 281" src="../assets/projects/vr-ecosystem/scanner-unfolding.jpg" width="512" height="224" loading="lazy" alt="Line drawings of the scanner folded, half open and fully open"></a>
             <figcaption><b>Unfolding</b> Opened, each camera and microphone is 12 cm apart, enough parallax for 3D scanning.</figcaption>
           </figure>
           <figure class="plate pad">
@@ -72,7 +81,7 @@
             <figcaption><b>Size</b> Folded, it is smaller than a standard water bottle.</figcaption>
           </figure>
           <figure class="plate pad">
-            <a href="../assets/projects/vr-ecosystem/scanner-parts.jpg"><img src="../assets/projects/vr-ecosystem/scanner-parts.jpg" width="512" height="334" loading="lazy" alt="Labelled drawing: top cap, hinges, sensor vent, slider, magnets, spine, cameras and microphones"></a>
+            <a href="../assets/projects/vr-ecosystem/scanner-parts.jpg"><img class="match" style="--r: 512 / 362" src="../assets/projects/vr-ecosystem/scanner-parts.jpg" width="512" height="334" loading="lazy" alt="Labelled drawing: top cap, hinges, sensor vent, slider, magnets, spine, cameras and microphones"></a>
             <figcaption><b>Sensors</b> Cameras, microphones, and a vent for CO2, SO2, humidity and temperature sensors.</figcaption>
           </figure>
           <figure class="plate pad">
@@ -84,7 +93,7 @@
         <h2 class="plates-title">Haptic gloves</h2>
         <div class="plates">
           <figure class="plate s2 pad">
-            <a href="../assets/projects/vr-ecosystem/glove-concept.jpg"><img src="../assets/projects/vr-ecosystem/glove-concept.jpg" width="512" height="358" loading="lazy" alt="Line drawing of a hand around a dotted virtual object, beside a gloved hand"></a>
+            <a href="../assets/projects/vr-ecosystem/glove-concept.jpg"><img class="match" style="--r: 512 / 503" src="../assets/projects/vr-ecosystem/glove-concept.jpg" width="512" height="358" loading="lazy" alt="Line drawing of a hand around a dotted virtual object, beside a gloved hand"></a>
             <figcaption><b>Concept</b> An object that is felt or held exerts force on the hand.</figcaption>
           </figure>
           <figure class="plate s2 pad">
@@ -92,7 +101,7 @@
             <figcaption><b>Tension ribbon</b> A ribbon pulls on the finger cups to emulate that force.</figcaption>
           </figure>
           <figure class="plate s2 pad">
-            <a href="../assets/projects/vr-ecosystem/glove-render.jpg"><img src="../assets/projects/vr-ecosystem/glove-render.jpg" width="512" height="412" loading="lazy" alt="Render of two gloves with blue ribbons running along each finger"></a>
+            <a href="../assets/projects/vr-ecosystem/glove-render.jpg"><img class="match" style="--r: 512 / 503" src="../assets/projects/vr-ecosystem/glove-render.jpg" width="512" height="412" loading="lazy" alt="Render of two gloves with blue ribbons running along each finger"></a>
             <figcaption><b>Gloves</b> Render.</figcaption>
           </figure>
         </div>
@@ -100,7 +109,7 @@
         <h2 class="plates-title">Headset</h2>
         <div class="plates">
           <figure class="plate pad">
-            <a href="../assets/projects/vr-ecosystem/headset-drawing.jpg"><img src="../assets/projects/vr-ecosystem/headset-drawing.jpg" width="512" height="222" loading="lazy" alt="Labelled drawing of the headset, and top views of its closed and open configurations"></a>
+            <a href="../assets/projects/vr-ecosystem/headset-drawing.jpg"><img class="match" style="--r: 512 / 245" src="../assets/projects/vr-ecosystem/headset-drawing.jpg" width="512" height="222" loading="lazy" alt="Labelled drawing of the headset, and top views of its closed and open configurations"></a>
             <figcaption><b>Drawing</b> Four cameras, an IR dot projector and two microphones. Closed and open configurations.</figcaption>
           </figure>
           <figure class="plate pad">

@@ -23,7 +23,8 @@
       display: grid;
       grid-template-columns: repeat(12, 1fr);
       gap: var(--s5);
-      padding: 0 var(--cell) var(--s8);
+      /* the cards sit on the page edges, like the plates on Home; their words start one cell in */
+      padding: 0 0 var(--s8);
     }
 
     .wcard { grid-column: span 4; }
@@ -34,21 +35,23 @@
     /* studio architecture sits after the computational and product work, on smaller cards */
     .wcard--small { grid-column: span 3; }
     .wcard--small h3 { font-size: 1.05rem; }
-    .wcard--small .card-body { padding: var(--s3) var(--s4) var(--s4); }
+    .wcard--small .card-body { padding: var(--s3) var(--cell) var(--s4); }
     .wcard .media.fit { background: var(--surface); }
     .wcard .media.fit img { object-fit: contain; padding: var(--s4); }
     .wcard .media.sheet-ground { background: #e7e5df; }
     .wcard .media.top img { object-position: top; }
     .wcard .media.left img { object-position: left center; }
     .wcard .media--ink { background: var(--ink); }
-    .wcard .card-body { padding: var(--s4) var(--s5) var(--s5); }
+    .wcard .card-body { padding: var(--s4) var(--cell) var(--s5); }
     .wcard h3 { font-size: 1.2rem; }
     .wcard[hidden] { display: none; }
 
     /* planned work: rows under the index, counted apart from the pages that exist */
     .soon-head { position: relative; z-index: 1; padding: 0 var(--cell); font-size: var(--t-meta); font-weight: 600; color: var(--ink-2); }
     .soon { position: relative; z-index: 1; margin: var(--s3) var(--cell) var(--s8); padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
-    .soon li { display: grid; grid-template-columns: 1.3fr 2fr 1.2fr auto; gap: var(--s5); align-items: baseline; padding-block: var(--s3); border-bottom: 1px solid var(--line); }
+    /* one column of four each, so no guide line runs through a word (--guide-gap) */
+    .soon li { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s1) var(--guide-gap); align-items: baseline; padding-block: var(--s3); border-bottom: 1px solid var(--line); }
+    .soon em { justify-self: end; }
     .soon li[hidden] { display: none; }
     .soon b { font-weight: 600; }
     .soon span { color: var(--ink-2); }
@@ -84,14 +87,15 @@
 
     /* phone: two compact columns, picture and name only, so the whole index is a short scroll */
     @media (max-width: 560px) {
-      .index { gap: var(--s3); padding-inline: 0; }
-      .wcard .card-body { padding: var(--s3); }
-      .soon-head { padding-inline: 0; }
-      .soon { margin-inline: 0; }
+      .index { gap: var(--s3); }
+      .wcard .card-body { padding: var(--s3) var(--cell); }
+      /* four pills as two even rows, not three and one */
+      .filter { display: grid; grid-template-columns: 1fr 1fr; }
+      .filter .btn { justify-content: center; }
       .soon li { grid-template-columns: 1fr auto; gap: var(--s1) var(--s4); }
       .soon span, .soon i { grid-column: 1; }
       .soon em { grid-column: 2; grid-row: 1; }
-      .wcard > .tag { top: 6px; right: 6px; padding: 1px 7px; font-size: 0.65rem; border-width: 1px; }
+      .wcard > .tag { top: 6px; right: 6px; padding: 1px 7px; font-size: 0.75rem; border-width: 1px; }
       .wcard h3 { font-size: 0.95rem; line-height: 1.25; }
       .wcard .card-body p:last-child { display: none; }
       .wcard .card-meta { font-size: 0.75rem; margin-bottom: var(--s1, 4px); }

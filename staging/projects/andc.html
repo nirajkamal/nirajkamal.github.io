@@ -16,6 +16,8 @@
     @media (max-width: 560px) {
       .nav-id span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     }
+    /* alignment pass: in a row of plates, a drawing takes its neighbour's frame (contained, never cropped), so frames and captions line up */
+    @media (min-width: 861px) { .plate img.match { aspect-ratio: var(--r); object-fit: contain; background: #fff; background-clip: content-box; } }
   </style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
   <meta name="theme-color" content="#f7f7f5">
@@ -72,7 +74,7 @@
             <figcaption><b>Overview</b> Red brick paving down the middle, grass along the edges.</figcaption>
           </figure>
           <figure class="plate pad">
-            <a href="../assets/projects/andc/site-plan.png"><img src="../assets/projects/andc/site-plan.png" width="1800" height="1195" loading="lazy" alt="Line plan of a straight path with steps at one end, a few buildings beside it and curved roads at both ends"></a>
+            <a href="../assets/projects/andc/site-plan.png"><img class="match" style="--r: 1800 / 1012" src="../assets/projects/andc/site-plan.png" width="1800" height="1195" loading="lazy" alt="Line plan of a straight path with steps at one end, a few buildings beside it and curved roads at both ends"></a>
             <figcaption><b>Plan</b> The path, the steps at its head and the buildings beside it.</figcaption>
           </figure>
           <figure class="plate">
@@ -96,7 +98,7 @@
         <h2 class="plates-title">The sheet and the film</h2>
         <div class="plates">
           <figure class="plate pad">
-            <a href="../assets/projects/andc/draft-sheet.png"><img src="../assets/projects/andc/draft-sheet.png" width="1800" height="1272" loading="lazy" alt="Working sheet: a line drawing of the tree-lined path with text boxes titled Site introduction, Experience, Street lights and Narrating the history"></a>
+            <a href="../assets/projects/andc/draft-sheet.png"><img class="match" style="--r: 1800 / 1256" src="../assets/projects/andc/draft-sheet.png" width="1800" height="1272" loading="lazy" alt="Working sheet: a line drawing of the tree-lined path with text boxes titled Site introduction, Experience, Street lights and Narrating the history"></a>
             <figcaption><b>Working sheet</b> The path as a line drawing, with its notes.</figcaption>
           </figure>
           <figure class="plate">

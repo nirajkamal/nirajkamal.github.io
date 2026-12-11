@@ -34,6 +34,7 @@
     .turn { display: none; position: absolute; right: var(--s3); top: var(--s3); align-items: center; gap: var(--s3); font-family: var(--mono); font-size: var(--t-small); color: var(--f-muted); }
     .stage.is-3d .turn { display: flex; }
     .turn button { min-height: 32px; padding: 0 var(--s3); border: 0; border-radius: 999px; background: var(--f-pill); color: var(--f-ink); font: inherit; cursor: pointer; }
+    @media (pointer: coarse) { .turn button { min-height: 44px; } } /* a full tap target on touch screens */
     #scene { display: block; width: 100%; height: auto; }
     #scene .ground { fill: var(--f-card); }
     #scene .road { fill: #fff; }
@@ -82,7 +83,7 @@
     .slide a { display: block; }
     .slide img, .slide video { display: block; width: 100%; height: auto; }
     .slide.clip video { aspect-ratio: 16 / 9; object-fit: contain; background: #111; flex: 1; }
-    .slide figcaption { margin-top: auto; padding: var(--s2) var(--s3); border-top: 1px solid var(--line); background: var(--paper); font-size: var(--t-small); line-height: 1.4; color: var(--ink-2); }
+    .slide figcaption { flex: 1 0 auto; padding: var(--s2) var(--s3); border-top: 1px solid var(--line); background: var(--paper); font-size: var(--t-small); line-height: 1.4; color: var(--ink-2); }
     .slide figcaption span { display: block; font-family: var(--mono); color: var(--ink-3); }
     .sec .stage { margin-top: var(--s5); }
     .tree { margin-top: var(--s5); }

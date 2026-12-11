@@ -18,15 +18,16 @@
 
     /* readers: ruled rows */
     .readers { list-style: none; margin: 0; padding: 0 var(--cell); border-top: 1px solid var(--line-strong); }
-    .readers li { display: grid; grid-template-columns: 1fr 2fr auto; gap: var(--s5); padding-block: var(--s3); border-bottom: 1px solid var(--line); font-size: var(--t-meta); }
+    /* reader, need across two columns, source: every gap straddles a guide line (--guide-gap) */
+    .readers li { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s1) var(--guide-gap); padding-block: var(--s3); border-bottom: 1px solid var(--line); font-size: var(--t-meta); }
     .readers b { font-weight: 600; }
-    .readers span { color: var(--ink-2); }
+    .readers span { grid-column: span 2; color: var(--ink-2); }
     .readers i { font-style: normal; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); }
     .insight { margin: var(--s6) var(--cell) 0; max-width: 62ch; font-size: var(--t-lead); line-height: 1.4; }
 
     /* principles: soft cards, bold italic titles, as on the poster */
     .pr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s4); }
-    .pr li { list-style: none; padding: var(--s5); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-card); }
+    .pr li { list-style: none; padding: var(--s5) var(--cell); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-card); }
     .pr ul { margin: 0; padding: 0; }
     .pr h3 { font-size: var(--t-h3); font-style: italic; font-weight: 700; line-height: 1.15; }
     .pr p { margin-top: var(--s3); font-size: var(--t-meta); color: var(--ink-2); }
@@ -42,7 +43,7 @@
     .cnote { margin: var(--s4) var(--cell) 0; max-width: 70ch; font-size: var(--t-meta); color: var(--ink-2); }
 
     /* material drawing */
-    .mat-fig { margin: 0; padding: var(--s5); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-card); }
+    .mat-fig { margin: 0; padding: var(--s5) var(--cell); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-card); }
     .mat-fig { overflow-x: auto; }
     .mat-fig svg { width: 100%; min-width: 640px; height: auto; }
     .mat-fig .g { stroke: rgba(23,23,23,.08); stroke-width: 1; }
@@ -63,7 +64,7 @@
 
     /* type */
     .type { display: grid; grid-template-columns: 2fr 1fr; gap: var(--s4); }
-    .type > div { padding: var(--s5); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-card); }
+    .type > div { padding: var(--s5) var(--cell); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-card); }
     .t-disp { font-size: var(--t-display); font-weight: 650; line-height: .98; letter-spacing: -0.035em; font-variation-settings: 'wdth' 112; }
     .t-sect { margin-top: var(--s5); font-size: var(--t-h2); font-weight: 620; letter-spacing: -0.02em; }
     .t-body { margin-top: var(--s3); max-width: 56ch; }
@@ -75,7 +76,7 @@
     .mk-i { fill: currentColor; }
     .mk-a { fill: var(--accent); }
     .marks { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: var(--s4); align-items: start; }
-    .marks > figure { margin: 0; padding: var(--s5); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-card); display: flex; flex-direction: column; }
+    .marks > figure { margin: 0; padding: var(--s5) var(--cell); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-card); display: flex; flex-direction: column; }
     .marks figcaption { margin-top: auto; padding-top: var(--s4); font-size: var(--t-meta); color: var(--ink-2); }
     .marks figcaption b { display: block; color: var(--ink); }
     .mk-big { width: 100%; max-width: 200px; height: auto; margin: var(--s3) auto 0; }
@@ -95,7 +96,8 @@
     .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
     .app { margin: 0; }
     .app.wide { grid-column: 1 / -1; }
-    .app figcaption { margin-top: var(--s3); font-size: var(--t-meta); color: var(--ink-2); max-width: 60ch; }
+    /* the caption under a mock-up starts one cell in, like the words under a tile on Home, clear of the guide */
+    .app figcaption { margin-top: var(--s3); padding-inline: var(--cell); font-size: var(--t-meta); color: var(--ink-2); max-width: 60ch; }
     .app figcaption b { color: var(--ink); }
     .app figcaption .cap-credit { font-size: 0.72rem; }
     .mock { container-type: inline-size; position: relative; overflow: hidden; background: #f7f7f5; border: 1px solid var(--edge); border-radius: var(--r-media); }
@@ -155,9 +157,10 @@
     .sig span { color: #4c4c49; }
 
     .spec { margin: var(--s6) var(--cell) 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
-    .spec li { display: grid; grid-template-columns: 1fr 3fr; gap: var(--s5); padding-block: var(--s3); border-bottom: 1px solid var(--line); font-size: var(--t-meta); }
+    .spec li { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s1) var(--guide-gap); padding-block: var(--s3); border-bottom: 1px solid var(--line); font-size: var(--t-meta); }
     .spec b { font-weight: 600; }
-    .spec span { color: var(--ink-2); }
+    .spec span { grid-column: span 3; color: var(--ink-2); }
+    .spec { --merge-span: 3; }
 
     @media (max-width: 1100px) {
       .pr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -166,9 +169,10 @@
       .marks > figure:last-child { grid-column: 1 / -1; }
     }
     @media (max-width: 860px) {
-      .bsec h2, .bsec .sub, .readers, .insight, .cnote, .print, .spec { padding-inline: 0; margin-inline: 0; }
-      .print { padding: var(--s4); }
+      /* words keep their one-cell inset on a phone, like the header; the sand panel is a card and goes to the edge */
+      .print { margin-inline: 0; padding: var(--s4); }
       .readers li, .spec li { grid-template-columns: 1fr; gap: var(--s1); }
+      .readers span, .spec span { grid-column: auto; }
       .type, .apps, .finish { grid-template-columns: 1fr; }
       .marks { grid-template-columns: 1fr; }
       .pair { grid-template-columns: 1fr; }
@@ -219,7 +223,7 @@
         <h2 id="who-h">Who looks, and what they need first</h2>
         <p class="sub">Read from your own order of introduction and your requests. Nobody was asked, so treat the readers as assumptions.</p>
         <div class="body">
-          <ul class="readers"><li><b>Research lab or hiring engineer</b><span>That he is a software engineer first, one strong piece of technical work, the paper and code links.</span><i></i></li><li><b>Collaborator in computational geometry</b><span>Title, authors, abstract, a figure, a citation to paste.</span><i></i></li><li><b>Architecture or design reader</b><span>Drawings and built work shown large, with credit for the team.</span><i></i></li><li><b>Someone reading a post</b><span>A figure in the first screen and few words.</span><i></i></li></ul>
+          <ul class="readers merged-rows"><li><b>Research lab or hiring engineer</b><span>That he is a software engineer first, one strong piece of technical work, the paper and code links.</span><i></i></li><li><b>Collaborator in computational geometry</b><span>Title, authors, abstract, a figure, a citation to paste.</span><i></i></li><li><b>Architecture or design reader</b><span>Drawings and built work shown large, with credit for the team.</span><i></i></li><li><b>Someone reading a post</b><span>A figure in the first screen and few words.</span><i></i></li></ul>
           <p class="insight">All three fields meet in one habit: you think with models you can fold, cut and move. So the brand is the material of that habit, card on a cutting mat, with one part that moves.</p>
         </div>
       </div>
@@ -496,7 +500,7 @@
           </figure>
         </div>
 
-        <ul class="spec">
+        <ul class="spec merged-rows">
           <li><b>Website</b><span>Mat paper with the grid; cards with a hairline edge and 6 px corners; one solid button per view; figures in the poster's composition. Rules in the design system.</span></li>
           <li><b>Resume PDF</b><span>The mark and name at the top, then ruled rows: role, place, dates at the right. Archivo and Plex Mono, ink only, blue for links. No photo, no skill bars.</span></li>
           <li><b>Paper figures</b><span>Filled pastel shapes, hairline guides, mono labels at the part, number badges, one saturated mark for the point (your figure rules).</span></li>
