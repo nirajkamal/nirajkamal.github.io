@@ -125,7 +125,7 @@ window.SITE_SEARCH = [
 "g": "Work",
 "t": "Kinetic lighting",
 "d": "A kinetic lamp with an umbrella mechanism as its skeleton. Cream yellow LED strips shine through a folded paper cover that wraps the frame from below.",
-"w": "Inside the lamp Frame Cover Lit lamp Fold patterns Nested V folds Three rings Final product Fabrication Film Kinetic lamp, built prototype Make something that has motion January 2017 Group work"
+"w": "Inside the lamp Frame Cover Lit lamp Fold patterns Final product Fabrication Film Kinetic lamp, built prototype Make something that has motion January 2017 Group work"
 },
 {
 "u": "projects/kirigami.html",
