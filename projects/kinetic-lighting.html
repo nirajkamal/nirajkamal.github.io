@@ -18,6 +18,35 @@
     .wrap > .draft-note { margin-top: var(--s6); }
     .plates-title + .pcards { margin-top: var(--s5); }
     .pcards { gap: var(--s5); }
+    .tess-intro { margin-top: var(--s4); max-width: 66ch; }
+    .tess { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; margin: var(--s5) 0 0; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+    .tess-pic { padding: var(--s5); border-right: 1px solid var(--line); }
+    .tess-pic svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+    .tess .mt, .tess .vl { fill: none; stroke-width: 1.6; stroke-linecap: round; }
+    .tess .mt { stroke: #c8402b; } .tess .vl { stroke: #2b62c8; stroke-dasharray: 6 4; }
+    .tess .seam { fill: none; stroke: #8a8a8a; stroke-width: 1; }
+    .tess .rim { fill: none; stroke: var(--ink, #171717); stroke-width: 1.2; stroke-linejoin: round; }
+    .tess-side { display: flex; flex-direction: column; gap: var(--s4); padding: var(--s5); }
+    .tess-pre { display: flex; flex-wrap: wrap; gap: var(--s2); }
+    .pill { min-height: 36px; padding: 0 var(--s4); border: 1px solid var(--line-strong); border-radius: 999px; background: var(--paper); font: inherit; font-size: var(--t-meta); color: var(--ink); cursor: pointer; }
+    .pill[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    @media (pointer: coarse) { .pill { min-height: 44px; } }
+    .tess-sl { display: grid; grid-template-columns: 1fr 6ch; gap: var(--s1) var(--s3); align-items: center; font-size: var(--t-meta); }
+    .tess-sl span { grid-column: 1 / -1; color: var(--ink-2); }
+    .tess-sl input { width: 100%; accent-color: var(--accent); }
+    .tess-sl output { font-family: var(--mono); font-size: var(--t-small); text-align: right; }
+    .tess-read { font-size: var(--t-meta); min-height: 3lh; }
+    .fold-key { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font-size: var(--t-small); color: var(--ink-2); }
+    .fold-key i { display: inline-block; width: 24px; height: 0; vertical-align: middle; margin-right: 6px; border-top: 2px solid #c8402b; }
+    .fold-key .k-vl { border-top: 2px dashed #2b62c8; }
+    .fold-key .k-sm { border-top: 1px solid #8a8a8a; }
+    .fold-key .k-pc { height: 10px; border: 0; background: rgba(168,180,240,.6); }
+    .tess-ph { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: var(--s3); margin-top: auto; }
+    .tess-ph figure { margin: 0; }
+    .tess-ph img { display: block; width: 100%; height: auto; max-height: none; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; }
+    .tess-ph figcaption { margin-top: var(--s1); font-size: var(--t-small); color: var(--ink-2); }
+    .tess-cap { grid-column: 1 / -1; padding: var(--s4) var(--s5); border-top: 1px solid var(--line); font-size: var(--t-meta); color: var(--ink-2); max-width: none; }
+    @media (max-width: 760px) { .tess { grid-template-columns: 1fr; } .tess-pic { border-right: 0; border-bottom: 1px solid var(--line); padding: var(--s4); } .tess-side { padding: var(--s4); } }
   </style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
   <meta name="theme-color" content="#f7f7f5">
@@ -82,6 +111,27 @@
             <figcaption><b class="pcard-n">3</b><h3>Lit lamp</h3><p>The ridges are bright, with shadows between them. The paper gives the lamp its pattern.</p></figcaption>
           </figure>
         </div>
+
+        <h2 class="plates-title" id="patterns">Fold patterns</h2>
+        <p class="tess-intro">Both covers come from one pattern. Each of the eight V-shaped pieces has a spine down its middle, and on either side of it a row of folds leaves the spine at an angle. Two numbers set the pattern: how many folds there are on each side, and their angle from the spine.</p>
+        <figure class="tess">
+          <div class="tess-pic"><svg id="tess" viewBox="-250 -250 500 500" role="img" aria-label="Fold pattern of eight V-shaped pieces; each piece has a spine fold down its middle, and on either side the folds run parallel to the piece edges, so they nest as V shapes pointing to the centre; one piece is shaded"><polygon points="0.0,0.0 -91.8,-221.7 91.8,-221.7" fill="#a8b4f0" fill-opacity=".45"/><path d="M0.0 -37.0L76.5 -221.7" class="mt"/><path d="M0.0 -37.0L-76.5 -221.7" class="mt"/><path d="M0.0 -73.9L61.2 -221.7" class="vl"/><path d="M0.0 -73.9L-61.2 -221.7" class="vl"/><path d="M0.0 -110.9L45.9 -221.7" class="mt"/><path d="M0.0 -110.9L-45.9 -221.7" class="mt"/><path d="M0.0 -147.8L30.6 -221.7" class="vl"/><path d="M0.0 -147.8L-30.6 -221.7" class="vl"/><path d="M0.0 -184.8L15.3 -221.7" class="mt"/><path d="M0.0 -184.8L-15.3 -221.7" class="mt"/><path d="M0.0 0.0L0.0 -37.0" class="vl"/><path d="M0.0 -37.0L0.0 -73.9" class="mt"/><path d="M0.0 -73.9L0.0 -110.9" class="vl"/><path d="M0.0 -110.9L0.0 -147.8" class="mt"/><path d="M0.0 -147.8L0.0 -184.8" class="vl"/><path d="M0.0 -184.8L0.0 -221.7" class="mt"/><path d="M0 0L91.8 -221.7" class="seam"/><path d="M26.1 -26.1L210.9 -102.7" class="mt"/><path d="M26.1 -26.1L102.7 -210.9" class="mt"/><path d="M52.3 -52.3L200.1 -113.5" class="vl"/><path d="M52.3 -52.3L113.5 -200.1" class="vl"/><path d="M78.4 -78.4L189.3 -124.3" class="mt"/><path d="M78.4 -78.4L124.3 -189.3" class="mt"/><path d="M104.5 -104.5L178.4 -135.1" class="vl"/><path d="M104.5 -104.5L135.1 -178.4" class="vl"/><path d="M130.7 -130.7L167.6 -146.0" class="mt"/><path d="M130.7 -130.7L146.0 -167.6" class="mt"/><path d="M0.0 0.0L26.1 -26.1" class="vl"/><path d="M26.1 -26.1L52.3 -52.3" class="mt"/><path d="M52.3 -52.3L78.4 -78.4" class="vl"/><path d="M78.4 -78.4L104.5 -104.5" class="mt"/><path d="M104.5 -104.5L130.7 -130.7" class="vl"/><path d="M130.7 -130.7L156.8 -156.8" class="mt"/><path d="M0 0L221.7 -91.8" class="seam"/><path d="M37.0 0.0L221.7 76.5" class="mt"/><path d="M37.0 0.0L221.7 -76.5" class="mt"/><path d="M73.9 0.0L221.7 61.2" class="vl"/><path d="M73.9 0.0L221.7 -61.2" class="vl"/><path d="M110.9 0.0L221.7 45.9" class="mt"/><path d="M110.9 0.0L221.7 -45.9" class="mt"/><path d="M147.8 0.0L221.7 30.6" class="vl"/><path d="M147.8 0.0L221.7 -30.6" class="vl"/><path d="M184.8 0.0L221.7 15.3" class="mt"/><path d="M184.8 0.0L221.7 -15.3" class="mt"/><path d="M0.0 0.0L37.0 0.0" class="vl"/><path d="M37.0 0.0L73.9 0.0" class="mt"/><path d="M73.9 0.0L110.9 0.0" class="vl"/><path d="M110.9 0.0L147.8 0.0" class="mt"/><path d="M147.8 0.0L184.8 0.0" class="vl"/><path d="M184.8 0.0L221.7 0.0" class="mt"/><path d="M0 0L221.7 91.8" class="seam"/><path d="M26.1 26.1L102.7 210.9" class="mt"/><path d="M26.1 26.1L210.9 102.7" class="mt"/><path d="M52.3 52.3L113.5 200.1" class="vl"/><path d="M52.3 52.3L200.1 113.5" class="vl"/><path d="M78.4 78.4L124.3 189.3" class="mt"/><path d="M78.4 78.4L189.3 124.3" class="mt"/><path d="M104.5 104.5L135.1 178.4" class="vl"/><path d="M104.5 104.5L178.4 135.1" class="vl"/><path d="M130.7 130.7L146.0 167.6" class="mt"/><path d="M130.7 130.7L167.6 146.0" class="mt"/><path d="M0.0 0.0L26.1 26.1" class="vl"/><path d="M26.1 26.1L52.3 52.3" class="mt"/><path d="M52.3 52.3L78.4 78.4" class="vl"/><path d="M78.4 78.4L104.5 104.5" class="mt"/><path d="M104.5 104.5L130.7 130.7" class="vl"/><path d="M130.7 130.7L156.8 156.8" class="mt"/><path d="M0 0L91.8 221.7" class="seam"/><path d="M0.0 37.0L-76.5 221.7" class="mt"/><path d="M0.0 37.0L76.5 221.7" class="mt"/><path d="M0.0 73.9L-61.2 221.7" class="vl"/><path d="M0.0 73.9L61.2 221.7" class="vl"/><path d="M0.0 110.9L-45.9 221.7" class="mt"/><path d="M0.0 110.9L45.9 221.7" class="mt"/><path d="M0.0 147.8L-30.6 221.7" class="vl"/><path d="M0.0 147.8L30.6 221.7" class="vl"/><path d="M0.0 184.8L-15.3 221.7" class="mt"/><path d="M0.0 184.8L15.3 221.7" class="mt"/><path d="M0.0 0.0L0.0 37.0" class="vl"/><path d="M0.0 37.0L0.0 73.9" class="mt"/><path d="M0.0 73.9L0.0 110.9" class="vl"/><path d="M0.0 110.9L0.0 147.8" class="mt"/><path d="M0.0 147.8L0.0 184.8" class="vl"/><path d="M0.0 184.8L0.0 221.7" class="mt"/><path d="M0 0L-91.8 221.7" class="seam"/><path d="M-26.1 26.1L-210.9 102.7" class="mt"/><path d="M-26.1 26.1L-102.7 210.9" class="mt"/><path d="M-52.3 52.3L-200.1 113.5" class="vl"/><path d="M-52.3 52.3L-113.5 200.1" class="vl"/><path d="M-78.4 78.4L-189.3 124.3" class="mt"/><path d="M-78.4 78.4L-124.3 189.3" class="mt"/><path d="M-104.5 104.5L-178.4 135.1" class="vl"/><path d="M-104.5 104.5L-135.1 178.4" class="vl"/><path d="M-130.7 130.7L-167.6 146.0" class="mt"/><path d="M-130.7 130.7L-146.0 167.6" class="mt"/><path d="M-0.0 0.0L-26.1 26.1" class="vl"/><path d="M-26.1 26.1L-52.3 52.3" class="mt"/><path d="M-52.3 52.3L-78.4 78.4" class="vl"/><path d="M-78.4 78.4L-104.5 104.5" class="mt"/><path d="M-104.5 104.5L-130.7 130.7" class="vl"/><path d="M-130.7 130.7L-156.8 156.8" class="mt"/><path d="M0 0L-221.7 91.8" class="seam"/><path d="M-37.0 0.0L-221.7 -76.5" class="mt"/><path d="M-37.0 0.0L-221.7 76.5" class="mt"/><path d="M-73.9 0.0L-221.7 -61.2" class="vl"/><path d="M-73.9 0.0L-221.7 61.2" class="vl"/><path d="M-110.9 0.0L-221.7 -45.9" class="mt"/><path d="M-110.9 0.0L-221.7 45.9" class="mt"/><path d="M-147.8 0.0L-221.7 -30.6" class="vl"/><path d="M-147.8 0.0L-221.7 30.6" class="vl"/><path d="M-184.8 0.0L-221.7 -15.3" class="mt"/><path d="M-184.8 0.0L-221.7 15.3" class="mt"/><path d="M-0.0 0.0L-37.0 0.0" class="vl"/><path d="M-37.0 0.0L-73.9 0.0" class="mt"/><path d="M-73.9 0.0L-110.9 0.0" class="vl"/><path d="M-110.9 0.0L-147.8 0.0" class="mt"/><path d="M-147.8 0.0L-184.8 0.0" class="vl"/><path d="M-184.8 0.0L-221.7 0.0" class="mt"/><path d="M0 0L-221.7 -91.8" class="seam"/><path d="M-26.1 -26.1L-102.7 -210.9" class="mt"/><path d="M-26.1 -26.1L-210.9 -102.7" class="mt"/><path d="M-52.3 -52.3L-113.5 -200.1" class="vl"/><path d="M-52.3 -52.3L-200.1 -113.5" class="vl"/><path d="M-78.4 -78.4L-124.3 -189.3" class="mt"/><path d="M-78.4 -78.4L-189.3 -124.3" class="mt"/><path d="M-104.5 -104.5L-135.1 -178.4" class="vl"/><path d="M-104.5 -104.5L-178.4 -135.1" class="vl"/><path d="M-130.7 -130.7L-146.0 -167.6" class="mt"/><path d="M-130.7 -130.7L-167.6 -146.0" class="mt"/><path d="M0.0 -0.0L-26.1 -26.1" class="vl"/><path d="M-26.1 -26.1L-52.3 -52.3" class="mt"/><path d="M-52.3 -52.3L-78.4 -78.4" class="vl"/><path d="M-78.4 -78.4L-104.5 -104.5" class="mt"/><path d="M-104.5 -104.5L-130.7 -130.7" class="vl"/><path d="M-130.7 -130.7L-156.8 -156.8" class="mt"/><path d="M0 0L-91.8 -221.7" class="seam"/><polygon points="91.8,-221.7 221.7,-91.8 221.7,91.8 91.8,221.7 -91.8,221.7 -221.7,91.8 -221.7,-91.8 -91.8,-221.7" class="rim"/></svg></div>
+          <div class="tess-side">
+            <div class="tess-pre" role="group" aria-label="Variants">
+              <button type="button" class="pill" data-n="5" data-a="22.5" aria-pressed="true">Variant A</button>
+              <button type="button" class="pill" data-n="3" data-a="60" aria-pressed="false">Variant B</button>
+            </div>
+            <label class="tess-sl"><span>Folds on each side</span><input type="range" id="tess-n" min="1" max="10" step="1" value="5"><output id="tess-no">5</output></label>
+            <label class="tess-sl"><span>Angle from the spine</span><input type="range" id="tess-a" min="22.5" max="135" step="0.5" value="22.5"><output id="tess-ao">22.5&deg;</output></label>
+            <p class="tess-read" id="tess-read" aria-live="polite">At 22.5&deg; the folds run parallel to the edges of the piece and nest as V shapes, as in Variant A.</p>
+            <p class="fold-key"><span><i></i>ridge (mountain fold)</span> <span><i class="k-vl"></i>groove (valley fold)</span> <span><i class="k-sm"></i>joint between pieces</span> <span><i class="k-pc"></i>one piece</span></p>
+            <div class="tess-ph">
+              <figure><img src="../assets/projects/kinetic-lighting/lamp-daylight.jpg" width="1800" height="1013" loading="lazy" alt="The cover in daylight, its folds nested as V shapes"><figcaption>A, in daylight</figcaption></figure>
+              <figure><img src="../assets/projects/kinetic-lighting/lead-lamp-lit.jpg" width="1800" height="1177" loading="lazy" alt="The lit cover, its folds reading as nested eight-pointed stars"><figcaption>B, lit</figcaption></figure>
+            </div>
+          </div>
+          <figcaption class="tess-cap">Redrawn from the photographs of the lamp and my description of the folds. At 22.5&deg; the folds are parallel to the edges of the piece and stay inside it, which gives Variant A. Steeper folds reach the joints and meet the folds of the next piece, so they close into the zigzag rings of Variant B. The drawing is in proportion only.</figcaption>
+        </figure>
 
         <h2 class="plates-title">Final product</h2>
         <div class="plates">
@@ -166,5 +216,65 @@
   </footer>
 </div>
 <script src="../assets/search.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  // one parametric fold pattern: eight pieces, a spine down each, N folds per side leaving the spine at angle th
+  var svg = document.getElementById('tess'); if (!svg) return;
+  var NS = 'http://www.w3.org/2000/svg', R = 240, A = Math.PI / 8, XR = R * Math.cos(A), TH0 = -Math.PI / 2;
+  var n = document.getElementById('tess-n'), a = document.getElementById('tess-a'), no = document.getElementById('tess-no'), ao = document.getElementById('tess-ao'), rd = document.getElementById('tess-read');
+  var pre = [].slice.call(document.querySelectorAll('.tess-pre .pill'));
+  function rot(p, t) { var c = Math.cos(t), s = Math.sin(t); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; }
+  function f(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
+  function el(t, at) { var e = document.createElementNS(NS, t); for (var k in at) e.setAttribute(k, at[k]); return e; }
+  function seg(g, p, q, cls) { g.appendChild(el('path', { d: 'M' + f(p) + 'L' + f(q), 'class': cls })); }
+  function draw(N, deg) {
+    var th = deg * Math.PI / 180, g = document.createDocumentFragment(), k, m, i;
+    g.appendChild(el('polygon', { points: [[0, 0], [XR, -R * Math.sin(A)], [XR, R * Math.sin(A)]].map(function (p) { return rot(p, TH0).map(function (v) { return v.toFixed(1); }).join(','); }).join(' '), fill: '#a8b4f0', 'fill-opacity': 0.45 }));
+    var ax = [0], hits = [], kinds = [];
+    for (i = 1; i <= N; i++) ax.push(XR * i / (N + 1));
+    for (k = 0; k < 8; k++) {
+      var t0 = TH0 + k * Math.PI / 4;
+      for (i = 1; i <= N; i++) {
+        var x = ax[i], kind = i % 2 ? 'mt' : 'vl';
+        var ts = th > A + 1e-4 ? x * Math.sin(A) / Math.sin(th - A) : Infinity;
+        var tr = Math.cos(th) > 1e-6 ? (XR - x) / Math.cos(th) : Infinity;
+        var t = Math.min(ts, tr), onSeam = ts <= tr;
+        [1, -1].forEach(function (sg) { seg(g, rot([x, 0], t0), rot([x + t * Math.cos(th), sg * t * Math.sin(th)], t0), kind); });
+        if (k === 0) { hits[i] = onSeam ? Math.hypot(x + t * Math.cos(th), t * Math.sin(th)) : null; kinds[i] = kind; }
+      }
+      ax.push(XR);
+      for (m = 0; m < ax.length - 1; m++) seg(g, rot([ax[m], 0], t0), rot([ax[m + 1], 0], t0), m === 0 ? 'vl' : (m % 2 ? 'mt' : 'vl'));
+      ax.pop();
+      // the joint: a fold wherever folds of two pieces meet on it, a plain joint beyond
+      var sa = t0 + A, r0 = 0, last = 'vl', any = false;
+      for (i = 1; i <= N; i++) if (hits[i] != null) {
+        seg(g, rot([r0, 0], sa), rot([hits[i], 0], sa), any ? last : (kinds[i] === 'mt' ? 'vl' : 'mt'));
+        r0 = hits[i]; last = kinds[i]; any = true;
+      }
+      seg(g, rot([r0, 0], sa), rot([R, 0], sa), any ? last : 'seam');
+    }
+    var rim = [];
+    for (k = 0; k < 8; k++) rim.push(rot([R, 0], TH0 + A + k * Math.PI / 4).map(function (v) { return v.toFixed(1); }).join(','));
+    g.appendChild(el('polygon', { points: rim.join(' '), 'class': 'rim' }));
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.appendChild(g);
+    var par = Math.abs(deg - 22.5) < 0.01;
+    rd.textContent = par ? 'At 22.5\u00b0 the folds run parallel to the edges of the piece and nest as V shapes, as in Variant A.'
+      : deg < 90 ? 'At ' + deg + '\u00b0 the folds are steeper than the edges, so they reach the joints and meet the folds of the next piece in zigzag rings, as in Variant B.'
+      : 'At ' + deg + '\u00b0 the folds lean back toward the centre, and the rings point the other way.';
+    svg.setAttribute('aria-label', 'Fold pattern of eight pieces with ' + N + ' folds on each side of the spine at ' + deg + ' degrees. ' + rd.textContent);
+  }
+  function go() {
+    var N = Number(n.value), d = Number(a.value);
+    no.textContent = N; ao.textContent = d + '\u00b0';
+    pre.forEach(function (b) { b.setAttribute('aria-pressed', String(Number(b.dataset.n) === N && Number(b.dataset.a) === d)); });
+    draw(N, d);
+  }
+  n.addEventListener('input', go); a.addEventListener('input', go);
+  pre.forEach(function (b) { b.addEventListener('click', function () { n.value = b.dataset.n; a.value = b.dataset.a; go(); }); });
+  go();
+})();
+</script>
 </body>
 </html>
