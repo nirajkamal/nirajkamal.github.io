@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brand · Niraj Kamal Karunanidhi</title>
+  <meta name="description" content="The brand behind the site: who it is for, five principles, colour, material and finish, type, the mark, and how it carries to a business card, slides, a poster and an avatar.">
+  <link rel="stylesheet" href="assets/system.css">
+  <style>
+    .page-head { padding-block: var(--s8) var(--s7); }
+    .page-head .lead { margin-top: var(--s5); max-width: 52ch; }
+    .page-head .note { margin-top: var(--s4); max-width: 60ch; font-size: var(--t-meta); color: var(--ink-2); }
+    .bsec { position: relative; z-index: 1; padding-block: var(--s8) 0; }
+    .bsec h2 { padding-inline: var(--cell); font-size: var(--t-section); line-height: 1.05; letter-spacing: -0.03em; }
+    .bsec .sub { padding-inline: var(--cell); margin-top: var(--s4); max-width: 60ch; color: var(--ink-2); }
+    .bsec .body { margin-top: var(--s6); }
+
+    /* readers: ruled rows */
+    .readers { list-style: none; margin: 0; padding: 0 var(--cell); border-top: 1px solid var(--line-strong); }
+    .readers li { display: grid; grid-template-columns: 1fr 2fr auto; gap: var(--s5); padding-block: var(--s3); border-bottom: 1px solid var(--line); font-size: var(--t-meta); }
+    .readers b { font-weight: 600; }
+    .readers span { color: var(--ink-2); }
+    .readers i { font-style: normal; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); }
+    .insight { margin: var(--s6) var(--cell) 0; max-width: 62ch; font-size: var(--t-lead); line-height: 1.4; }
+
+    /* principles: soft cards, bold italic titles, as on the poster */
+    .pr { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s4); }
+    .pr li { list-style: none; padding: var(--s5); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-card); }
+    .pr ul { margin: 0; padding: 0; }
+    .pr h3 { font-size: var(--t-h3); font-style: italic; font-weight: 700; line-height: 1.15; }
+    .pr p { margin-top: var(--s3); font-size: var(--t-meta); color: var(--ink-2); }
+    .pr li:nth-child(2) h3 { color: var(--accent); }
+
+    /* colour */
+    .sws { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); margin: 0; padding: 0; list-style: none; }
+    .sws.five { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: var(--s4); }
+    .sw { display: grid; gap: 2px; padding: var(--s3); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-card); font-size: var(--t-meta); }
+    .sw-chip { display: block; aspect-ratio: 5 / 2; margin-bottom: var(--s3); border-radius: var(--r-media); border: 1px solid var(--edge); }
+    .sw .mono { font-size: 0.78rem; color: var(--ink-3); }
+    .sw-role { color: var(--ink-2); font-size: var(--t-small); }
+    .cnote { margin: var(--s4) var(--cell) 0; max-width: 70ch; font-size: var(--t-meta); color: var(--ink-2); }
+
+    /* material drawing */
+    .mat-fig { margin: 0; padding: var(--s5); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-card); }
+    .mat-fig { overflow-x: auto; }
+    .mat-fig svg { width: 100%; min-width: 640px; height: auto; }
+    .mat-fig .g { stroke: rgba(23,23,23,.08); stroke-width: 1; }
+    .mat-fig .gm { stroke: rgba(23,23,23,.2); stroke-width: 1; }
+    .mat-fig .card { fill: #fcfcfb; stroke: #dcdcd8; stroke-width: 1.5; }
+    .mat-fig .pic { fill: #e6e6e2; }
+    .mat-fig .ldr { stroke: #666; stroke-width: .8; fill: none; }
+    .mat-fig .dot { fill: #171717; }
+    .mat-fig text { font-family: var(--mono); font-size: 13px; fill: #4c4c49; }
+    .mat-fig text b, .mat-fig .t-ink { fill: #171717; }
+    .finish { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); margin-top: var(--s4); }
+    .finish div { padding: var(--s4); border-top: 1px solid var(--line-strong); font-size: var(--t-meta); color: var(--ink-2); }
+    .finish b { display: block; color: var(--ink); font-weight: 600; margin-bottom: var(--s1); }
+    .print { margin: var(--s5) var(--cell) 0; padding: var(--s5); background: var(--p-sand); border-radius: var(--r-card); font-size: var(--t-meta); }
+    .print h3 { font-size: var(--t-h3); font-style: italic; font-weight: 700; }
+    .print ul { margin: var(--s3) 0 0; padding-left: 1.1em; }
+    .print li + li { margin-top: var(--s1); }
+
+    /* type */
+    .type { display: grid; grid-template-columns: 2fr 1fr; gap: var(--s4); }
+    .type > div { padding: var(--s5); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-card); }
+    .t-disp { font-size: var(--t-display); font-weight: 650; line-height: .98; letter-spacing: -0.035em; font-variation-settings: 'wdth' 112; }
+    .t-sect { margin-top: var(--s5); font-size: var(--t-h2); font-weight: 620; letter-spacing: -0.02em; }
+    .t-body { margin-top: var(--s3); max-width: 56ch; }
+    .t-it { margin-top: var(--s5); font-size: var(--t-h3); font-style: italic; font-weight: 700; }
+    .t-mono { font-family: var(--mono); font-size: var(--t-small); color: var(--ink-2); line-height: 1.7; }
+    .t-meta { margin-top: var(--s3); font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); }
+
+    /* mark */
+    .mk-i { fill: currentColor; }
+    .mk-a { fill: var(--accent); }
+    .marks { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: var(--s4); align-items: start; }
+    .marks > figure { margin: 0; padding: var(--s5); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-card); display: flex; flex-direction: column; }
+    .marks figcaption { margin-top: auto; padding-top: var(--s4); font-size: var(--t-meta); color: var(--ink-2); }
+    .marks figcaption b { display: block; color: var(--ink); }
+    .mk-big { width: 100%; max-width: 200px; height: auto; margin: var(--s3) auto 0; }
+    .mk-old { fill: none; }
+    .sizes { display: flex; align-items: end; gap: var(--s5); flex-wrap: wrap; margin-top: var(--s3); }
+    .sizes svg { color: var(--ink); }
+    .sizes span { display: grid; justify-items: center; gap: var(--s2); font-family: var(--mono); font-size: 0.72rem; color: var(--ink-3); }
+    .on-ink { display: flex; align-items: center; gap: var(--s4); margin-top: var(--s5); padding: var(--s4); background: var(--ink); color: var(--paper); border-radius: var(--r-media); }
+    .on-ink .mk-i { fill: var(--paper); }
+    .on-ink b { font-weight: 600; }
+    .cons { width: 100%; height: auto; }
+    .cons .sqf { fill: #e8e8e4; } .cons .sqb { fill: rgba(43,98,200,.25); }
+    .cons .hl { stroke: #666; stroke-width: .12; fill: none; } .cons .hd { fill: #171717; }
+    .cons text { font-family: var(--mono); font-size: .72px; fill: #4c4c49; }
+
+    /* applications: mock-ups scale with their own width */
+    .apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
+    .app { margin: 0; }
+    .app.wide { grid-column: 1 / -1; }
+    .app figcaption { margin-top: var(--s3); font-size: var(--t-meta); color: var(--ink-2); max-width: 60ch; }
+    .app figcaption b { color: var(--ink); }
+    .app figcaption .cap-credit { font-size: 0.72rem; }
+    .mock { container-type: inline-size; position: relative; overflow: hidden; background: #f7f7f5; border: 1px solid var(--edge); border-radius: var(--r-media); }
+    .mat-bg { background-image: linear-gradient(to right, rgba(23,23,23,.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(23,23,23,.06) 1px, transparent 1px); background-size: 16px 16px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+
+    .bc { aspect-ratio: 85 / 55; }
+    .bc-front { padding: 6% 6.5%; display: flex; flex-direction: column; }
+    .bc-front .mk { width: 8cqw; height: 8cqw; }
+    .bc-front .nm { margin-top: auto; font-size: 5.4cqw; font-weight: 640; letter-spacing: -0.02em; line-height: 1.05; font-variation-settings: 'wdth' 108; }
+    .bc-front .ln { margin-top: 1.4cqw; font-size: 3.1cqw; color: #4c4c49; line-height: 1.3; }
+    .bc-front .ad { margin-top: 3cqw; display: grid; gap: .3cqw; font-family: var(--mono); font-size: 2.6cqw; color: #171717; }
+    .bc-front .ad .blank { color: #c8402b; }
+    .bc-back { display: grid; place-items: center; }
+    .bc-back svg { width: 78%; height: auto; }
+    .sq { fill: #dededa; } .sq-b { fill: #2b62c8; }
+
+    .sl { aspect-ratio: 16 / 9; }
+    .sl-title { padding: 6%; display: flex; flex-direction: column; }
+    .sl-title .mk { width: 5cqw; height: 5cqw; }
+    .sl-title h4 { margin-top: auto; max-width: 15em; font-size: 5.2cqw; font-weight: 650; line-height: 1.05; letter-spacing: -0.03em; font-variation-settings: 'wdth' 110; }
+    .sl-title p { margin-top: 2cqw; font-size: 2.1cqw; color: #4c4c49; }
+    .sl-content { padding: 4.5% 5%; display: grid; grid-template-rows: auto 1fr; }
+    .sl-content h4 { font-size: 3.2cqw; font-weight: 640; letter-spacing: -0.02em; }
+    .sl-content .pill { display: inline-block; margin-left: 1.2cqw; padding: .3cqw 1.2cqw; border: .25cqw solid #171717; border-radius: 99px; background: #fff; font-size: 1.5cqw; font-weight: 600; vertical-align: middle; }
+    .sl-content svg { width: 100%; height: 100%; }
+    .sl-content svg .lbl { font-family: var(--mono); font-size: 13px; fill: #4c4c49; }
+    .sl-content svg .ldr { stroke: #666; stroke-width: 1; fill: none; }
+    .sl-content svg .dot { fill: #171717; }
+    .sl-content .say { font-size: 1.9cqw; color: #4c4c49; }
+
+    .po { aspect-ratio: 3 / 2; padding: 2.6%; display: grid; grid-template-columns: 1fr 1.4fr 1fr; grid-template-rows: auto 1fr 1fr .9fr; gap: 1.4%; }
+    .po > * { border-radius: 1.3cqw; background: #fcfcfb; border: 1px solid #dcdcd8; padding: 1.2cqw 1.4cqw; font-size: 1.5cqw; color: #4c4c49; }
+    .po b { display: block; color: #171717; font-style: italic; font-weight: 700; font-size: 1.9cqw; }
+    .po .tt { grid-column: 1 / 3; background: transparent; border: 0; padding: 0; font-size: 3.4cqw; font-weight: 700; color: #171717; letter-spacing: -0.02em; display: flex; align-items: center; gap: 1.4cqw; }
+    .po .tt .mk { width: 3.2cqw; height: 3.2cqw; }
+    .po .who { background: transparent; border: 0; text-align: right; align-self: center; font-size: 1.4cqw; }
+    .po .lead { grid-column: 2; grid-row: 2 / 4; background: transparent; border: 0; display: grid; place-items: center; }
+    .po .lead svg { width: 100%; height: auto; }
+    .po .meth { grid-column: 1 / -1; background: var(--p-sand); border: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4cqw; align-items: start; }
+    .po .meth b { grid-column: 1 / -1; font-style: normal; }
+    .po .meth span { display: flex; gap: .8cqw; align-items: center; }
+    .po .meth i { display: inline-grid; place-items: center; width: 2.4cqw; height: 2.4cqw; border-radius: .6cqw; background: #5e5e5e; color: #fff; font-style: normal; font-weight: 700; font-size: 1.3cqw; flex: none; }
+
+    .av { display: flex; gap: var(--s4); align-items: center; }
+    .av .mock { width: 160px; aspect-ratio: 1; display: grid; place-items: center; }
+    .av .mock.round { border-radius: 50%; }
+    .av .mk { width: 52%; height: auto; }
+
+    .gh { aspect-ratio: 4 / 1; display: flex; align-items: center; gap: 3%; padding: 0 6%; }
+    .gh .mk { width: 7cqw; height: 7cqw; flex: none; }
+    .gh b { display: block; font-size: 3.4cqw; font-weight: 650; letter-spacing: -0.02em; line-height: 1.1; }
+    .gh span { display: block; margin-top: .6cqw; font-size: 1.8cqw; color: #4c4c49; }
+    .gh i { margin-left: auto; font-style: normal; font-family: var(--mono); font-size: 1.5cqw; color: #4c4c49; }
+
+    .sig { padding: var(--s5); background: #fff; border: 1px solid var(--edge); border-radius: var(--r-media); font-family: Arial, sans-serif; font-size: 14px; line-height: 1.5; color: #171717; }
+    .sig span { color: #4c4c49; }
+
+    .spec { margin: var(--s6) var(--cell) 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+    .spec li { display: grid; grid-template-columns: 1fr 3fr; gap: var(--s5); padding-block: var(--s3); border-bottom: 1px solid var(--line); font-size: var(--t-meta); }
+    .spec b { font-weight: 600; }
+    .spec span { color: var(--ink-2); }
+
+    @media (max-width: 1100px) {
+      .pr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sws, .sws.five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .marks { grid-template-columns: 1fr 1fr; }
+      .marks > figure:last-child { grid-column: 1 / -1; }
+    }
+    @media (max-width: 860px) {
+      .bsec h2, .bsec .sub, .readers, .insight, .cnote, .print, .spec { padding-inline: 0; margin-inline: 0; }
+      .print { padding: var(--s4); }
+      .readers li, .spec li { grid-template-columns: 1fr; gap: var(--s1); }
+      .type, .apps, .finish { grid-template-columns: 1fr; }
+      .marks { grid-template-columns: 1fr; }
+      .pair { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .pr { grid-template-columns: 1fr; }
+      .av .mock { width: 120px; }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Brand · Niraj Kamal Karunanidhi">
+  <meta property="og:description" content="The brand behind the site: who it is for, five principles, colour, material and finish, type, the mark, and how it carries to a business card, slides, a poster and an avatar.">
+</head>
+<body>
+<div class="page">
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-id" href="index.html" aria-label="Niraj Kamal Karunanidhi, home">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>
+        <span>Niraj Kamal Karunanidhi</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="work.html">Work</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="row page-head">
+        <div class="c3">
+          <h1>Brand</h1>
+          <p class="lead">People should leave knowing that Niraj is a software engineer in robotics, computer vision and machine learning research, who also researches computational geometry and trained as an architect, and that he explains things by building and drawing them.</p>
+          <p class="note">The idea: card models on a gridded cutting mat. This page shows the brand and how it carries beyond the site. The code side is the <a href="system.html">design system</a>; the reasoning is in <span class="mono">BRAND.md</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="bsec" aria-labelledby="who-h">
+      <div class="wrap">
+        <h2 id="who-h">Who looks, and what they need first</h2>
+        <p class="sub">Read from your own order of introduction and your requests. Nobody was asked, so treat the readers as assumptions.</p>
+        <div class="body">
+          <ul class="readers"><li><b>Research lab or hiring engineer</b><span>That he is a software engineer first, one strong piece of technical work, the paper and code links.</span><i></i></li><li><b>Collaborator in computational geometry</b><span>Title, authors, abstract, a figure, a citation to paste.</span><i></i></li><li><b>Architecture or design reader</b><span>Drawings and built work shown large, with credit for the team.</span><i></i></li><li><b>Someone reading a post</b><span>A figure in the first screen and few words.</span><i></i></li></ul>
+          <p class="insight">All three fields meet in one habit: you think with models you can fold, cut and move. So the brand is the material of that habit, card on a cutting mat, with one part that moves.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bsec" aria-labelledby="pr-h">
+      <div class="wrap">
+        <h2 id="pr-h">Five principles</h2>
+        <div class="body pr"><ul style="display:contents"><li><h3>The work is the picture</h3><p>The object leads, large and uncaged. Labels sit at the part they name. Words come after the figure.</p></li><li><h3>One moving part gets the colour</h3><p>Servo blue marks what moves, what you can press and where you are. The rest is paper grey and ink.</p></li><li><h3>Card, not chrome</h3><p>Surfaces are cut card on a gridded mat: matte, soft corners, a hairline edge. No shadows, no gradients.</p></li><li><h3>Pills name things</h3><p>A white pill with an ink outline names a kind or a group. A number badge appears only when order matters.</p></li><li><h3>Plain, short words</h3><p>Sentence case. No labels above headings, no slogans, nothing that is not true.</p></li></ul></div>
+      </div>
+    </section>
+
+    <section class="bsec" aria-labelledby="col-h">
+      <div class="wrap">
+        <h2 id="col-h">Colour</h2>
+        <p class="sub">Paper and ink carry almost everything. Servo blue is the one accent. The pastels only tell groups apart inside figures.</p>
+        <div class="body">
+          <ul class="sws"><li class="sw"><span class="sw-chip" style="background:#f7f7f5"></span><b>Mat paper</b><span class="mono">#f7f7f5</span><span class="sw-role">Page ground, the cutting mat</span></li><li class="sw"><span class="sw-chip" style="background:#fcfcfb"></span><b>Card</b><span class="mono">#fcfcfb</span><span class="sw-role">Every surface on the mat</span></li><li class="sw"><span class="sw-chip" style="background:#dcdcd8"></span><b>Cut edge</b><span class="mono">#dcdcd8</span><span class="sw-role">The hairline edge of a card</span></li><li class="sw"><span class="sw-chip" style="background:#171717"></span><b>Ink</b><span class="mono">#171717</span><span class="sw-role">Text, pill outlines</span></li><li class="sw"><span class="sw-chip" style="background:#4c4c49"></span><b>Ink 2</b><span class="mono">#4c4c49</span><span class="sw-role">Secondary text</span></li><li class="sw"><span class="sw-chip" style="background:#696965"></span><b>Ink 3</b><span class="mono">#696965</span><span class="sw-role">Captions and credits</span></li><li class="sw"><span class="sw-chip" style="background:#2b62c8"></span><b>Servo blue</b><span class="mono">#2b62c8</span><span class="sw-role">The one accent: what moves, what you press</span></li><li class="sw"><span class="sw-chip" style="background:#5e5e5e"></span><b>Badge grey</b><span class="mono">#5e5e5e</span><span class="sw-role">Number badges</span></li></ul>
+          <ul class="sws five"><li class="sw"><span class="sw-chip" style="background:#fca8a8"></span><b>Pink</b><span class="mono">#fca8a8</span><span class="sw-role">Group A</span></li><li class="sw"><span class="sw-chip" style="background:#a8b4f0"></span><b>Periwinkle</b><span class="mono">#a8b4f0</span><span class="sw-role">Group B, text selection</span></li><li class="sw"><span class="sw-chip" style="background:#f0e4b4"></span><b>Sand</b><span class="mono">#f0e4b4</span><span class="sw-role">Group C, the method panel</span></li><li class="sw"><span class="sw-chip" style="background:#c0f0a8"></span><b>Green</b><span class="mono">#c0f0a8</span><span class="sw-role">Group D</span></li><li class="sw"><span class="sw-chip" style="background:#c8402b"></span><b>Mountain red</b><span class="mono">#c8402b</span><span class="sw-role">Crease patterns and draft notes only</span></li></ul>
+          <p class="cnote">Contrast on mat paper: ink 16.7:1, ink 3 5.1:1, servo blue 5.3:1, mountain red 4.6:1. Ink on pink 9.7:1, on periwinkle 8.9:1.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bsec" aria-labelledby="mat-h">
+      <div class="wrap">
+        <h2 id="mat-h">Material and finish</h2>
+        <p class="sub">Cut card on a gridded cutting mat. Matte, a hairline edge, soft corners, no shadow.</p>
+        <div class="body">
+          <figure class="mat-fig"><svg viewBox="0 0 960 380" role="img" aria-label="A drawing of the material: a sheet with a faint square grid and stronger lines every ten squares, and one card on it with a hairline edge, rounded corners, a rounded picture and a pill. Labels point at each part."><rect width="960" height="380" fill="#f7f7f5"/><path class="g" d="M0 0V380"/><path class="g" d="M24 0V380"/><path class="g" d="M48 0V380"/><path class="g" d="M72 0V380"/><path class="g" d="M96 0V380"/><path class="g" d="M120 0V380"/><path class="g" d="M144 0V380"/><path class="g" d="M168 0V380"/><path class="g" d="M192 0V380"/><path class="g" d="M216 0V380"/><path class="gm" d="M240 0V380"/><path class="g" d="M264 0V380"/><path class="g" d="M288 0V380"/><path class="g" d="M312 0V380"/><path class="g" d="M336 0V380"/><path class="g" d="M360 0V380"/><path class="g" d="M384 0V380"/><path class="g" d="M408 0V380"/><path class="g" d="M432 0V380"/><path class="g" d="M456 0V380"/><path class="gm" d="M480 0V380"/><path class="g" d="M504 0V380"/><path class="g" d="M528 0V380"/><path class="g" d="M552 0V380"/><path class="g" d="M576 0V380"/><path class="g" d="M600 0V380"/><path class="g" d="M624 0V380"/><path class="g" d="M648 0V380"/><path class="g" d="M672 0V380"/><path class="g" d="M696 0V380"/><path class="gm" d="M720 0V380"/><path class="g" d="M744 0V380"/><path class="g" d="M768 0V380"/><path class="g" d="M792 0V380"/><path class="g" d="M816 0V380"/><path class="g" d="M840 0V380"/><path class="g" d="M864 0V380"/><path class="g" d="M888 0V380"/><path class="g" d="M912 0V380"/><path class="g" d="M936 0V380"/><path class="gm" d="M960 0V380"/><path class="g" d="M0 0H960"/><path class="g" d="M0 24H960"/><path class="g" d="M0 48H960"/><path class="g" d="M0 72H960"/><path class="g" d="M0 96H960"/><path class="g" d="M0 120H960"/><path class="g" d="M0 144H960"/><path class="g" d="M0 168H960"/><path class="g" d="M0 192H960"/><path class="g" d="M0 216H960"/><path class="g" d="M0 240H960"/><path class="g" d="M0 264H960"/><path class="g" d="M0 288H960"/><path class="g" d="M0 312H960"/><path class="g" d="M0 336H960"/><path class="g" d="M0 360H960"/><rect class="card" x="216" y="72" width="336" height="240" rx="16"/><rect class="pic" x="232" y="88" width="304" height="150" rx="10"/><text x="232" y="266" class="t-ink" style="font-family:var(--font);font-size:17px;font-weight:600">Card title</text><text x="232" y="290">One line of what it is.</text><rect x="470" y="96" width="56" height="22" rx="11" fill="#fff" stroke="#171717" stroke-width="1.5"/><text x="482" y="111" class="t-ink" style="font-family:var(--font);font-size:11px;font-weight:600">Paper</text><circle class="dot" cx="224" cy="73" r="3"/><path class="ldr" d="M224 73 L204 36"/><text x="200" y="40" text-anchor="end">cut edge, 1 px, #dcdcd8</text><circle class="dot" cx="547" cy="77" r="3"/><path class="ldr" d="M547 77 L640 36"/><text x="646" y="40" text-anchor="start">corner, 16 px</text><circle class="dot" cx="380" cy="160" r="3"/><path class="ldr" d="M380 160 L640 146"/><text x="646" y="150" text-anchor="start">picture inside: 10 px corner</text><circle class="dot" cx="526" cy="107" r="3"/><path class="ldr" d="M526 107 L640 100"/><text x="646" y="104" text-anchor="start">pill names the kind</text><circle class="dot" cx="480" cy="345" r="3"/><path class="ldr" d="M480 345 L640 341"/><text x="646" y="345" text-anchor="start">major line: a column guide</text><circle class="dot" cx="120" cy="200" r="3"/><path class="ldr" d="M120 200 L154 246"/><text x="150" y="250" text-anchor="end">mat grid</text></svg></figure>
+          <div class="finish">
+            <div><b>Matte</b>No shadows, gloss, gradients or blur.</div>
+            <div><b>Edge</b>A 1 px hairline in the cut-edge grey. Ink outlines only on pills and on hover.</div>
+            <div><b>Corners</b>16 px on cards and figures, 10 px on pictures inside them, round on pills.</div>
+            <div><b>Depth</b>From overlap and from the grid showing between cards, never from shadow.</div>
+          </div>
+          <div class="print">
+            <h3>In print</h3>
+            <ul>
+              <li>An uncoated natural-white stock without optical brighteners (suggestion).</li>
+              <li>Cards drawn as 0.25 pt warm-grey rules, not printed tints.</li>
+              <li>Servo blue matched by eye to <span class="mono">#2b62c8</span> on a printed proof. No Pantone or CMYK value is given, because none was proofed.</li>
+              <li>Matte or uncoated finish only: no gloss lamination, no foil.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bsec" aria-labelledby="type-h">
+      <div class="wrap">
+        <h2 id="type-h">Type</h2>
+        <p class="sub">Archivo for everything, with its width axis for headings. IBM Plex Mono for code, shapes, measurements and credits. Both are open fonts, so they work in print and slides too.</p>
+        <div class="body type">
+          <div>
+            <p class="t-disp">Programmable geometry</p>
+            <p class="t-sect">Archivo 620, width 110, for section heads</p>
+            <p class="t-body">Archivo 400 at width 100 for reading. Sentences stay short, and the figure does the explaining.</p>
+            <p class="t-it">Twist</p>
+            <p class="t-meta">Bold italic, one or two words: card titles in figures, as on the poster.</p>
+          </div>
+          <div>
+            <p class="t-mono">Q [N, dk]<br>arXiv:2612.04740<br>below 0.1% plate strain<br>Fig. 6, Karunanidhi 2026</p>
+            <p class="t-meta">IBM Plex Mono 400 and 500. Never for prose.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bsec" aria-labelledby="mark-h">
+      <div class="wrap">
+        <h2 id="mark-h">The mark</h2>
+        <p class="sub">Four squares turned against each other: one cell of a rotating-squares auxetic mechanism, the subject of both papers. Keep the idea; make it true to the mechanism and give one square the colour.</p>
+        <div class="body marks">
+          <figure>
+            <svg class="mk-big mk-old" viewBox="0 0 22 22" role="img" aria-label="The current mark: four outlined squares turned alternately, not touching."><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>
+            <figcaption><b>Now</b>Outlined squares that do not touch. At 16 px the 1.5 px outline goes thin.</figcaption>
+          </figure>
+          <figure>
+            <svg class="mk-big" viewBox="0 0 24 24" role="img" aria-label="The proposed mark: four filled squares whose corners meet, three in ink and the top right one in servo blue."><path class="mk-i" d="M3.43 5.24 10.19 3.43 12.00 10.19 5.24 12.00 Z"/>
+<path class="mk-a" d="M13.81 3.43 20.57 5.24 18.76 12.00 12.00 10.19 Z"/>
+<path class="mk-i" d="M5.24 12.00 12.00 13.81 10.19 20.57 3.43 18.76 Z"/>
+<path class="mk-i" d="M12.00 13.81 18.76 12.00 20.57 18.76 13.81 20.57 Z"/></svg>
+            <figcaption><b>Proposed</b>Filled, corners meeting as hinged plates do, one square in servo blue.</figcaption>
+          </figure>
+          <figure>
+            <svg class="cons" viewBox="0 0 24 24" role="img" aria-label="Construction of the proposed mark: four squares of side 7 turned 15 degrees, alternately, with their centres 8.57 apart, so that their corners meet at four hinge points around a diamond-shaped void."><path class="sqf" d="M3.43 5.24 10.19 3.43 12.00 10.19 5.24 12.00 Z"/>
+<path class="sqb" d="M13.81 3.43 20.57 5.24 18.76 12.00 12.00 10.19 Z"/>
+<path class="sqf" d="M5.24 12.00 12.00 13.81 10.19 20.57 3.43 18.76 Z"/>
+<path class="sqf" d="M12.00 13.81 18.76 12.00 20.57 18.76 13.81 20.57 Z"/><circle class="hd" cx="12.000" cy="10.188" r=".42"/><circle class="hd" cx="5.239" cy="12.000" r=".42"/><circle class="hd" cx="18.761" cy="12.000" r=".42"/><circle class="hd" cx="12.000" cy="13.812" r=".42"/><text x="12" y="23.2" text-anchor="middle">side 7, turned 15&#176;, centres 8.57 apart</text><text x="12" y="1.4" text-anchor="middle">four hinges, where the corners meet</text></svg>
+            <div class="sizes"><span><svg class="mk" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path class="mk-i" d="M3.43 5.24 10.19 3.43 12.00 10.19 5.24 12.00 Z"/>
+<path class="mk-a" d="M13.81 3.43 20.57 5.24 18.76 12.00 12.00 10.19 Z"/>
+<path class="mk-i" d="M5.24 12.00 12.00 13.81 10.19 20.57 3.43 18.76 Z"/>
+<path class="mk-i" d="M12.00 13.81 18.76 12.00 20.57 18.76 13.81 20.57 Z"/></svg>16px</span><span><svg class="mk" style="width:24px;height:24px" viewBox="0 0 24 24" aria-hidden="true"><path class="mk-i" d="M3.43 5.24 10.19 3.43 12.00 10.19 5.24 12.00 Z"/>
+<path class="mk-a" d="M13.81 3.43 20.57 5.24 18.76 12.00 12.00 10.19 Z"/>
+<path class="mk-i" d="M5.24 12.00 12.00 13.81 10.19 20.57 3.43 18.76 Z"/>
+<path class="mk-i" d="M12.00 13.81 18.76 12.00 20.57 18.76 13.81 20.57 Z"/></svg>24px</span><span><svg class="mk" style="width:32px;height:32px" viewBox="0 0 24 24" aria-hidden="true"><path class="mk-i" d="M3.43 5.24 10.19 3.43 12.00 10.19 5.24 12.00 Z"/>
+<path class="mk-a" d="M13.81 3.43 20.57 5.24 18.76 12.00 12.00 10.19 Z"/>
+<path class="mk-i" d="M5.24 12.00 12.00 13.81 10.19 20.57 3.43 18.76 Z"/>
+<path class="mk-i" d="M12.00 13.81 18.76 12.00 20.57 18.76 13.81 20.57 Z"/></svg>32px</span><span><svg class="mk" style="width:48px;height:48px" viewBox="0 0 24 24" aria-hidden="true"><path class="mk-i" d="M3.43 5.24 10.19 3.43 12.00 10.19 5.24 12.00 Z"/>
+<path class="mk-a" d="M13.81 3.43 20.57 5.24 18.76 12.00 12.00 10.19 Z"/>
+<path class="mk-i" d="M5.24 12.00 12.00 13.81 10.19 20.57 3.43 18.76 Z"/>
+<path class="mk-i" d="M12.00 13.81 18.76 12.00 20.57 18.76 13.81 20.57 Z"/></svg>48px</span><span><svg class="mk" style="width:96px;height:96px" viewBox="0 0 24 24" aria-hidden="true"><path class="mk-i" d="M3.43 5.24 10.19 3.43 12.00 10.19 5.24 12.00 Z"/>
+<path class="mk-a" d="M13.81 3.43 20.57 5.24 18.76 12.00 12.00 10.19 Z"/>
+<path class="mk-i" d="M5.24 12.00 12.00 13.81 10.19 20.57 3.43 18.76 Z"/>
+<path class="mk-i" d="M12.00 13.81 18.76 12.00 20.57 18.76 13.81 20.57 Z"/></svg>96px</span></div>
+            <div class="on-ink"><svg class="mk" style="width:32px;height:32px" viewBox="0 0 24 24" aria-hidden="true"><path class="mk-i" d="M3.43 5.24 10.19 3.43 12.00 10.19 5.24 12.00 Z"/>
+<path class="mk-a" d="M13.81 3.43 20.57 5.24 18.76 12.00 12.00 10.19 Z"/>
+<path class="mk-i" d="M5.24 12.00 12.00 13.81 10.19 20.57 3.43 18.76 Z"/>
+<path class="mk-i" d="M12.00 13.81 18.76 12.00 20.57 18.76 13.81 20.57 Z"/></svg><b>On ink the ink squares turn to paper.</b></div>
+            <figcaption><b>Construction and sizes</b>Clear space: one square on every side. Smallest: 16 px on screen, 5 mm in print. Never outlined, stretched or recoloured in pastels.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="bsec" aria-labelledby="app-h">
+      <div class="wrap">
+        <h2 id="app-h">Where it goes</h2>
+        <p class="sub">The same material on every touchpoint. Drawn here at their real proportions, with the proposed mark.</p>
+        <div class="body apps">
+          <figure class="app wide">
+            <div class="pair">
+              <div class="mock bc bc-front" role="img" aria-label="Business card, front: the mark, the name, the line Software engineer. Robotics, computer vision and machine learning., the site, GitHub and LinkedIn addresses, and one marked blank line for email and phone.">
+                <svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path class="mk-i" d="M3.43 5.24 10.19 3.43 12.00 10.19 5.24 12.00 Z"/>
+<path class="mk-a" d="M13.81 3.43 20.57 5.24 18.76 12.00 12.00 10.19 Z"/>
+<path class="mk-i" d="M5.24 12.00 12.00 13.81 10.19 20.57 3.43 18.76 Z"/>
+<path class="mk-i" d="M12.00 13.81 18.76 12.00 20.57 18.76 13.81 20.57 Z"/></svg>
+                <p class="nm">Niraj Kamal Karunanidhi</p>
+                <p class="ln">Software engineer. Robotics, computer vision and machine learning.</p>
+                <p class="ad"><span>nirajkamal.github.io</span><span>github.com/nirajkamal</span><span>linkedin.com/in/niraj-kamal-k-31687212a</span><span class="blank">email, phone: to add</span></p>
+              </div>
+              <div class="mock bc bc-back mat-bg" role="img" aria-label="Business card, back: a gridded mat with a sheet of rotating squares in grey, one square in servo blue.">
+                <svg viewBox="-16.2 -16.2 179.5 106.0" aria-hidden="true"><path class="sq" d="M-12.25 -7.07 7.07 -12.25 12.25 7.07 -7.07 12.25 Z"/>
+<path class="sq" d="M17.42 -12.25 36.74 -7.07 31.57 12.25 12.25 7.07 Z"/>
+<path class="sq" d="M36.74 -7.07 56.06 -12.25 61.24 7.07 41.92 12.25 Z"/>
+<path class="sq" d="M66.41 -12.25 85.73 -7.07 80.56 12.25 61.24 7.07 Z"/>
+<path class="sq" d="M85.73 -7.07 105.05 -12.25 110.23 7.07 90.91 12.25 Z"/>
+<path class="sq" d="M115.40 -12.25 134.72 -7.07 129.55 12.25 110.23 7.07 Z"/>
+<path class="sq" d="M134.72 -7.07 154.04 -12.25 159.22 7.07 139.90 12.25 Z"/>
+<path class="sq" d="M-7.07 12.25 12.25 17.42 7.07 36.74 -12.25 31.57 Z"/>
+<path class="sq" d="M12.25 17.42 31.57 12.25 36.74 31.57 17.42 36.74 Z"/>
+<path class="sq" d="M41.92 12.25 61.24 17.42 56.06 36.74 36.74 31.57 Z"/>
+<path class="sq" d="M61.24 17.42 80.56 12.25 85.73 31.57 66.41 36.74 Z"/>
+<path class="sq-b" d="M90.91 12.25 110.23 17.42 105.05 36.74 85.73 31.57 Z"/>
+<path class="sq" d="M110.23 17.42 129.55 12.25 134.72 31.57 115.40 36.74 Z"/>
+<path class="sq" d="M139.90 12.25 159.22 17.42 154.04 36.74 134.72 31.57 Z"/>
+<path class="sq" d="M-12.25 41.92 7.07 36.74 12.25 56.06 -7.07 61.24 Z"/>
+<path class="sq" d="M17.42 36.74 36.74 41.92 31.57 61.24 12.25 56.06 Z"/>
+<path class="sq" d="M36.74 41.92 56.06 36.74 61.24 56.06 41.92 61.24 Z"/>
+<path class="sq" d="M66.41 36.74 85.73 41.92 80.56 61.24 61.24 56.06 Z"/>
+<path class="sq" d="M85.73 41.92 105.05 36.74 110.23 56.06 90.91 61.24 Z"/>
+<path class="sq" d="M115.40 36.74 134.72 41.92 129.55 61.24 110.23 56.06 Z"/>
+<path class="sq" d="M134.72 41.92 154.04 36.74 159.22 56.06 139.90 61.24 Z"/>
+<path class="sq" d="M-7.07 61.24 12.25 66.41 7.07 85.73 -12.25 80.56 Z"/>
+<path class="sq" d="M12.25 66.41 31.57 61.24 36.74 80.56 17.42 85.73 Z"/>
+<path class="sq" d="M41.92 61.24 61.24 66.41 56.06 85.73 36.74 80.56 Z"/>
+<path class="sq" d="M61.24 66.41 80.56 61.24 85.73 80.56 66.41 85.73 Z"/>
+<path class="sq" d="M90.91 61.24 110.23 66.41 105.05 85.73 85.73 80.56 Z"/>
+<path class="sq" d="M110.23 66.41 129.55 61.24 134.72 80.56 115.40 85.73 Z"/>
+<path class="sq" d="M139.90 61.24 159.22 66.41 154.04 85.73 134.72 80.56 Z"/></svg>
+              </div>
+            </div>
+            <figcaption><b>Business card</b>, 85 x 55 mm, front and back. Uncoated stock, matte. The red line marks where an email or phone goes if you want one printed.</figcaption>
+          </figure>
+
+          <figure class="app wide">
+            <div class="pair">
+              <div class="mock sl sl-title mat-bg" role="img" aria-label="Title slide: the mark, the title Programmable geometry using kirigami, and the name with Georgia Institute of Technology.">
+                <svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path class="mk-i" d="M3.43 5.24 10.19 3.43 12.00 10.19 5.24 12.00 Z"/>
+<path class="mk-a" d="M13.81 3.43 20.57 5.24 18.76 12.00 12.00 10.19 Z"/>
+<path class="mk-i" d="M5.24 12.00 12.00 13.81 10.19 20.57 3.43 18.76 Z"/>
+<path class="mk-i" d="M12.00 13.81 18.76 12.00 20.57 18.76 13.81 20.57 Z"/></svg>
+                <h4>Programmable geometry using kirigami</h4>
+                <p>Niraj Kamal Karunanidhi, Georgia Institute of Technology</p>
+              </div>
+              <div class="mock sl sl-content" role="img" aria-label="Content slide: a heading with a pill, then a large drawing of a sheet of turning plates with labels at a plate, a void and a corner, and one short sentence.">
+                <h4>Rotating squares<span class="pill">Mechanism</span></h4>
+                <svg viewBox="-95.2 -55.2 552.0 231.2" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="sq" d="M-25.20 -12.84 12.84 -25.20 25.20 12.84 -12.84 25.20 Z"/>
+<path class="sq" d="M37.56 -25.20 75.60 -12.84 63.24 25.20 25.20 12.84 Z"/>
+<path class="sq" d="M75.60 -12.84 113.65 -25.20 126.01 12.84 87.97 25.20 Z"/>
+<path class="sq" d="M138.37 -25.20 176.41 -12.84 164.05 25.20 126.01 12.84 Z"/>
+<path class="sq" d="M176.41 -12.84 214.45 -25.20 226.81 12.84 188.77 25.20 Z"/>
+<path class="sq" d="M-12.84 25.20 25.20 37.56 12.84 75.60 -25.20 63.24 Z"/>
+<path class="sq" d="M25.20 37.56 63.24 25.20 75.60 63.24 37.56 75.60 Z"/>
+<path class="sq-b" d="M87.97 25.20 126.01 37.56 113.65 75.60 75.60 63.24 Z"/>
+<path class="sq" d="M126.01 37.56 164.05 25.20 176.41 63.24 138.37 75.60 Z"/>
+<path class="sq" d="M188.77 25.20 226.81 37.56 214.45 75.60 176.41 63.24 Z"/>
+<path class="sq" d="M-25.20 87.97 12.84 75.60 25.20 113.65 -12.84 126.01 Z"/>
+<path class="sq" d="M37.56 75.60 75.60 87.97 63.24 126.01 25.20 113.65 Z"/>
+<path class="sq" d="M75.60 87.97 113.65 75.60 126.01 113.65 87.97 126.01 Z"/>
+<path class="sq" d="M138.37 75.60 176.41 87.97 164.05 126.01 126.01 113.65 Z"/>
+<path class="sq" d="M176.41 87.97 214.45 75.60 226.81 113.65 188.77 126.01 Z"/><circle class="dot" cx="100.8" cy="50.4" r="3"/><path class="ldr" d="M100.8 50.4 L240.8 -19.2"/><text class="lbl" x="244.8" y="-15.2">the plate that moves</text><circle class="dot" cx="126.0" cy="75.6" r="3"/><path class="ldr" d="M126.0 75.6 L240.8 111.6"/><text class="lbl" x="244.8" y="115.6">a void between four plates</text><circle class="dot" cx="-5.2" cy="106.0" r="3"/><path class="ldr" d="M-5.2 106.0 L-89.2 152.0"/><text class="lbl" x="-85.2" y="156.0">plates turn at shared corners</text></svg>
+              </div>
+            </div>
+            <figcaption><b>Slides</b>, 16:9. Title: the mark, the title, who. Content: one large drawing, labels at its parts, a pill for the group, at most one short sentence.</figcaption>
+          </figure>
+
+          <figure class="app">
+            <div class="mock po mat-bg" role="img" aria-label="Poster layout: a title with the mark, the author at right, one large drawing in the centre, four soft cards around it with one idea each, and one sand panel across the bottom with three numbered steps.">
+              <div class="tt"><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path class="mk-i" d="M3.43 5.24 10.19 3.43 12.00 10.19 5.24 12.00 Z"/>
+<path class="mk-a" d="M13.81 3.43 20.57 5.24 18.76 12.00 12.00 10.19 Z"/>
+<path class="mk-i" d="M5.24 12.00 12.00 13.81 10.19 20.57 3.43 18.76 Z"/>
+<path class="mk-i" d="M12.00 13.81 18.76 12.00 20.57 18.76 13.81 20.57 Z"/></svg><span>Poster title in two to five words</span></div>
+              <div class="who">Niraj Kamal Karunanidhi<br>Georgia Institute of Technology</div>
+              <div><b>Idea</b>One card, one idea, a small drawing.</div>
+              <div class="lead"><svg viewBox="-18.8 -18.8 165.8 140.2" aria-hidden="true"><path class="sq" d="M-12.82 -5.98 5.98 -12.82 12.82 5.98 -5.98 12.82 Z"/>
+<path class="sq" d="M19.66 -12.82 38.45 -5.98 31.61 12.82 12.82 5.98 Z"/>
+<path class="sq" d="M38.45 -5.98 57.25 -12.82 64.09 5.98 45.29 12.82 Z"/>
+<path class="sq" d="M70.93 -12.82 89.72 -5.98 82.88 12.82 64.09 5.98 Z"/>
+<path class="sq" d="M89.72 -5.98 108.51 -12.82 115.35 5.98 96.56 12.82 Z"/>
+<path class="sq" d="M122.19 -12.82 140.99 -5.98 134.15 12.82 115.35 5.98 Z"/>
+<path class="sq" d="M-5.98 12.82 12.82 19.66 5.98 38.45 -12.82 31.61 Z"/>
+<path class="sq" d="M12.82 19.66 31.61 12.82 38.45 31.61 19.66 38.45 Z"/>
+<path class="sq" d="M45.29 12.82 64.09 19.66 57.25 38.45 38.45 31.61 Z"/>
+<path class="sq" d="M64.09 19.66 82.88 12.82 89.72 31.61 70.93 38.45 Z"/>
+<path class="sq" d="M96.56 12.82 115.35 19.66 108.51 38.45 89.72 31.61 Z"/>
+<path class="sq" d="M115.35 19.66 134.15 12.82 140.99 31.61 122.19 38.45 Z"/>
+<path class="sq" d="M-12.82 45.29 5.98 38.45 12.82 57.25 -5.98 64.09 Z"/>
+<path class="sq" d="M19.66 38.45 38.45 45.29 31.61 64.09 12.82 57.25 Z"/>
+<path class="sq" d="M38.45 45.29 57.25 38.45 64.09 57.25 45.29 64.09 Z"/>
+<path class="sq-b" d="M70.93 38.45 89.72 45.29 82.88 64.09 64.09 57.25 Z"/>
+<path class="sq" d="M89.72 45.29 108.51 38.45 115.35 57.25 96.56 64.09 Z"/>
+<path class="sq" d="M122.19 38.45 140.99 45.29 134.15 64.09 115.35 57.25 Z"/>
+<path class="sq" d="M-5.98 64.09 12.82 70.93 5.98 89.72 -12.82 82.88 Z"/>
+<path class="sq" d="M12.82 70.93 31.61 64.09 38.45 82.88 19.66 89.72 Z"/>
+<path class="sq" d="M45.29 64.09 64.09 70.93 57.25 89.72 38.45 82.88 Z"/>
+<path class="sq" d="M64.09 70.93 82.88 64.09 89.72 82.88 70.93 89.72 Z"/>
+<path class="sq" d="M96.56 64.09 115.35 70.93 108.51 89.72 89.72 82.88 Z"/>
+<path class="sq" d="M115.35 70.93 134.15 64.09 140.99 82.88 122.19 89.72 Z"/>
+<path class="sq" d="M-12.82 96.56 5.98 89.72 12.82 108.51 -5.98 115.35 Z"/>
+<path class="sq" d="M19.66 89.72 38.45 96.56 31.61 115.35 12.82 108.51 Z"/>
+<path class="sq" d="M38.45 96.56 57.25 89.72 64.09 108.51 45.29 115.35 Z"/>
+<path class="sq" d="M70.93 89.72 89.72 96.56 82.88 115.35 64.09 108.51 Z"/>
+<path class="sq" d="M89.72 96.56 108.51 89.72 115.35 108.51 96.56 115.35 Z"/>
+<path class="sq" d="M122.19 89.72 140.99 96.56 134.15 115.35 115.35 108.51 Z"/></svg></div>
+              <div><b>Result</b>Labels sit at the part they name.</div>
+              <div><b>Parts</b>Pills name the groups.</div>
+              <div><b>Limits</b>Plain words, sentence case.</div>
+              <div class="meth"><b>Method</b><span><i>1</i>The one tinted panel</span><span><i>2</i>Badges only for order</span><span><i>3</i>Mono for measurements</span></div>
+            </div>
+            <figcaption><b>Research poster</b>, the composition of your MRS poster with its content removed: one large uncaged drawing, soft cards around it, one sand panel for the method.</figcaption>
+          </figure>
+
+          <figure class="app">
+            <div class="av">
+              <div class="mock mat-bg" role="img" aria-label="Square avatar: the mark on gridded mat paper."><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path class="mk-i" d="M3.43 5.24 10.19 3.43 12.00 10.19 5.24 12.00 Z"/>
+<path class="mk-a" d="M13.81 3.43 20.57 5.24 18.76 12.00 12.00 10.19 Z"/>
+<path class="mk-i" d="M5.24 12.00 12.00 13.81 10.19 20.57 3.43 18.76 Z"/>
+<path class="mk-i" d="M12.00 13.81 18.76 12.00 20.57 18.76 13.81 20.57 Z"/></svg></div>
+              <div class="mock mat-bg round" role="img" aria-label="The same avatar cropped to a circle; the mark keeps its clear space."><svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path class="mk-i" d="M3.43 5.24 10.19 3.43 12.00 10.19 5.24 12.00 Z"/>
+<path class="mk-a" d="M13.81 3.43 20.57 5.24 18.76 12.00 12.00 10.19 Z"/>
+<path class="mk-i" d="M5.24 12.00 12.00 13.81 10.19 20.57 3.43 18.76 Z"/>
+<path class="mk-i" d="M12.00 13.81 18.76 12.00 20.57 18.76 13.81 20.57 Z"/></svg></div>
+            </div>
+            <figcaption><b>Avatar</b>: the mark on mat paper with clear space, so a circle crop never cuts it. For GitHub, LinkedIn and the site icon.</figcaption>
+          </figure>
+
+          <figure class="app">
+            <div class="mock gh mat-bg" role="img" aria-label="GitHub profile banner: the mark, the name, the line Software engineer. Robotics, computer vision and machine learning., and the site address at right.">
+              <svg class="mk" viewBox="0 0 24 24" aria-hidden="true"><path class="mk-i" d="M3.43 5.24 10.19 3.43 12.00 10.19 5.24 12.00 Z"/>
+<path class="mk-a" d="M13.81 3.43 20.57 5.24 18.76 12.00 12.00 10.19 Z"/>
+<path class="mk-i" d="M5.24 12.00 12.00 13.81 10.19 20.57 3.43 18.76 Z"/>
+<path class="mk-i" d="M12.00 13.81 18.76 12.00 20.57 18.76 13.81 20.57 Z"/></svg>
+              <div><b>Niraj Kamal Karunanidhi</b><span>Software engineer. Robotics, computer vision and machine learning.</span></div>
+              <i>nirajkamal.github.io</i>
+            </div>
+            <figcaption><b>GitHub profile and README header</b>, 1280 x 320. A README then opens with one figure and a row of pill links: paper, code, run it.</figcaption>
+          </figure>
+
+          <figure class="app">
+            <div class="sig" role="img" aria-label="Plain text email signature: name, the footer line and the site address."><b>Niraj Kamal Karunanidhi</b><br><span>Software engineer. Robotics, computer vision and machine learning.</span><br><span>nirajkamal.github.io</span></div>
+            <figcaption><b>Email signature</b>: plain text, no image and no colour, so it reads the same in every mail app.</figcaption>
+          </figure>
+        </div>
+
+        <ul class="spec">
+          <li><b>Website</b><span>Mat paper with the grid; cards with a hairline edge and 16 px corners; one solid button per view; figures in the poster's composition. Rules in the design system.</span></li>
+          <li><b>Resume PDF</b><span>The mark and name at the top, then ruled rows: role, place, dates at the right. Archivo and Plex Mono, ink only, blue for links. No photo, no skill bars.</span></li>
+          <li><b>Paper figures</b><span>Filled pastel shapes, hairline guides, mono labels at the part, number badges, one saturated mark for the point (your figure rules).</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap row">
+      <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
+      <div><b>Site</b><ul><li><a href="work.html">Work</a></li><li><a href="research.html">Research</a></li><li><a href="writing.html">Writing</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="dresden.html">TU Dresden projects</a></li><li><a href="archive/index.html">Architecture archive</a></li><li><a href="system.html">Design system</a></li><li><a href="brand.html" aria-current="page">Brand</a></li></ul></div>
+      <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="resume.html">Resume</a></li></ul></div>
+    </div>
+  </footer>
+</div>
+<script src="assets/search.js" defer></script>
+<script src="assets/staging-feedback.js" defer></script>
+</body>
+</html>

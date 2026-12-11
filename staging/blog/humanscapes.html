@@ -12,11 +12,9 @@
     .head { position: relative; z-index: 1; padding: var(--s8) var(--cell) var(--s6); }
     .head .kind { font-size: var(--t-meta); font-weight: 500; color: var(--accent); margin-bottom: var(--s3); }
     .head h1 { max-width: 18ch; }
+    .head-paper { grid-column: 1 / -1; padding-top: var(--s4); border-top: 1px solid var(--line); }
+    .head-paper .draft-note { margin-top: var(--s4); max-width: 70ch; }
     .head .lead { margin-top: var(--s5); max-width: 48ch; }
-    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); margin: var(--s6) 0 0; font-size: var(--t-meta); }
-    .facts div { border-top: 1px solid var(--line-strong); padding-top: var(--s3); padding-right: var(--s4); }
-    .facts dt { color: var(--ink-3); font-size: var(--t-small); }
-    .facts dd { margin: var(--s1) 0 0; }
 
     .sec { position: relative; z-index: 1; padding: var(--s7) 0; border-top: 1px solid var(--line); }
     .sec h2 { padding-inline: var(--cell); font-size: var(--t-section); letter-spacing: -0.025em; }
@@ -30,7 +28,7 @@
     .slides.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .slides.one { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
     .slides.one .slide { grid-column: 1; }
-    .slide { margin: 0; border: 1px solid var(--line-strong); background: var(--surface); display: flex; flex-direction: column; }
+    .slide { margin: 0; border: 1px solid var(--edge); border-radius: var(--r-media); overflow: hidden; background: var(--surface); display: flex; flex-direction: column; }
     .slide a { display: block; }
     .slide img { display: block; width: 100%; height: auto; }
     .slide figcaption { margin-top: auto; padding: var(--s2) var(--s3); border-top: 1px solid var(--line); background: var(--paper); font-size: var(--t-small); line-height: 1.4; color: var(--ink-2); }
@@ -79,8 +77,7 @@
     @media (max-width: 860px) {
       .head, .sec h2 { padding-inline: 0; }
       .sec h3 { margin-inline: 0; }
-      .facts { grid-template-columns: 1fr 1fr; gap: var(--s4) var(--s2); }
-      .step-note { grid-template-columns: 1fr; gap: var(--s2); min-height: 13rem; }
+        .step-note { grid-template-columns: 1fr; gap: var(--s2); min-height: 13rem; }
       .shift, .pair { grid-template-columns: 1fr; }
       .shift > div + div { border-left: 0; border-top: 1px solid var(--f-panel-line); }
       .sources { margin-inline: 0; columns: 1; }
@@ -94,7 +91,7 @@
     }
   </style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
-  <meta name="theme-color" content="#f4f6f3">
+  <meta name="theme-color" content="#f7f7f5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Humanscapes Habitat · Niraj Kamal Karunanidhi">
   <meta property="og:description" content="Thirteen months of hourly measurements in occupied apartments in Auroville: sensor placement, measurements, results and the analysis code.">
@@ -124,16 +121,30 @@
         <div class="head-text">
         <p class="kind"><span class="tag">Paper</span></p>
         <h1>Humanscapes Habitat</h1>
+        <p class="paper-sub">Integrated design for sustainable living. Design for adaptive comfort for reduced operational energy consumption</p>
         <p class="lead">Thirteen months of hourly measurements in occupied apartments in Auroville, India, with the slides from the conference talk.</p>
         </div>
         <figure class="head-fig slide"><a href="../assets/explainers/humanscapes/building.jpg"><img src="../assets/explainers/humanscapes/building.jpg" width="1588" height="888" alt="Three-storey apartment buildings in brick and exposed concrete, with vaulted roofs and outside stairs, seen across a lawn."></a><figcaption>Humanscapes Habitat. <span>Photograph from slide 11</span></figcaption></figure>
-        <dl class="facts">
-          <div><dt>Presented at</dt><dd>PLEA 2022, Santiago. <a href="https://www.researchgate.net/publication/372648515_Humanscapes_Habitat_-_Integrated_design_for_sustainable_living_Design_for_adaptive_comfort_for_reduced_operational_energy_consumption">Paper on ResearchGate</a></dd></div>
-          <div><dt>Authors</dt><dd>S. Ayer-Guigan, R. Prasad, N. Kamal K</dd></div>
-          <div><dt>From</dt><dd>Auroville Design Consultants, CSR Auroville, and IIT Roorkee</dd></div>
-          <div><dt>Code</dt><dd><a href="https://github.com/nirajkamal/Building-performance">Building-performance on GitHub</a></dd></div>
-        </dl>
+        <div class="head-paper">
+          <p class="paper-authors">Suhasini Ayer-Guigan<sup>1</sup>, Ramya Prasad<sup>1</sup>, <b>Niraj Kamal K</b><sup>1</sup></p>
+          <p class="paper-affil"><span><sup>1</sup> Auroville Design Consultants - Auroville Centre for Scientific Research, India</span></p>
+          <p class="paper-venue">PLEA 2022, Santiago. <i>Will Cities Survive?</i> Book of proceedings, volume 1, online sessions, pages 898 to 903.</p>
+          <div class="paper-links">
+            <a class="btn btn--solid" href="https://plea2022.cedeus.cl/wp-content/uploads/2023/03/PROCEEDING-ONLINE-FINAL-MARZO.pdf">Proceedings PDF (68 MB)</a>
+            <a class="btn" href="https://www.researchgate.net/publication/372648515_Humanscapes_Habitat_-_Integrated_design_for_sustainable_living_Design_for_adaptive_comfort_for_reduced_operational_energy_consumption">ResearchGate</a>
+            <a class="btn" href="https://github.com/nirajkamal/Building-performance">Code</a>
+            <a class="btn" href="#cite">Cite</a>
+          </div>
+        </div>
       </div>
+    </div>
+
+    <div class="wrap">
+      <section class="abstract" aria-labelledby="abstract-h">
+        <h2 id="abstract-h">Abstract</h2>
+        <p>Humanscapes is an applied research housing project in adaptive comfort for the tropical wet-dry climatic zone of coastal India. IPCC predicts a global increase in wet bulb temperature, drastically impacting the tropics, especially cities and towns along coastlines. In India, an energy deficit country, the number of hot days in the coastal zone is 100 &ndash; 125 per year and increasing. 3-pronged design intervention of (i) Site planning to reduce heat island effect with building orientation and shading (ii) Design and placement of windows in proportion to room size and activity and (iii) Use of low embodied energy building materials with low thermal conductivity and high time lag used to achieve adaptive comfort. Post occupancy, the buildings were monitored for 13 months, a cycle of 2 summers, and one monsoon season. Sensors were placed in relation to the various strategies adopted like building orientation, natural ventilation, shading, and materials. The data analysis of air and surface temperatures, relative humidity, and operational energy consumption demonstrates that the design interventions mentioned above, along with the use of ceiling fans, lead to adaptive comfort throughout the year without the use of air conditioning and reduced operational energy consumption.</p>
+        <p class="abstract-src">From the PLEA 2022 proceedings, volume 1, page 898</p>
+      </section>
     </div>
 
     <section class="sec" aria-labelledby="q-h">
@@ -294,11 +305,36 @@
       </div>
     </section>
 
+    <div class="wrap">
+      <section class="cite" id="cite" aria-labelledby="cite-h">
+        <h2 id="cite-h">Cite</h2>
+        <div class="cite-body">
+          <div class="cite-row">
+            <p class="cite-plain" id="cite-plain">Ayer-Guigan, S., Prasad, R., and Kamal K, N. Humanscapes Habitat - Integrated Design for Sustainable Living: Design for Adaptive Comfort for Reduced Operational Energy Consumption. In PLEA STGO 2022: Will Cities Survive? Book of Proceedings, Vol. 1, Online Sessions, pp. 898&ndash;903. Santiago, Chile, 2022.</p>
+            <button class="btn cite-copy" type="button" data-copy="cite-plain">Copy</button>
+          </div>
+          <div class="cite-box">
+              <div class="cite-bar"><span>BibTeX</span><button class="btn cite-copy" type="button" data-copy="cite-bib">Copy</button></div>
+<pre id="cite-bib" tabindex="0" aria-label="BibTeX">@inproceedings{ayerguigan2022humanscapes,
+  title     = {Humanscapes Habitat - Integrated Design for Sustainable Living: Design for Adaptive Comfort for Reduced Operational Energy Consumption},
+  author    = {Ayer-Guigan, Suhasini and Prasad, Ramya and {Kamal K}, Niraj},
+  booktitle = {PLEA STGO 2022: Will Cities Survive? The Future of Sustainable Buildings and Urbanism in the Age of Emergency. Book of Proceedings, Vol. 1, Online Sessions},
+  pages     = {898--903},
+  year      = {2022},
+  address   = {Santiago, Chile},
+  isbn      = {978-956-14-3068-6},
+  url       = {https://plea2022.cedeus.cl/wp-content/uploads/2023/03/PROCEEDING-ONLINE-FINAL-MARZO.pdf}
+}</pre>
+          </div>
+        </div>
+      </section>
+    </div>
+
     <section class="sec" aria-labelledby="src-h">
       <div class="wrap">
         <h2 id="src-h">Sources</h2>
         <ul class="sources">
-          <li>S. Ayer-Guigan, R. Prasad, N. Kamal K. Humanscapes Habitat: integrated design for sustainable living. Design for adaptive comfort for reduced operational energy consumption. PLEA 2022, Santiago.</li>
+          <li>S. Ayer-Guigan, R. Prasad, N. Kamal K. Humanscapes Habitat: integrated design for sustainable living. Design for adaptive comfort for reduced operational energy consumption. PLEA 2022, Santiago, proceedings volume 1, pages 898 to 903. <a href="https://plea2022.cedeus.cl/wp-content/uploads/2023/03/PROCEEDING-ONLINE-FINAL-MARZO.pdf">Proceedings PDF</a>.</li>
           <li>Slides, drawings, charts and photographs are from the talk given at PLEA 2022.</li>
           <li>Population density map on slide 4: SEDAC, Columbia University, Population, Landscape, and Climate Estimates, v3.</li>
           <li>Code and June 2019 data: <a href="https://github.com/nirajkamal/Building-performance">github.com/nirajkamal/Building-performance</a>.</li>
@@ -312,7 +348,7 @@
     <div class="wrap row">
       <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
       <div><b>Site</b><ul><li><a href="../work.html">Work</a></li><li><a href="../research.html">Research</a></li><li><a href="../writing.html">Writing</a></li></ul></div>
-      <div><b>More</b><ul><li><a href="../dresden.html">TU Dresden projects</a></li><li><a href="../archive/index.html">Architecture archive</a></li><li><a href="../system.html">Design system</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="../dresden.html">TU Dresden projects</a></li><li><a href="../archive/index.html">Architecture archive</a></li><li><a href="../system.html">Design system</a></li><li><a href="../brand.html">Brand</a></li></ul></div>
       <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="../resume.html">Resume</a></li></ul></div>
     </div>
   </footer>
@@ -363,6 +399,7 @@
   if (months[h]) show(h);
 })();
 </script>
+<script src="../assets/cite.js" defer></script>
 <script src="../assets/search.js" defer></script>
 <script src="../assets/staging-feedback.js" defer></script>
 </body>

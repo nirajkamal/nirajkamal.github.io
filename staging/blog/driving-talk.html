@@ -78,7 +78,7 @@
     .slides.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .slides.one { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
     .slides.one .slide { grid-column: 1; }
-    .slide { margin: 0; border: 1px solid var(--line-strong); background: var(--surface); display: flex; flex-direction: column; }
+    .slide { margin: 0; border: 1px solid var(--edge); border-radius: var(--r-media); overflow: hidden; background: var(--surface); display: flex; flex-direction: column; }
     .slide a { display: block; }
     .slide img, .slide video { display: block; width: 100%; height: auto; }
     .slide.clip video { aspect-ratio: 16 / 9; object-fit: contain; background: #111; flex: 1; }
@@ -95,21 +95,21 @@
 
     /* two ways to build the stack, side by side */
     .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); margin-top: var(--s6); }
-    .way { border: 1px solid var(--line-strong); background: var(--paper); }
+    .way { border: 1px solid var(--edge); border-radius: var(--r-media); background: var(--surface); }
     .way svg { display: block; width: 100%; height: auto; background: var(--surface); border-bottom: 1px solid var(--line); }
-    .way svg text { font-size: 15px; fill: #16211e; }
-    .way svg text.inv { fill: #f4f6f3; }
+    .way svg text { font-size: 15px; fill: #171717; }
+    .way svg text.inv { fill: #f7f7f5; }
     .way h3 { padding: var(--s4) var(--s4) 0; font-size: var(--t-h3); }
     .way ul { margin: var(--s3) 0 0; padding: 0 var(--s4) var(--s4); list-style: none; font-size: var(--t-meta); }
     .way li { display: grid; grid-template-columns: 4.5ch 1fr; gap: var(--s3); padding-block: var(--s3); border-top: 1px solid var(--line); }
     .way li b { font-weight: 500; color: var(--ink-3); font-size: var(--t-small); }
 
     .nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s6); }
-    .nums div { border: 1px solid var(--line-strong); padding: var(--s4); background: var(--paper); }
+    .nums div { border: 1px solid var(--edge); border-radius: var(--r-media); padding: var(--s4); background: var(--surface); }
     .nums b { display: block; font-size: clamp(1.6rem, 1rem + 2vw, 2.6rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.05; }
     .nums p { margin-top: var(--s3); font-size: var(--t-meta); color: var(--ink-2); }
 
-    .film { margin: var(--s6) 0 0; border: 1px solid var(--line-strong); background: var(--ink); aspect-ratio: 16 / 9; }
+    .film { margin: var(--s6) 0 0; border-radius: var(--r-card); overflow: hidden; background: var(--ink); aspect-ratio: 16 / 9; }
     .film iframe { display: block; width: 100%; height: 100%; border: 0; }
     .film-note { padding: var(--s3) var(--cell) 0; font-size: var(--t-meta); color: var(--ink-2); }
 
@@ -136,7 +136,7 @@
     }
   </style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
-  <meta name="theme-color" content="#f4f6f3">
+  <meta name="theme-color" content="#f7f7f5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Driving the autonomous future · Niraj Kamal Karunanidhi">
   <meta property="og:description" content="A lecture on how a self-driving car works: the five steps of the stack, modular and end-to-end designs, and testing in simulation.">
@@ -319,9 +319,9 @@
         <div class="pair">
           <div class="way">
             <svg viewBox="0 0 560 150" role="img" aria-label="Five boxes in a row joined by arrows: perception, localization, prediction, planning, control.">
-              <g fill="#16211e"><rect x="16" y="55" width="92" height="40"/><rect x="124" y="55" width="92" height="40"/><rect x="232" y="55" width="92" height="40"/><rect x="340" y="55" width="92" height="40"/><rect x="448" y="55" width="92" height="40"/></g>
-              <g fill="#f4f6f3" text-anchor="middle" style="font-size:13px"><text class="inv" x="62" y="80">Perceive</text><text class="inv" x="170" y="80">Localize</text><text class="inv" x="278" y="80">Predict</text><text class="inv" x="386" y="80">Plan</text><text class="inv" x="494" y="80">Control</text></g>
-              <g stroke="#16211e" stroke-width="1.5"><path d="M108 75h16"/><path d="M216 75h16"/><path d="M324 75h16"/><path d="M432 75h16"/></g>
+              <g fill="#171717"><rect x="16" y="55" width="92" height="40"/><rect x="124" y="55" width="92" height="40"/><rect x="232" y="55" width="92" height="40"/><rect x="340" y="55" width="92" height="40"/><rect x="448" y="55" width="92" height="40"/></g>
+              <g fill="#f7f7f5" text-anchor="middle" style="font-size:13px"><text class="inv" x="62" y="80">Perceive</text><text class="inv" x="170" y="80">Localize</text><text class="inv" x="278" y="80">Predict</text><text class="inv" x="386" y="80">Plan</text><text class="inv" x="494" y="80">Control</text></g>
+              <g stroke="#171717" stroke-width="1.5"><path d="M108 75h16"/><path d="M216 75h16"/><path d="M324 75h16"/><path d="M432 75h16"/></g>
             </svg>
             <h3>Modular</h3>
             <ul>
@@ -332,11 +332,11 @@
           </div>
           <div class="way">
             <svg viewBox="0 0 560 150" role="img" aria-label="Sensor data and a map feed one large box, the end-to-end network, which outputs controls.">
-              <rect x="16" y="34" width="110" height="34" fill="#e9ede8" stroke="#16211e"/><rect x="16" y="84" width="110" height="34" fill="#e9ede8" stroke="#16211e"/>
+              <rect x="16" y="34" width="110" height="34" fill="#ececE8" stroke="#171717"/><rect x="16" y="84" width="110" height="34" fill="#ececE8" stroke="#171717"/>
               <text x="71" y="56" text-anchor="middle" style="font-size:13px">Sensor data</text><text x="71" y="106" text-anchor="middle" style="font-size:13px">Map</text>
-              <rect x="170" y="24" width="250" height="104" fill="#16211e"/><text class="inv" x="295" y="81" text-anchor="middle" style="font-size:14px">End-to-end network</text>
-              <rect x="454" y="59" width="92" height="34" fill="#e9ede8" stroke="#16211e"/><text x="500" y="81" text-anchor="middle" style="font-size:13px">Controls</text>
-              <g stroke="#16211e" stroke-width="1.5" fill="none"><path d="M126 51l44 14M126 101l44-14M420 76h34"/></g>
+              <rect x="170" y="24" width="250" height="104" fill="#171717"/><text class="inv" x="295" y="81" text-anchor="middle" style="font-size:14px">End-to-end network</text>
+              <rect x="454" y="59" width="92" height="34" fill="#ececE8" stroke="#171717"/><text x="500" y="81" text-anchor="middle" style="font-size:13px">Controls</text>
+              <g stroke="#171717" stroke-width="1.5" fill="none"><path d="M126 51l44 14M126 101l44-14M420 76h34"/></g>
             </svg>
             <h3>End-to-end</h3>
             <ul>
@@ -390,7 +390,7 @@
     <div class="wrap row">
       <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
       <div><b>Site</b><ul><li><a href="../work.html">Work</a></li><li><a href="../research.html">Research</a></li><li><a href="../writing.html">Writing</a></li></ul></div>
-      <div><b>More</b><ul><li><a href="../dresden.html">TU Dresden projects</a></li><li><a href="../archive/index.html">Architecture archive</a></li><li><a href="../system.html">Design system</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="../dresden.html">TU Dresden projects</a></li><li><a href="../archive/index.html">Architecture archive</a></li><li><a href="../system.html">Design system</a></li><li><a href="../brand.html">Brand</a></li></ul></div>
       <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="../resume.html">Resume</a></li></ul></div>
     </div>
   </footer>

@@ -40,7 +40,7 @@
     .intro-links a { display: inline-block; padding-block: var(--s2); }
 
     /* the figure beside the introduction: a published figure, framed like every other plate */
-    .mat { grid-column: 3 / 5; margin: 0; border: 1px solid var(--line-strong); background: var(--surface); }
+    .mat { grid-column: 3 / 5; margin: 0; border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--surface); overflow: hidden; }
     .mat a { display: block; }
     .mat img { display: block; width: 100%; height: auto; }
     .mat figcaption {
@@ -74,7 +74,8 @@
     .shot {
       grid-column: 1 / 4;
       aspect-ratio: 16 / 8.6;
-      border: 1px solid var(--line-strong);
+      border: 1px solid var(--edge);
+      border-radius: var(--r-card);
       background: var(--paper-2);
       overflow: hidden;
     }
@@ -86,7 +87,7 @@
     .proj:hover .shot img { transform: scale(1.02); }
     .proj:hover .shot { border-color: var(--ink); }
 
-    .tb { border: 1px solid var(--ink); background: var(--paper); padding: var(--s4); }
+    .tb { border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--surface); padding: var(--s4); overflow: hidden; }
     .tb-no { font-size: var(--t-small); font-weight: 500; color: var(--accent); margin-bottom: var(--s2); }
     .tb h3 { font-size: var(--t-h3); line-height: 1.15; }
     .proj:hover .tb h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
@@ -118,7 +119,7 @@
     .shot--sheet { background: #e7e5df; }
 
     /* one banner card for the rest of a section (F13) */
-    .more-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s1) var(--s5); align-items: baseline; margin-top: var(--s6); padding: var(--s4) var(--s5); border: 1px solid var(--ink); background: var(--paper); color: var(--ink); text-decoration: none; }
+    .more-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: var(--s1) var(--s5); align-items: baseline; margin-top: var(--s6); padding: var(--s4) var(--s5); border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--paper); color: var(--ink); text-decoration: none; }
     .more-card .more-n { grid-row: 1 / 3; align-self: center; font-family: var(--mono); font-size: var(--t-small); color: var(--accent); }
     .more-card b { font-size: var(--t-h3); font-weight: 600; line-height: 1.2; }
     .more-card .more-list { grid-column: 2; font-size: var(--t-meta); color: var(--ink-2); }
@@ -132,7 +133,7 @@
       display: grid;
       place-items: center;
       border-style: dashed;
-      background: repeating-linear-gradient(135deg, transparent 0 11px, rgba(22, 33, 30, 0.07) 11px 12px);
+      background: repeating-linear-gradient(135deg, transparent 0 11px, rgba(23, 23, 23, 0.07) 11px 12px);
     }
     .shot--ph span { padding: var(--s2) var(--s3); background: var(--paper); border: 1px solid var(--line-strong); font-size: var(--t-small); color: var(--ink-2); }
     .tile--ph h3 { color: var(--ink-2); }
@@ -143,7 +144,7 @@
     .soon b { font-weight: 600; }
     .soon span { color: var(--ink-2); }
     .soon i { font-style: normal; font-size: var(--t-small); color: var(--ink-2); }
-    .soon em { font-style: normal; font-size: var(--t-small); padding: var(--s2) var(--s3); border: 1px dashed var(--line-strong); color: var(--ink-2); white-space: nowrap; }
+    .soon em { font-style: normal; font-size: var(--t-small); padding: 2px var(--s3); border: 1.5px dashed var(--line-strong); border-radius: 999px; color: var(--ink-2); white-space: nowrap; }
 
     .sub { margin: var(--s7) 0 var(--s5); padding-inline: var(--cell); font-size: var(--t-meta); font-weight: 600; letter-spacing: 0; color: var(--ink-2); }
     .sub + .tiles { margin-top: 0; }
@@ -154,7 +155,7 @@
     .aside { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s2); align-items: center; margin-bottom: var(--s5); }
     .aside-line { grid-column: 1 / 3; padding-inline: var(--cell); font-size: clamp(1.3rem, 1rem + 1vw, 1.75rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; }
     .aside-line.solo { margin-bottom: var(--s5); }
-    .aside-pic { grid-column: 3 / 5; display: block; padding: var(--s4); border: 1px solid var(--line-strong); background: var(--surface); }
+    .aside-pic { grid-column: 3 / 5; display: block; padding: var(--s4); border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--surface); }
     .aside-pic img { display: block; width: 100%; height: auto; }
 
     .lists { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
@@ -204,7 +205,7 @@
     }
   </style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
-  <meta name="theme-color" content="#f4f6f3">
+  <meta name="theme-color" content="#f7f7f5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Niraj Kamal Karunanidhi">
   <meta property="og:description" content="Niraj Kamal Karunanidhi: software engineer working on robotics, computer vision and foundation-model research, with research in computational geometry and a training in architecture.">
@@ -388,7 +389,7 @@
     <div class="wrap row">
       <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
       <div><b>Site</b><ul><li><a href="work.html">Work</a></li><li><a href="research.html">Research</a></li><li><a href="writing.html">Writing</a></li></ul></div>
-      <div><b>More</b><ul><li><a href="dresden.html">TU Dresden projects</a></li><li><a href="archive/index.html">Architecture archive</a></li><li><a href="system.html">Design system</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="dresden.html">TU Dresden projects</a></li><li><a href="archive/index.html">Architecture archive</a></li><li><a href="system.html">Design system</a></li><li><a href="brand.html">Brand</a></li></ul></div>
       <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="resume.html">Resume</a></li></ul></div>
     </div>
   </footer>

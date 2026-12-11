@@ -8,10 +8,9 @@
   <meta name="description" content="Nine architecture, urban design and research projects from a 2020 research exchange at TU Dresden and an internship with Ruairí O'Brien, shown as drawing plates.">
   <link rel="stylesheet" href="assets/system.css">
   <style>
-    /* Page quirk: architectural plates with a title block, and a magenta accent
-       taken from the auxetic tessellation drawings. Everything else is system.css. */
+    /* Page quirk: architectural plates with a title block. The accent is the
+       site's one servo blue (brand, D65); everything else is system.css. */
     :root {
-      --accent: #a8176b;
       --sheet: #ffffff;
     }
 
@@ -38,8 +37,10 @@
       align-self: start;
       display: flex;
       flex-direction: column;
-      background: var(--paper);
-      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      border: 1px solid var(--edge);
+      border-radius: var(--r-card);
+      overflow: hidden;
     }
 
     .shot-btn {
@@ -105,8 +106,10 @@
     /* title block */
     .tb {
       align-self: start;
-      background: var(--paper);
-      border: 1px solid var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--edge);
+      border-radius: var(--r-card);
+      overflow: hidden;
     }
 
     .tb--end {
@@ -238,7 +241,7 @@
     }
 
     .lb::backdrop {
-      background: rgba(22, 33, 30, 0.84);
+      background: rgba(23, 23, 23, 0.84);
     }
 
     .lb-img {
@@ -305,7 +308,7 @@
     }
   </style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
-  <meta name="theme-color" content="#f4f6f3">
+  <meta name="theme-color" content="#f7f7f5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects from Germany · Niraj Kamal Karunanidhi">
   <meta property="og:description" content="Nine architecture, urban design and research projects from a 2020 research exchange at TU Dresden and an internship with Ruairí O'Brien, shown as drawing plates.">
@@ -675,7 +678,7 @@
     <div class="wrap row">
       <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
       <div><b>Site</b><ul><li><a href="work.html">Work</a></li><li><a href="research.html">Research</a></li><li><a href="writing.html">Writing</a></li></ul></div>
-      <div><b>More</b><ul><li><a href="dresden.html" aria-current="page">TU Dresden projects</a></li><li><a href="archive/index.html">Architecture archive</a></li><li><a href="system.html">Design system</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="dresden.html" aria-current="page">TU Dresden projects</a></li><li><a href="archive/index.html">Architecture archive</a></li><li><a href="system.html">Design system</a></li><li><a href="brand.html">Brand</a></li></ul></div>
       <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="resume.html">Resume</a></li></ul></div>
     </div>
   </footer>

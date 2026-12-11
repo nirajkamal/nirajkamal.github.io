@@ -204,7 +204,7 @@
     .onphoto-head .sec-title { margin-bottom: var(--s3); }
     .onphoto-head p { max-width: 62ch; color: var(--ink-2); }
     .onphoto-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); padding-inline: var(--cell); }
-    .xcard { margin: 0; display: flex; flex-direction: column; padding: var(--s2); background: #fcfcfc; border: 1px solid #e4e4e4; border-radius: 16px; }
+    .xcard { margin: 0; display: flex; flex-direction: column; padding: var(--s2); background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r-card); }
     .xcard a { display: block; overflow: hidden; border-radius: 10px; background: var(--paper-2); }
     .xcard img { display: block; width: 100%; height: auto; }
     .xcard figcaption { padding: var(--s3) var(--s2) var(--s2); }
@@ -218,7 +218,7 @@
     @media (max-width: 560px) { .onphoto-grid { grid-template-columns: 1fr; padding-inline: 0; } .xcard--in { grid-column: auto; } }
   </style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
-  <meta name="theme-color" content="#f4f6f3">
+  <meta name="theme-color" content="#f7f7f5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Computer vision basics: pixels and convolution · Niraj Kamal Karunanidhi">
   <meta property="og:description" content="Pixels, convolution, kernels, edges, stride, padding and pooling, computed on one 12 by 12 image.">
@@ -556,7 +556,7 @@
     <div class="wrap row">
       <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
       <div><b>Site</b><ul><li><a href="../work.html">Work</a></li><li><a href="../research.html">Research</a></li><li><a href="../writing.html">Writing</a></li></ul></div>
-      <div><b>More</b><ul><li><a href="../dresden.html">TU Dresden projects</a></li><li><a href="../archive/index.html">Architecture archive</a></li><li><a href="../system.html">Design system</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="../dresden.html">TU Dresden projects</a></li><li><a href="../archive/index.html">Architecture archive</a></li><li><a href="../system.html">Design system</a></li><li><a href="../brand.html">Brand</a></li></ul></div>
       <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="../resume.html">Resume</a></li></ul></div>
     </div>
   </footer>
@@ -723,9 +723,9 @@ var CV = (function () {
   var N = 12;
   var C = 30; // cell side in viewBox units
   var IMG = CV.makeImage(N);
-  var INK = '#16211e';
+  var INK = '#171717';
   var INK3 = '#74817c';
-  var PAPER = '#f4f6f3';
+  var PAPER = '#f7f7f5';
   var BASE = [233, 237, 232];   // --paper-2
   var RED = [200, 64, 43];      // --mountain, positive
   var BLUE = [43, 98, 200];     // --valley, negative

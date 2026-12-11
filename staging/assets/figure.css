@@ -38,6 +38,8 @@
 
 /* the panel a figure sits in */
 .fig-panel { background: var(--f-panel); border: 1px solid var(--f-panel-line); }
+/* a whole figure is one piece of card on the mat (brand, D65) */
+.stage.fig-panel { border-color: var(--edge, var(--f-panel-line)); border-radius: var(--r-card, 16px); overflow: hidden; }
 .fig-panel svg { display: block; width: 100%; height: auto; }
 
 /* marks inside an SVG figure */

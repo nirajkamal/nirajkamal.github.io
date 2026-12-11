@@ -15,7 +15,7 @@
     }
   </style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
-  <meta name="theme-color" content="#f4f6f3">
+  <meta name="theme-color" content="#f7f7f5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Programmable geometry using kirigami · Niraj Kamal Karunanidhi">
   <meta property="og:description" content="A preprint on kirigami derived from auxetic mechanisms, shown through its figures.">
@@ -51,19 +51,23 @@
           <p class="kind-line"><span class="tag">Paper</span></p>
           <h1 id="paper-h">Programmable Geometry using Kirigami Derived from Auxetic Mechanisms</h1>
           <p class="sum">The tucks of a folded pattern are cut into flaps, and each flap is locked at a chosen angle. One actuated hinge then carries the flat sheet to a cap, a cylinder, a saddle, a ridge or a bell in simulation.</p>
-          <dl class="data">
-            <dt>Status</dt><dd>Preprint, 2 December 2026</dd>
-            <dt>Where</dt><dd><span class="mono">arXiv:2612.04740</span>, <span class="mono">cs.CG</span></dd>
-            <dt>Author</dt><dd>Niraj Kamal Karunanidhi</dd>
-            <dt>Length</dt><dd>45 pages, 33 figures</dd>
-          </dl>
+          <p class="paper-authors"><b>Niraj Kamal Karunanidhi</b></p>
+          <p class="paper-affil"><span>Georgia Institute of Technology</span></p>
+          <p class="paper-venue">arXiv preprint, 2 December 2026. <span class="mono">arXiv:2612.04740 [cs.CG]</span>. 45 pages, 33 figures.</p>
           <div class="paper-links">
-            <a class="btn btn--paper" href="https://arxiv.org/abs/2612.04740">Abstract on arXiv</a>
-            <a class="btn btn--ghost" href="https://arxiv.org/html/2612.04740v1">Read the HTML version</a>
+            <a class="btn btn--solid" href="https://arxiv.org/pdf/2612.04740v1">PDF</a>
+            <a class="btn" href="https://arxiv.org/abs/2612.04740">arXiv</a>
+            <a class="btn" href="https://arxiv.org/html/2612.04740v1">HTML version</a>
+            <a class="btn" href="#cite">Cite</a>
           </div>
         </div>
       </div>
       <div class="wrap">
+        <section class="abstract" aria-labelledby="abstract-h">
+          <h2 id="abstract-h">Abstract</h2>
+          <p>An auxetic mechanism is a structure with a negative Poisson's ratio. This means that when it is stretched in one direction, it also expands in the others. Such mechanisms have a wide range of applications, from meta-biomaterials to architecture, across different scales. Mechanisms with rotating elements, plates turning at shared corners, can open unevenly, so a flat sheet can become doubly curved. However, they are limited by the need for many parts joined by ball joints or compliant hinges, and by the shape, which needs a guide or is fixed by the cut. Many of these mechanisms have an equivalent folded origami tessellation, with tucks filling the voids between plates. Kirigami with folded hinges at the tips of line cuts exists, but its creases join two plates over a small width of material. We instead derive a family of kirigami from the mechanism's open state. Cutting specific folds of the tucks into flaps keeps the material of the tucks, and three full-length hinges replace each ball joint. Further, locking the flap-to-plate hinges at a chosen angle, the flap angle, sets each joint axis. This controls the trajectory of the sheet from flat to its target shape and reduces the number of free hinges needed. We explore different methods to program this trajectory. In elastic simulations, one actuated hinge moves flat sheets into a cap, a cylinder, a saddle, a ridge and a bell, without intersections and below 0.1% plate strain. We further study the individual loops of these kirigami, the six plates around a void, which form a Bricard linkage, a mobile loop of six hinges, when their joints alternate between two flap angles. We also show, with a three-layer paper prototype with free flap hinges, that this kirigami can serve as the individual layers of a programmable multilayered auxetic mechanism.</p>
+          <p class="abstract-src">From arXiv:2612.04740v1</p>
+        </section>
         <div class="plates">
           <figure class="plate s6 pad">
             <a href="../assets/research/kirigami-fig03-conversion.png"><img src="../assets/research/kirigami-fig03-conversion.png" width="850" height="549" loading="lazy" alt="Five patterns, each shown as an auxetic mechanism, an origami tessellation, the kirigami as cut, and the kirigami folded."></a>
@@ -86,6 +90,28 @@
             <figcaption><b>Fig. 16</b> Sheets programmed point by point for five targets.</figcaption>
           </figure>
         </div>
+        <section class="cite" id="cite" aria-labelledby="cite-h">
+          <h2 id="cite-h">Cite</h2>
+          <div class="cite-body">
+            <div class="cite-row">
+              <p class="cite-plain" id="cite-plain">Niraj Kamal Karunanidhi. Programmable Geometry using Kirigami Derived from Auxetic Mechanisms. arXiv preprint arXiv:2612.04740, 2026.</p>
+              <button class="btn cite-copy" type="button" data-copy="cite-plain">Copy</button>
+            </div>
+            <div class="cite-box">
+              <div class="cite-bar"><span>BibTeX</span><button class="btn cite-copy" type="button" data-copy="cite-bib">Copy</button></div>
+<pre id="cite-bib" tabindex="0" aria-label="BibTeX">@misc{karunanidhi2026kirigami,
+  title         = {Programmable Geometry using Kirigami Derived from Auxetic Mechanisms},
+  author        = {Karunanidhi, Niraj Kamal},
+  year          = {2026},
+  eprint        = {2612.04740},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CG},
+  doi           = {10.48550/arXiv.2612.04740},
+  url           = {https://arxiv.org/abs/2612.04740}
+}</pre>
+            </div>
+          </div>
+        </section>
         <nav class="story-next" aria-label="More research">
           <a href="../research.html">All research</a>
         </nav>
@@ -97,11 +123,12 @@
     <div class="wrap row">
       <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
       <div><b>Site</b><ul><li><a href="../work.html">Work</a></li><li><a href="../research.html">Research</a></li><li><a href="../writing.html">Writing</a></li></ul></div>
-      <div><b>More</b><ul><li><a href="../dresden.html">TU Dresden projects</a></li><li><a href="../archive/index.html">Architecture archive</a></li><li><a href="../system.html">Design system</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="../dresden.html">TU Dresden projects</a></li><li><a href="../archive/index.html">Architecture archive</a></li><li><a href="../system.html">Design system</a></li><li><a href="../brand.html">Brand</a></li></ul></div>
       <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="../resume.html">Resume</a></li></ul></div>
     </div>
   </footer>
 </div>
+<script src="../assets/cite.js" defer></script>
 <script src="../assets/search.js" defer></script>
 <script src="../assets/staging-feedback.js" defer></script>
 </body>

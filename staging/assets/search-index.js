@@ -37,7 +37,7 @@ window.SITE_SEARCH = [
 "g": "Research",
 "t": "Humanscapes Habitat",
 "d": "Thirteen months of hourly measurements in occupied apartments in Auroville, India, with the slides from the conference talk.",
-"w": "The building and the climate Instrumentation Measurements Results Damping and time lag Thermal comfort Electricity use and solar production The code Inputs Outputs Sources PLEA 2022, Santiago. Paper on ResearchGate S. Ayer-Guigan, R. Prasad, N. Kamal K Auroville Design Consultants, CSR Auroville, and IIT Roorkee Building-performance on GitHub"
+"w": "Abstract The building and the climate Instrumentation Measurements Results Damping and time lag Thermal comfort Electricity use and solar production The code Inputs Outputs Cite Sources "
 },
 {
 "u": "blog/shape-grammars.html",
@@ -69,7 +69,7 @@ window.SITE_SEARCH = [
 "g": "Research",
 "t": "Programmable multi-layered auxetic mechanisms",
 "d": "Kagome tessellations are stacked in two or three layers and joined between the layers. The layer pairing decides whether the stack controls scale, curvature or both, and one actuator can drive it.",
-"w": " Published, open access Journal of Materials Science 58(33), 13253 to 13268, 2023 N. K. Karunanidhi, M. Sobczyk, S. Wiesenhütter, T. Wallmersperger, J. R. Noennig TU Dresden"
+"w": "Abstract Cite "
 },
 {
 "u": "projects/bus-stand.html",
@@ -125,7 +125,7 @@ window.SITE_SEARCH = [
 "g": "Research",
 "t": "Programmable Geometry using Kirigami Derived from Auxetic Mechanisms",
 "d": "The tucks of a folded pattern are cut into flaps, and each flap is locked at a chosen angle. One actuated hinge then carries the flat sheet to a cap, a cylinder, a saddle, a ridge or a bell in simulation.",
-"w": " Preprint, 2 December 2026 arXiv:2612.04740 , cs.CG Niraj Kamal Karunanidhi 45 pages, 33 figures"
+"w": "Abstract Cite "
 },
 {
 "u": "projects/nauprostir.html",

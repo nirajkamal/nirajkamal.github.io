@@ -28,22 +28,8 @@
     .sheets .media.sheet-ground { background: #e7e5df; }
     .sheets .media.sheet-ground img { object-fit: contain; padding: var(--s3); }
 
-    /* every research card is a sheet with one corner folded over; the fold opens further on hover */
+    /* every research card carries its type tag top right, as on Work and Home (D58) */
     .sheet-card { position: relative; }
-
-    .sheet-card::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 34px;
-      height: 34px;
-      background: linear-gradient(225deg, var(--paper) 50%, #cfd6d1 50%);
-      transform-origin: top right;
-      transition: transform 180ms ease-out;
-    }
-
-    a.sheet-card:hover::after { transform: scale(1.5); }
 
     .notes {
       display: grid;
@@ -86,9 +72,6 @@
       .threads i { text-align: left; }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .sheet-card::after { transition: none; }
-    }
 
     @media (max-width: 1000px) {
       .notes, .notes.three { grid-template-columns: 1fr 1fr; }
@@ -110,7 +93,7 @@
     }
   </style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
-  <meta name="theme-color" content="#f4f6f3">
+  <meta name="theme-color" content="#f7f7f5">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Research · Niraj Kamal Karunanidhi">
   <meta property="og:description" content="Papers, projects and talks by Niraj Kamal Karunanidhi, including a preprint on kirigami derived from auxetic mechanisms.">
@@ -150,6 +133,7 @@
         <h2 id="papers-h">Papers and projects</h2>
         <div class="sheets">
           <a class="card sheet-card" id="paper" href="projects/kirigami.html">
+            <span class="tag">Paper</span>
             <div class="media fit"><img src="assets/research/kirigami-fig20-prototype.png" width="409" height="312" alt="Four photographs of a folded paper kirigami prototype with servo wires."></div>
             <div class="card-body">
               <p class="card-meta">Preprint, arXiv, December 2026</p>
@@ -158,6 +142,7 @@
             </div>
           </a>
           <a class="card sheet-card" id="auxetic" href="projects/auxetic-mechanisms.html">
+            <span class="tag">Paper</span>
             <div class="media"><img src="assets/dresden/adam-auxetic-tessellation.jpg" width="1216" height="952" loading="lazy" alt="An auxetic tessellation of pink quadrilateral plates opening into a curved outline."></div>
             <div class="card-body">
               <p class="card-meta">Journal of Materials Science, 2023</p>
@@ -166,6 +151,7 @@
             </div>
           </a>
           <a class="card sheet-card" id="humanscapes" href="blog/humanscapes.html">
+            <span class="tag">Paper</span>
             <div class="media"><img src="assets/research/humanscapes/building.jpg" width="1713" height="960" loading="lazy" alt="Three-storey apartment buildings in brick and concrete with vaulted roofs, seen across a lawn."></div>
             <div class="card-body">
               <p class="card-meta">PLEA 2022, Santiago</p>
@@ -174,6 +160,7 @@
             </div>
           </a>
           <a class="card sheet-card" id="destech" href="projects/destech.html">
+            <span class="tag">Project</span>
             <div class="media sheet-ground"><img src="assets/research/destech/city-model.jpg" width="1800" height="1329" loading="lazy" alt="Isometric drawing of a city block with an elevated train, a hospital, factories, a stacked farm and houses."></div>
             <div class="card-body">
               <p class="card-meta">DesTech Challenge 2017</p>
@@ -235,7 +222,7 @@
     <div class="wrap row">
       <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
       <div><b>Site</b><ul><li><a href="work.html">Work</a></li><li><a href="research.html">Research</a></li><li><a href="writing.html">Writing</a></li></ul></div>
-      <div><b>More</b><ul><li><a href="dresden.html">TU Dresden projects</a></li><li><a href="archive/index.html">Architecture archive</a></li><li><a href="system.html">Design system</a></li></ul></div>
+      <div><b>More</b><ul><li><a href="dresden.html">TU Dresden projects</a></li><li><a href="archive/index.html">Architecture archive</a></li><li><a href="system.html">Design system</a></li><li><a href="brand.html">Brand</a></li></ul></div>
       <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="resume.html">Resume</a></li></ul></div>
     </div>
   </footer>
