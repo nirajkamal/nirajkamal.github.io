@@ -312,3 +312,60 @@
 
 /* the credit line of a caption: same slot and type as on the posts (D47) */
 .plate figcaption > span { display: block; margin-top: var(--s1); font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); }
+
+
+/* parts as cards (H11): three soft cards in a row, each a picture with its name and
+   one observation at the bottom. Nothing to press; composition from the MRS poster. */
+.pcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+.pcard { margin: 0; display: flex; flex-direction: column; padding: var(--s3); background: #fcfcfc; border: 1px solid #e4e4e4; border-radius: 18px; }
+.pcard-pic { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 10px; background: var(--ink); }
+.pcard-pic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 300ms var(--ease); }
+.pcard-pic:hover img { transform: scale(1.02); }
+.pcard figcaption { display: grid; grid-template-columns: auto 1fr; gap: var(--s1) var(--s3); align-items: center; padding: var(--s4) var(--s2) var(--s2); }
+.pcard-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: #5e5e5e; color: #fff; font-size: 0.8rem; font-weight: 700; }
+.pcard h3 { font-size: var(--t-h3); font-style: italic; font-weight: 700; line-height: 1.15; }
+.pcard p { grid-column: 1 / -1; margin-top: var(--s2); font-size: var(--t-meta); color: var(--ink-2); }
+@media (max-width: 760px) {
+  .pcards { grid-template-columns: 1fr; }
+  .pcard-pic { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) { .pcard-pic img { transition: none; } }
+
+
+/* a sheet redrawn as a figure (H12, D55): one large drawing with labels at its parts,
+   soft cards around it with one idea each, and one tinted panel. From the MRS poster. */
+.eco { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s5); align-items: start; }
+.eco-top, .eco-who { grid-column: 1 / -1; }
+.eco-lead { max-width: 68ch; font-size: 1.05rem; color: var(--ink-2); }
+.eco-hero { margin: 0; position: sticky; top: 84px; }
+.eco-hero svg { display: block; width: 100%; height: auto; }
+.eco-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+.eco-card { padding: var(--s5); background: #fcfcfc; border: 1px solid #e4e4e4; border-radius: 18px; }
+.eco-card h3 { display: flex; align-items: center; gap: var(--s3); font-size: var(--t-h3); font-style: italic; font-weight: 700; line-height: 1.15; }
+.eco-n { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 8px; font-style: normal; font-size: 0.9rem; font-weight: 700; color: #222; }
+.eco-n.n1 { background: #fca8a8; } .eco-n.n2 { background: #a8b4f0; } .eco-n.n3 { background: #f0e4b4; } .eco-n.n4 { background: #c0f0a8; }
+.eco-card p { margin-top: var(--s3); font-size: var(--t-meta); color: var(--ink-2); }
+.eco-card ul { margin: var(--s3) 0 0; padding: 0; list-style: none; font-size: var(--t-meta); }
+.eco-card li { padding: var(--s2) 0; border-top: 1px solid #e4e4e4; color: var(--ink-2); }
+.eco-card li b { color: var(--ink); font-weight: 600; }
+.eco-gear { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); align-items: start; margin-top: var(--s4); }
+.eco-gear img { display: block; width: 100%; height: auto; padding: var(--s2); aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 8px; border: 1px solid #e4e4e4; }
+.eco-who { padding: var(--s5); background: #efefec; border-radius: 18px; }
+.eco-pill { display: inline-block; padding: 3px 14px; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; font-size: var(--t-meta); font-weight: 600; }
+.eco-who ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); margin: var(--s4) 0 0; padding: 0; list-style: none; font-size: var(--t-meta); color: var(--ink-2); }
+.eco-who li { display: flex; gap: var(--s3); }
+.eco-who i { flex: none; width: 22px; height: 22px; border-radius: 7px; }
+.eco-who b { color: var(--ink); }
+/* the first two cards are short and wide; the two lists of five sit side by side under them */
+.eco-card:nth-child(1), .eco-card:nth-child(2) { grid-column: 1 / -1; }
+.eco-card:nth-child(1) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--s5); align-items: start; }
+.eco-card:nth-child(1) > h3, .eco-card:nth-child(1) > p { grid-column: 1 / -1; }
+.eco-card:nth-child(1) > .eco-gear { grid-template-columns: 1fr; margin-top: var(--s3); }
+.eco-card:nth-child(1) > .eco-gear img { aspect-ratio: 5 / 2; }
+.eco-card:nth-child(2) ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s5); }
+@media (max-width: 900px) {
+  .eco { grid-template-columns: 1fr; }
+  .eco-hero { position: static; max-width: 460px; }
+  .eco-who ul { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) { .eco-cards { grid-template-columns: 1fr; } .eco-card:nth-child(1) { display: block; } .eco-card:nth-child(1) > .eco-gear { grid-template-columns: repeat(3, 1fr); } .eco-card:nth-child(1) > .eco-gear img { aspect-ratio: 4 / 3; } .eco-card:nth-child(2) ul { display: block; } }

@@ -196,6 +196,26 @@
       .scrolly .steps { padding: var(--s5) var(--cell) var(--s6); }
       .scrolly .step { min-height: calc(var(--vh) * 30); }
     }
+
+    /* 6: the kernels on a photograph. One input and six results, each a soft card
+       with its name and its use at the bottom (composition from the MRS poster). */
+    .onphoto { border-top: 1px solid var(--line); padding-block: var(--s7) var(--s8); }
+    .onphoto-head { padding-inline: var(--cell); margin-bottom: var(--s6); }
+    .onphoto-head .sec-title { margin-bottom: var(--s3); }
+    .onphoto-head p { max-width: 62ch; color: var(--ink-2); }
+    .onphoto-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); padding-inline: var(--cell); }
+    .xcard { margin: 0; display: flex; flex-direction: column; padding: var(--s2); background: #fcfcfc; border: 1px solid #e4e4e4; border-radius: 16px; }
+    .xcard a { display: block; overflow: hidden; border-radius: 10px; background: var(--paper-2); }
+    .xcard img { display: block; width: 100%; height: auto; }
+    .xcard figcaption { padding: var(--s3) var(--s2) var(--s2); }
+    .xcard h3 { font-size: 1.05rem; font-style: italic; font-weight: 700; }
+    .xcard p { margin-top: var(--s1); font-size: var(--t-small); line-height: 1.45; color: var(--ink-2); }
+    .xcard--in { grid-column: span 2; grid-row: span 2; }
+    .xcard--in a { flex: 1; }
+    .xcard--in img { height: 100%; object-fit: cover; }
+    .xcard--in h3 { font-size: var(--t-h3); }
+    @media (max-width: 1000px) { .onphoto-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .xcard--in { grid-row: auto; } }
+    @media (max-width: 560px) { .onphoto-grid { grid-template-columns: 1fr; padding-inline: 0; } .xcard--in { grid-column: auto; } }
   </style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
   <meta name="theme-color" content="#f4f6f3">
@@ -227,7 +247,7 @@
     <div class="wrap">
       <div class="row post-head">
         <div class="c2">
-          <p class="post-kind">Visual explainer · part 1</p>
+          <p class="post-kind"><span class="tag">Blog</span> Visual explainer, part 1</p>
           <h1>Computer vision basics: pixels and convolution</h1>
           <p class="lead">An image is a grid of numbers. A kernel of nine weights, moved across the grid, gives blur, sharpening and edges.</p>
           <p class="post-meta">About 5 minutes</p>
@@ -240,7 +260,7 @@
 
     <!-- 1. Pixels are numbers -->
     <div class="wrap">
-      <section class="scrolly" id="s1">
+      <section class="scrolly scrolly--card" id="s1">
         <figure class="figure stage">
           <div class="fig fig--pixels">
             <div class="panel">
@@ -278,7 +298,7 @@
 
     <!-- 2. Convolution -->
     <div class="wrap">
-      <section class="scrolly" id="s2">
+      <section class="scrolly scrolly--card" id="s2">
         <figure class="figure stage">
           <div class="fig fig--conv">
             <div class="panel" data-a="in">
@@ -328,7 +348,7 @@
 
     <!-- 3. Same loop, different kernels -->
     <div class="wrap">
-      <section class="scrolly" id="s3">
+      <section class="scrolly scrolly--card" id="s3">
         <figure class="figure stage">
           <div class="fig fig--kernels">
             <div class="panel" data-a="in">
@@ -377,7 +397,7 @@
 
     <!-- 4. Edges -->
     <div class="wrap">
-      <section class="scrolly" id="s4">
+      <section class="scrolly scrolly--card" id="s4">
         <figure class="figure stage">
           <div class="fig fig--edges">
             <div class="panel" id="e0">
@@ -435,7 +455,7 @@
 
     <!-- 5. Stride, padding, pooling -->
     <div class="wrap">
-      <section class="scrolly" id="s5">
+      <section class="scrolly scrolly--card" id="s5">
         <figure class="figure stage">
           <div class="fig fig--size">
             <div class="panel" data-a="in">
@@ -477,6 +497,46 @@
             <h3>Max pool keeps the largest</h3>
             <p>Each 2&nbsp;×&nbsp;2 block becomes one cell holding its maximum.</p>
           </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 6. The same kernels on a photograph (H5) -->
+    <div class="wrap">
+      <section class="onphoto" aria-labelledby="onphoto-h">
+        <div class="onphoto-head">
+          <h2 class="sec-title" id="onphoto-h">The same kernels on a photograph</h2>
+          <p>The 12 by 12 disc is small enough to check by hand. These are the same six operations on a photograph 720 pixels wide, and what each one is used for.</p>
+        </div>
+        <div class="onphoto-grid">
+          <figure class="xcard xcard--in">
+            <a href="../assets/explainers/cv-basics/photo-input.jpg"><img src="../assets/explainers/cv-basics/photo-input.jpg" width="720" height="400" loading="lazy" alt="Greyscale photograph of three-storey apartment buildings with vaulted roofs and an outside stair"></a>
+            <figcaption><h3>Input</h3><p>Humanscapes Habitat, Auroville, in greyscale: one number per pixel.</p></figcaption>
+          </figure>
+          <figure class="xcard">
+            <a href="../assets/explainers/cv-basics/photo-blur.jpg"><img src="../assets/explainers/cv-basics/photo-blur.jpg" width="720" height="400" loading="lazy" alt="The photograph blurred: railings and brick joints are gone, the large shapes remain"></a>
+            <figcaption><h3>Box blur</h3><p>The 3 × 3 average, applied four times. Used to remove sensor noise before any other step, and to hide a face or a number plate.</p></figcaption>
+          </figure>
+          <figure class="xcard">
+            <a href="../assets/explainers/cv-basics/photo-sharpen.jpg"><img src="../assets/explainers/cv-basics/photo-sharpen.jpg" width="720" height="400" loading="lazy" alt="The photograph sharpened: railings, stairs and foliage stand out"></a>
+            <figcaption><h3>Sharpen</h3><p>Fine detail and lettering get easier to read. Noise gets stronger too.</p></figcaption>
+          </figure>
+          <figure class="xcard">
+            <a href="../assets/explainers/cv-basics/photo-sobel-x.jpg"><img src="../assets/explainers/cv-basics/photo-sobel-x.jpg" width="720" height="400" loading="lazy" alt="Sobel x response: vertical columns and wall edges drawn in red and blue on white"></a>
+            <figcaption><h3>Sobel x</h3><p>Responds to vertical lines: columns, wall ends, door frames, lane markings ahead of a car.</p></figcaption>
+          </figure>
+          <figure class="xcard">
+            <a href="../assets/explainers/cv-basics/photo-sobel-y.jpg"><img src="../assets/explainers/cv-basics/photo-sobel-y.jpg" width="720" height="400" loading="lazy" alt="Sobel y response: floor slabs, roof vaults and steps drawn in red and blue on white"></a>
+            <figcaption><h3>Sobel y</h3><p>Responds to horizontal lines: floor slabs, steps, the horizon.</p></figcaption>
+          </figure>
+          <figure class="xcard">
+            <a href="../assets/explainers/cv-basics/photo-edges.jpg"><img src="../assets/explainers/cv-basics/photo-edges.jpg" width="720" height="400" loading="lazy" alt="Black outlines of the buildings on white"></a>
+            <figcaption><h3>Edges</h3><p>Magnitude above a threshold leaves the outline alone. Classical pipelines start here to find documents, lanes and object boundaries.</p></figcaption>
+          </figure>
+          <figure class="xcard">
+            <a href="../assets/explainers/cv-basics/photo-maxpool.jpg"><img src="../assets/explainers/cv-basics/photo-maxpool.jpg" width="720" height="400" loading="lazy" alt="A coarse, blocky version of the photograph in which the buildings are still recognisable"></a>
+            <figcaption><h3>Max pool</h3><p>Each 8 × 8 block keeps its largest value, so each side is an eighth as long and the building is still there. Convolutional networks shrink their feature maps this way.</p></figcaption>
+          </figure>
         </div>
       </section>
     </div>
@@ -1024,6 +1084,7 @@ var CV = (function () {
   })();
 })();
 </script>
+<script src="../assets/search.js" defer></script>
 <script src="../assets/staging-feedback.js" defer></script>
 </body>
 </html>

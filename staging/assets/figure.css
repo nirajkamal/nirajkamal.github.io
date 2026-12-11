@@ -27,11 +27,11 @@
   --f-box: #ececE6;
   --f-pill: #e2e2de;
   --f-badge: #5e5e5e;
-  --f-cream: #f1e3b5;
+  --f-cream: #f0e4b4;
   --f-blue: #2f6fd0;
   --f-red: #e8696b;
   /* group fills, pastel then saturated, same order */
-  --f-g1: #ffa9a9; --f-g2: #a9b6f9; --f-g3: #f7a6ea; --f-g4: #c4f2a2; --f-g5: #9fe3da; --f-g6: #ffd0a1;
+  --f-g1: #fca8a8; --f-g2: #a8b4f0; --f-g3: #f0a8e4; --f-g4: #c0f0a8; --f-g5: #9fe3da; --f-g6: #ffd0a1;
   --f-s1: #f0605d; --f-s2: #4f8ff0; --f-s3: #f06bd8; --f-s4: #7cc642; --f-s5: #35b8a8; --f-s6: #f28b50;
   --f-sel: #0d99ff;
 }

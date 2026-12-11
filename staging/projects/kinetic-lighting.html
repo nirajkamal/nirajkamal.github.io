@@ -50,6 +50,7 @@
       <div class="opener opener--ink">
         <div class="opener-pic"><img src="../assets/projects/kinetic-lighting/lead-lamp-lit.jpg" width="1800" height="1177" alt="The lit lamp seen from below: a star of folded paper glowing warm yellow"></div>
         <div class="opener-text">
+          <p class="kind-line"><span class="tag">Project</span></p>
           <h1 id="story-h">Kinetic lighting</h1>
           <p class="sum">A kinetic lamp with an umbrella mechanism as its skeleton. Cream yellow LED strips shine through a folded paper cover that wraps the frame from below.</p>
           <dl class="data">
@@ -64,35 +65,18 @@
       <div class="wrap">
 
         <h2 class="plates-title">Inside the lamp</h2>
-        <div class="inspect" id="inside">
-          <figure class="inspect-stage"><img id="inside-photo" src="../assets/projects/kinetic-lighting/step-4-cross-strips.jpg" alt="Exposed frame with lit strips running along and between its ribs"></figure>
-          <div class="inspect-side">
-            <fieldset>
-              <legend>Take the lamp apart</legend>
-              <label><input type="radio" name="inside" value="1" checked>Frame</label>
-              <label><input type="radio" name="inside" value="2">Cover</label>
-              <label><input type="radio" name="inside" value="0">Lit lamp</label>
-            </fieldset>
-            <div class="inspect-note" aria-live="polite">
-              <h3 id="inside-part">Follow a rib</h3>
-              <p id="inside-detail">A strip of LEDs runs out from the hub. Cross strips carry the light between adjacent ribs.</p>
-            </div>
-          </div>
-        </div>
-
-        <h2 class="plates-title">Three parts</h2>
-        <div class="plates trio">
-          <figure class="plate s2">
-            <a href="../assets/projects/kinetic-lighting/umbrella-frame.jpg"><img src="../assets/projects/kinetic-lighting/umbrella-frame.jpg" width="1012" height="1800" loading="lazy" alt="Bare black umbrella frame standing open, with white strings tied between the ribs"></a>
-            <figcaption><b>Umbrella frame</b> The skeleton and the mechanism.</figcaption>
+        <div class="pcards">
+          <figure class="pcard">
+            <a class="pcard-pic" href="../assets/projects/kinetic-lighting/step-4-cross-strips.jpg"><img src="../assets/projects/kinetic-lighting/step-4-cross-strips.jpg" width="1776" height="1800" loading="lazy" alt="Exposed frame with lit strips running along and between its ribs"></a>
+            <figcaption><b class="pcard-n">1</b><h3>Frame</h3><p>A strip of LEDs runs out from the hub along each rib of the umbrella. Cross strips carry the light between adjacent ribs.</p></figcaption>
           </figure>
-          <figure class="plate s2">
-            <a href="../assets/projects/kinetic-lighting/origami-cover-folded.jpg"><img src="../assets/projects/kinetic-lighting/origami-cover-folded.jpg" width="1327" height="1800" loading="lazy" alt="The white paper cover folded shut into a tall pleated cone, held up by hand"></a>
-            <figcaption><b>Origami pattern</b> The paper cover, folded shut.</figcaption>
+          <figure class="pcard">
+            <a class="pcard-pic" href="../assets/projects/kinetic-lighting/origami-cover-folded.jpg"><img src="../assets/projects/kinetic-lighting/origami-cover-folded.jpg" width="1327" height="1800" loading="lazy" alt="A hand holding the white paper cover folded into a tall pleated cone"></a>
+            <figcaption><b class="pcard-n">2</b><h3>Cover</h3><p>With the frame removed, the pleats close into a narrow bundle. The same folds are visible in the lit lamp.</p></figcaption>
           </figure>
-          <figure class="plate s2">
-            <a href="../assets/projects/kinetic-lighting/lamp-top-lit.jpg"><img src="../assets/projects/kinetic-lighting/lamp-top-lit.jpg" width="1350" height="1800" loading="lazy" alt="The open lamp from above, LED strips glowing along the ribs under the paper"></a>
-            <figcaption><b>The lamp</b> LED strips along the ribs, under the paper.</figcaption>
+          <figure class="pcard">
+            <a class="pcard-pic" href="../assets/projects/kinetic-lighting/lamp-lit-evening.jpg"><img src="../assets/projects/kinetic-lighting/lamp-lit-evening.jpg" width="1800" height="1350" loading="lazy" alt="Looking up at the illuminated folds of the paper lamp"></a>
+            <figcaption><b class="pcard-n">3</b><h3>Lit lamp</h3><p>The ridges are bright, with shadows between them. The paper gives the lamp its pattern.</p></figcaption>
           </figure>
         </div>
 
@@ -178,27 +162,7 @@
     </div>
   </footer>
 </div>
-<script>
-(function () {
-  var dir = '../assets/projects/kinetic-lighting/';
-  var views = [
-    ['lamp-lit-evening.jpg', 'Looking up at the illuminated folds of the paper lamp', 'Light through a fold', 'The ridges are bright, with shadows between them. The paper gives the lamp its pattern.'],
-    ['step-4-cross-strips.jpg', 'Exposed frame with lit strips running along and between its ribs', 'Follow a rib', 'A strip of LEDs runs out from the hub. Cross strips carry the light between adjacent ribs.'],
-    ['origami-cover-folded.jpg', 'A hand holding the white paper cover folded into a tall pleated cone', 'The cover packs down', 'With the frame removed, the pleats close into a narrow bundle. The same folds are visible in the lit lamp.']
-  ];
-  var box = document.getElementById('inside');
-  if (!box) return;
-  views.forEach(function (v) { new Image().src = dir + v[0]; });
-  box.addEventListener('change', function (e) {
-    var v = views[Number(e.target.value)];
-    var photo = document.getElementById('inside-photo');
-    photo.src = dir + v[0];
-    photo.alt = v[1];
-    document.getElementById('inside-part').textContent = v[2];
-    document.getElementById('inside-detail').textContent = v[3];
-  });
-})();
-</script>
+<script src="../assets/search.js" defer></script>
 <script src="../assets/staging-feedback.js" defer></script>
 </body>
 </html>

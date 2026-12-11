@@ -79,10 +79,41 @@
       steps.forEach(function (s, k) {
         s.classList.toggle('is-active', k === i);
       });
+      if (say) fillSay(i);
       if (onStep) onStep(i, steps[i]);
     }
 
     var stage = root.querySelector('.stage');
+
+    // scrolly--card: the figure card carries the words of the active step, so
+    // the picture and its sentence are read in one place. The steps stay in the
+    // page (for scrolling and for screen readers) but are not painted.
+    var say = null;
+    if (stage && root.classList.contains('scrolly--card')) {
+      say = el('div', { class: 'stage-say', 'aria-hidden': 'true' });
+      stage.insertBefore(say, stage.firstChild);
+    }
+
+    function fillSay(i) {
+      var st = steps[i];
+      var title = root.querySelector('.sec-title');
+      var n = st.querySelector('.step-n');
+      var h = st.querySelector('h3');
+      say.textContent = '';
+      if (title) say.appendChild(el('span', { class: 'say-sec', text: title.textContent }));
+      var head = el('div', { class: 'say-head' });
+      if (n) head.appendChild(el('b', { class: 'say-n', text: n.textContent }));
+      if (h) head.appendChild(el('span', { class: 'say-h', text: h.textContent }));
+      say.appendChild(head);
+      Array.prototype.forEach.call(st.querySelectorAll('p'), function (para) {
+        var c = para.cloneNode(true);
+        c.removeAttribute('id');
+        say.appendChild(c);
+      });
+      var dots = el('div', { class: 'say-dots' });
+      steps.forEach(function (x, k) { dots.appendChild(el('i', { class: k === i ? 'on' : null })); });
+      say.appendChild(dots);
+    }
 
     function pick() {
       var mid = window.innerHeight * 0.5;
