@@ -79,7 +79,7 @@
         <h1>Teaching PyTorch with pictures</h1>
         <p class="lead">Seven hands-on labs I designed for the PyTorch Foundation&rsquo;s associate training course, during my internship at IBM Research.</p>
         </div>
-        <figure class="head-fig pic"><a href="../assets/blog/pytorch/network.png"><img src="../assets/blog/pytorch/network.png" width="738" height="670" fetchpriority="high" alt="A neural network drawn as an input box, two hidden layers and an output box, with gradient arrows between the layers."></a></figure>
+        <figure class="head-fig pic" id="fig-network"></figure>
         <dl class="facts">
           <div><dt>At</dt><dd>IBM Research, summer 2025</dd></div>
           <div><dt>Labs</dt><dd>7, in the PyTorch Associate Training course</dd></div>
@@ -109,7 +109,7 @@
           <li><b>Progressive scaffolding.</b> Each step builds on the one before.</li>
           <li><b>Practical examples.</b> Every step is working code, not theory.</li>
         </ul>
-        <div class="pics one"><figure class="pic"><a href="../assets/blog/pytorch/lab-structure.png"><img src="../assets/blog/pytorch/lab-structure.png" width="2000" height="307" loading="lazy" alt="Five steps of a lab in a row: download and prepare the dataset, define the model, choose the loss function and optimizer, train the model, evaluate the model."></a><figcaption>The flow every lab follows, from data to a trained and evaluated model.</figcaption></figure></div>
+        <div class="pics one"><figure class="pic" id="fig-lab-structure"></figure></div>
       </div>
     </section>
 
@@ -140,10 +140,10 @@
         <h2 id="visual-h">A picture for every step</h2>
         <h3>The model class</h3>
         <p class="prose">The labs take apart the inheritance from <code>nn.Module</code>, what <code>__init__()</code> and <code>super().__init__()</code> do, and how layers are registered and joined in the forward pass, so students build models knowing why, not by copying code.</p>
-        <div class="pics one"><figure class="pic"><a href="../assets/blog/pytorch/model-class.png"><img src="../assets/blog/pytorch/model-class.png" width="2000" height="577" loading="lazy" alt="A model class in code, with each line linked to a note and to the layer it creates in a small network diagram."></a><figcaption>Defining a model: each line of the class tied to the layer it builds.</figcaption></figure></div>
+        <div class="pics one"><figure class="pic" id="fig-model-class"></figure></div>
         <h3>Datasets and DataLoaders</h3>
         <p class="prose">The labs show what a DataLoader does, why batching speeds up training, and how batch size affects memory and convergence. They also cover how a Dataset relates to a DataLoader, why data is shuffled, multi-worker loading, and pinned memory for GPU training.</p>
-        <div class="pics"><figure class="pic"><a href="../assets/blog/pytorch/dataset-class.png"><img src="../assets/blog/pytorch/dataset-class.png" width="971" height="533" loading="lazy" alt="A custom Dataset class in code, with notes on __init__, __len__ and __getitem__ and a small table of samples."></a><figcaption>A custom Dataset and the three methods it needs.</figcaption></figure><figure class="pic"><a href="../assets/blog/pytorch/batching.png"><img src="../assets/blog/pytorch/batching.png" width="2000" height="1381" loading="lazy" alt="A table of 50 data points split by a DataLoader into ten batches of five."></a><figcaption>Batching: 50 data points become 10 batches of 5.</figcaption></figure></div>
+        <div class="pics"><figure class="pic" id="fig-dataset-class"></figure><figure class="pic" id="fig-batching"></figure></div>
       </div>
     </section>
 
