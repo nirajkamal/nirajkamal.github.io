@@ -14,6 +14,16 @@
     /* filter: three lines of work plus All */
     .filter { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s6); }
     .filter .btn[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .arch { margin-top: var(--s7); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+    .arch[open] { padding-bottom: var(--s6); }
+    .arch > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s4); padding: var(--s5) var(--cell); cursor: pointer; list-style: none; }
+    .arch > summary::-webkit-details-marker { display: none; }
+    .arch > summary::before { content: '+'; font-family: var(--mono); color: var(--accent); width: 1ch; }
+    .arch[open] > summary::before { content: '\2212'; }
+    .arch-t { font-size: var(--t-h3); font-weight: 600; }
+    .arch-n { font-size: var(--t-meta); color: var(--ink-2); }
+    .arch > summary:hover .arch-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .index--arch { margin-top: 0; }
     .filter-status { margin-top: var(--s3); font-size: var(--t-meta); color: var(--ink-2); }
 
     /* the index: every project is a picture, a name and one line */
@@ -305,6 +315,12 @@
               <p>A folding 3D scanner, haptic gloves and a headset.</p>
             </div>
           </a>
+      </div>
+      <h2 class="soon-head" id="soon-h">In progress</h2>
+      <ul class="soon" id="soon"><li data-line="cs"><b>Critical event filtering using anomaly detection</b><span>Selecting the moments of a drive that are worth keeping.</span><i>CS 7641, Fall 2024</i><em>In progress</em></li><li data-line="cs"><b>Image segmentation</b><span>Where the predicted boundary leaves the reference.</span><i>CS 6476, Fall 2024</i><em>In progress</em></li><li data-line="cs"><b>Splines</b><span>The spans that move when one control point moves.</span><i>Computational animation, Fall 2024</i><em>In progress</em></li><li data-line="cs"><b>Dialogue model</b><span>Attention compared with the baseline.</span><i>CS 7650, Spring 2025</i><em>In progress</em></li><li data-line="cs"><b>Team game</b><span>Playable build and credits to be confirmed.</span><i>Game design, Summer 2026</i><em>In progress</em></li><li data-line="product"><b>Personal life tracker app</b><span>A prototype to replay with sample data.</span><i>UI design, Summer 2026</i><em>In progress</em></li></ul>
+      <details class="arch" id="arch">
+        <summary><span class="arch-t">Architecture projects</span><span class="arch-n">8 studio, competition and office projects from my architecture training</span></summary>
+        <div class="index index--arch">
           <a class="card wcard wcard--small" data-line="design" href="projects/nauprostir.html">
             <span class="tag">Project</span>
             <div class="media "><img src="assets/projects/nauprostir/cutaway-tunnel.jpg" loading="lazy" alt="Cut through a raised wind tunnel: two large fans stay in place, with a room inside the tube and a hall beneath it."></div>
@@ -377,9 +393,8 @@
               <p>My old portfolio site, kept as it was.</p>
             </div>
           </a>
-      </div>
-      <h2 class="soon-head" id="soon-h">In progress</h2>
-      <ul class="soon" id="soon"><li data-line="cs"><b>Critical event filtering using anomaly detection</b><span>Selecting the moments of a drive that are worth keeping.</span><i>CS 7641, Fall 2024</i><em>In progress</em></li><li data-line="cs"><b>Image segmentation</b><span>Where the predicted boundary leaves the reference.</span><i>CS 6476, Fall 2024</i><em>In progress</em></li><li data-line="cs"><b>Splines</b><span>The spans that move when one control point moves.</span><i>Computational animation, Fall 2024</i><em>In progress</em></li><li data-line="cs"><b>Dialogue model</b><span>Attention compared with the baseline.</span><i>CS 7650, Spring 2025</i><em>In progress</em></li><li data-line="cs"><b>Team game</b><span>Playable build and credits to be confirmed.</span><i>Game design, Summer 2026</i><em>In progress</em></li><li data-line="product"><b>Personal life tracker app</b><span>A prototype to replay with sample data.</span><i>UI design, Summer 2026</i><em>In progress</em></li></ul>
+        </div>
+      </details>
     </div>
   </main>
 
@@ -421,6 +436,9 @@
       li.hidden = !on;
       if (on) planned += 1;
     });
+    var arch = document.getElementById('arch');
+    arch.hidden = !(show === 'all' || show === 'design');
+    arch.open = show === 'design';
     soonHead.hidden = planned === 0;
     document.getElementById('soon').hidden = planned === 0;
     var more = planned ? ', and ' + planned + ' in progress' : '';
