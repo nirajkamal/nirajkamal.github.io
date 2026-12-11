@@ -72,9 +72,9 @@
   --gutter: clamp(16px, 4vw, 40px);
   --page: min(1200px, 100vw - 2 * var(--gutter));
   --cell: var(--s5);
-  --radius: 10px;             /* small controls */
-  --r-card: 16px;             /* cards, figures, openers */
-  --r-media: 10px;            /* pictures inside cards, slides, small panels */
+  --radius: 4px;              /* small controls */
+  --r-card: 6px;              /* cards, figures, openers */
+  --r-media: 3px;             /* pictures inside cards, slides, small panels */
 
   /* motion */
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
