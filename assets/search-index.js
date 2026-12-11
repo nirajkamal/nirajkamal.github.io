@@ -20,8 +20,8 @@ window.SITE_SEARCH = [
 "k": "Talk",
 "g": "Talks",
 "t": "Driving the autonomous future",
-"d": "How a self-driving car works, in five steps, with the slides from the talk.",
-"w": "History of self-driving Five steps What is around me? Perception Localization and scene representation Prediction Planning and decision making Sideways Lengthways Define the planning space Modular and end-to-end Modular End-to-end Safety and simulation Recording Twice at Cognizance, IIT Roorkee, and once remotely from Georgia Tech March 2024, as an alumni tech talk 68, revised September 2025 Watch part 2"
+"d": "How a self-driving car sees, decides and drives, explained in five steps with the slides and the recording of my lecture.",
+"w": "History of self-driving Five steps What is around me? Perception Localization and scene representation Prediction Planning and decision making Sideways Lengthways Define the planning space Modular and end-to-end Modular End-to-end Safety and simulation From the questions Recording Twice at Cognizance, IIT Roorkee, and once remotely from Georgia Tech March 2024, as an alumni tech talk 68, revised September 2025 Watch part 2"
 },
 {
 "u": "blog/gpu-matmul.html",
@@ -150,6 +150,14 @@ window.SITE_SEARCH = [
 "t": "Origami robot",
 "d": "Walking robots built from folded paper cubes. The modules are simple to make, connect in set ways, and can fold from two dimensions into three.",
 "w": "Cubes Rough sketches Pattern sheets Walking Origami mechanisms, paper prototypes From 2016"
+},
+{
+"u": "projects/uniacco.html",
+"k": "Case study",
+"g": "Work",
+"t": "Redesigning a student housing funnel",
+"d": "A product case study of how user research and analytics reshaped four pages of UniAcco’s website, from the landing page to the home page.",
+"w": "Context and problem Four pages on the path to an enquiry What was known before the research User stories Pain points at a glance Research and data Methods What was measured Insights The get-in-touch page The property page The listing page The home page Solutions and design decisions Get-in-touch page Property page Listing page Home page A visual form City and state pages Outcome References Product analyst UniAcco, Mumbai, July 2021 to May 2022 User sessions, interviews, questionnaires, Amplitude, Hotjar, Google Analytics 20 November 2021"
 },
 {
 "u": "projects/vr-ecosystem.html",

@@ -13,6 +13,16 @@
     /* filter: three lines of work plus All */
     .filter { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s6); }
     .filter .btn[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .arch { margin-top: var(--s7); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); }
+    .arch[open] { padding-bottom: var(--s6); }
+    .arch > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s4); padding: var(--s5) var(--cell); cursor: pointer; list-style: none; }
+    .arch > summary::-webkit-details-marker { display: none; }
+    .arch > summary::before { content: '+'; font-family: var(--mono); color: var(--accent); width: 1ch; }
+    .arch[open] > summary::before { content: '\2212'; }
+    .arch-t { font-size: var(--t-h3); font-weight: 600; }
+    .arch-n { font-size: var(--t-meta); color: var(--ink-2); }
+    .arch > summary:hover .arch-t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .index--arch { margin-top: 0; }
     .filter-status { margin-top: var(--s3); font-size: var(--t-meta); color: var(--ink-2); }
 
     /* the index: every project is a picture, a name and one line */
@@ -268,6 +278,15 @@
               <p>Three plugins for the open-source e-reader software.</p>
             </div>
           </a>
+          <a class="card wcard" data-line="product" href="projects/uniacco.html">
+            <span class="tag">Case study</span>
+            <div class="media media--fig"><svg viewBox="0 0 480 300" role="img" aria-label="Bars falling as users kept clicking advanced filters, and a small last bar for the few who reached a form."><rect x="40.0" y="56.0" width="34.0" height="180.0" fill="#2f6fd0"/><rect x="86.0" y="96.0" width="34.0" height="140.0" fill="#a8b4f0"/><rect x="132.0" y="135.7" width="34.0" height="100.3" fill="#a8b4f0"/><rect x="178.0" y="156.1" width="34.0" height="79.9" fill="#a8b4f0"/><rect x="224.0" y="173.3" width="34.0" height="62.7" fill="#a8b4f0"/><rect x="270.0" y="186.5" width="34.0" height="49.5" fill="#a8b4f0"/><rect x="316.0" y="198.4" width="34.0" height="37.6" fill="#a8b4f0"/><rect x="362.0" y="205.7" width="34.0" height="30.3" fill="#a8b4f0"/><rect x="414.0" y="230.4" width="34.0" height="5.6" fill="#fca8a8"/><line x1="34" x2="454" y1="236" y2="236" stroke="#666666" stroke-width="1"/><text x="40" y="260" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#6b6b6b" text-anchor="start">filters clicked, one after another</text><text x="448" y="220.36848203939746" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" fill="#222222" text-anchor="end">form</text><text x="40" y="40" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="14" fill="#222222" text-anchor="start">filter users, 100%</text></svg></div>
+            <div class="card-body">
+              <p class="card-meta">Product case study, UniAcco, 2021</p>
+              <h3>Redesigning a student housing funnel</h3>
+              <p>Research and analytics behind four pages of a student accommodation site.</p>
+            </div>
+          </a>
           <a class="card wcard" data-line="product" href="projects/kinetic-lighting.html">
             <span class="tag">Project</span>
             <div class="media "><img src="assets/projects/kinetic-lighting/lead-lamp-lit.jpg" loading="lazy" alt="The lit lamp seen from below: a star of folded paper glowing warm yellow."></div>
@@ -295,6 +314,12 @@
               <p>A folding 3D scanner, haptic gloves and a headset.</p>
             </div>
           </a>
+      </div>
+      <h2 class="soon-head" id="soon-h">In progress</h2>
+      <ul class="soon" id="soon"><li data-line="cs"><b>Critical event filtering using anomaly detection</b><span>Selecting the moments of a drive that are worth keeping.</span><i>CS 7641, Fall 2024</i><em>In progress</em></li><li data-line="cs"><b>Image segmentation</b><span>Where the predicted boundary leaves the reference.</span><i>CS 6476, Fall 2024</i><em>In progress</em></li><li data-line="cs"><b>Splines</b><span>The spans that move when one control point moves.</span><i>Computational animation, Fall 2024</i><em>In progress</em></li><li data-line="cs"><b>Dialogue model</b><span>Attention compared with the baseline.</span><i>CS 7650, Spring 2025</i><em>In progress</em></li><li data-line="cs"><b>Team game</b><span>Playable build and credits to be confirmed.</span><i>Game design, Summer 2026</i><em>In progress</em></li><li data-line="product"><b>Personal life tracker app</b><span>A prototype to replay with sample data.</span><i>UI design, Summer 2026</i><em>In progress</em></li></ul>
+      <details class="arch" id="arch">
+        <summary><span class="arch-t">Architecture projects</span><span class="arch-n">8 studio, competition and office projects from my architecture training</span></summary>
+        <div class="index index--arch">
           <a class="card wcard wcard--small" data-line="design" href="projects/nauprostir.html">
             <span class="tag">Project</span>
             <div class="media "><img src="assets/projects/nauprostir/cutaway-tunnel.jpg" loading="lazy" alt="Cut through a raised wind tunnel: two large fans stay in place, with a room inside the tube and a hall beneath it."></div>
@@ -367,9 +392,8 @@
               <p>My old portfolio site, kept as it was.</p>
             </div>
           </a>
-      </div>
-      <h2 class="soon-head" id="soon-h">In progress</h2>
-      <ul class="soon" id="soon"><li data-line="cs"><b>Critical event filtering using anomaly detection</b><span>Selecting the moments of a drive that are worth keeping.</span><i>CS 7641, Fall 2024</i><em>In progress</em></li><li data-line="cs"><b>Image segmentation</b><span>Where the predicted boundary leaves the reference.</span><i>CS 6476, Fall 2024</i><em>In progress</em></li><li data-line="cs"><b>Splines</b><span>The spans that move when one control point moves.</span><i>Computational animation, Fall 2024</i><em>In progress</em></li><li data-line="cs"><b>Dialogue model</b><span>Attention compared with the baseline.</span><i>CS 7650, Spring 2025</i><em>In progress</em></li><li data-line="cs"><b>Team game</b><span>Playable build and credits to be confirmed.</span><i>Game design, Summer 2026</i><em>In progress</em></li><li data-line="product"><b>Personal life tracker app</b><span>A prototype to replay with sample data.</span><i>UI design, Summer 2026</i><em>In progress</em></li></ul>
+        </div>
+      </details>
     </div>
   </main>
 
@@ -411,6 +435,9 @@
       li.hidden = !on;
       if (on) planned += 1;
     });
+    var arch = document.getElementById('arch');
+    arch.hidden = !(show === 'all' || show === 'design');
+    arch.open = show === 'design';
     soonHead.hidden = planned === 0;
     document.getElementById('soon').hidden = planned === 0;
     var more = planned ? ', and ' + planned + ' in progress' : '';
