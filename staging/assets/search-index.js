@@ -125,7 +125,7 @@ window.SITE_SEARCH = [
 "g": "Work",
 "t": "Kinetic lighting",
 "d": "A kinetic lamp with an umbrella mechanism as its skeleton. Cream yellow LED strips shine through a folded paper cover that wraps the frame from below.",
-"w": "Inside the lamp Frame Cover Lit lamp Final product Fabrication Film Kinetic lamp, built prototype Make something that has motion January 2017 Group work"
+"w": "Inside the lamp Frame Cover Lit lamp Fold patterns One ring Three rings Final product Fabrication Film Kinetic lamp, built prototype Make something that has motion January 2017 Group work"
 },
 {
 "u": "projects/kirigami.html",
@@ -157,7 +157,7 @@ window.SITE_SEARCH = [
 "g": "Work",
 "t": "UAV and aeromodelling",
 "d": "Foam gliders built and flown for the Inter IIT Tech Meet and Techkriti, and a proposal to give IIT Roorkee an aeromodelling section.",
-"w": "Forty crashes Kanpur, March 2017 From a flat sheet to a wing The glider, piece by piece A fin you can take off A spar of two materials A dropper that lets go gently A plane in a box Making room for the next team Sources 2017 to 2018 IIT Roorkee, Models and Robotics Section with ArIES Inter IIT Tech Meet 2017, Skysparks at Techkriti 2018 Design, building and flying 154 cm 102 cm 700 g at most, estimated NACA 4411 FlySky FS-i6, 2.4 GHz, 6 channels Emax CF2822, 1,200 kV, brushless 2,200 mAh, 3 cells, 30C 30 A 10 × 4.5 Five 9 g servos Depron sheets, foam core, a carbon fibre rod and corrugated sheets"
+"w": "Forty crashes Kanpur, March 2017 From a flat sheet to a wing The glider, piece by piece A fin you can take off A spar of two materials A dropper that lets go gently A plane in a box How it flew Making room for the next team Sources 2017 to 2018 IIT Roorkee, Models and Robotics Section with ArIES Inter IIT Tech Meet 2017, Skysparks at Techkriti 2018 Design, building and flying 154 cm 102 cm 700 g at most, estimated NACA 4411 FlySky FS-i6, 2.4 GHz, 6 channels Emax CF2822, 1,200 kV, brushless 2,200 mAh, 3 cells, 30C 30 A 10 × 4.5 Five 9 g servos Depron sheets, foam core, a carbon fibre rod and corrugated sheets"
 },
 {
 "u": "projects/uniacco.html",
