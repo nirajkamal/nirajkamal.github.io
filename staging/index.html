@@ -244,6 +244,15 @@
       .nav-id span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     }
   </style>
+<script>
+(function () {
+  var h = location.hash, map = {'#/blog/pytorch-certification-course': 'blog/pytorch-course.html', '#/blog/tu-dresden-summer-2020': 'dresden.html',
+    '#/blog': 'writing.html', '#/projects': 'work.html', '#/resume': 'resume.html'};
+  if (!h || h.indexOf('#/') !== 0) return;
+  var to = map[h] || (h.indexOf('#/blog/') === 0 ? 'writing.html' : (h.indexOf('#/project') === 0 ? 'work.html' : null));
+  if (to) location.replace(to);
+})();
+</script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
   <meta name="theme-color" content="#f7f7f5">
   <meta property="og:type" content="website">
@@ -275,12 +284,12 @@
         <div class="intro-text">
           <div class="who">
             <img src="assets/niraj.png" alt="" width="48" height="48">
-            <div><h1>Niraj Kamal Karunanidhi</h1>MS Computer Science, Georgia Tech</div>
+            <div><h1>Niraj Kamal Karunanidhi</h1>ML research engineer, Samsung Research America</div>
           </div>
           <div class="statement">
             <p>I am a software engineer working on robotics, computer vision and foundation-model research.</p>
           </div>
-          <p class="now">MS in computer science at Georgia Tech. Before that, Mercedes-Benz R&amp;D and IBM Research.</p>
+          <p class="now">ML research engineer at Samsung Research America. Before that, an MS in computer science at Georgia Tech, Mercedes-Benz R&amp;D and IBM Research.</p>
           <ul class="intro-links">
             <li><a href="#work">Computer science</a></li>
             <li><a href="#product">Product</a></li>
