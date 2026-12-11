@@ -157,7 +157,7 @@ window.SITE_SEARCH = [
 "g": "Work",
 "t": "Redesigning a student housing funnel",
 "d": "A product case study of how user research and analytics reshaped four pages of UniAcco’s website, from the landing page to the home page.",
-"w": "Context and problem Four pages on the path to an enquiry What was known before the research Research and data Methods What was measured Insights The get-in-touch page The property page The listing page The home page Solutions and design decisions Get-in-touch page Property page Listing page Home page A visual form City and state pages Outcome Notes and sources Product analyst UniAcco, Mumbai, July 2021 to May 2022 User sessions, interviews, questionnaires, Amplitude, Hotjar, Google Analytics 20 November 2021"
+"w": "Context and problem Four pages on the path to an enquiry What was known before the research Research and data Methods What was measured Insights The get-in-touch page The property page The listing page The home page Solutions and design decisions Get-in-touch page Property page Listing page Home page A visual form City and state pages Outcome References Product analyst UniAcco, Mumbai, July 2021 to May 2022 User sessions, interviews, questionnaires, Amplitude, Hotjar, Google Analytics 20 November 2021"
 },
 {
 "u": "projects/vr-ecosystem.html",
