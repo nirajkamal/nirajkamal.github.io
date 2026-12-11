@@ -43,9 +43,9 @@ window.SITE_SEARCH = [
 "u": "blog/pytorch-course.html",
 "k": "Blog",
 "g": "Writing",
-"t": "Teaching PyTorch with pictures",
-"d": "Seven hands-on labs I designed for the PyTorch Foundation’s associate training course, during my internship at IBM Research.",
-"w": "Introduction Snack-sized lessons Behind the scenes The problem with abstract courses A picture for every step The model class Datasets and DataLoaders Launch at the PyTorch Conference What I learned Beyond the course Appendix: the common lesson pattern Sources IBM Research, summer 2025 7, in the PyTorch Associate Training course PyTorch Conference 2025 21 October 2025"
+"t": "Teaching PyTorch visually",
+"d": "Small steps of code, each with a picture beside it, make abstract PyTorch ideas concrete for beginners. I designed 7 hands-on labs this way for the PyTorch Foundation’s associate training course, launched at PyTorch Conference 2025.",
+"w": "The problem with abstract courses Snack-sized steps A picture for every step The model class Datasets and DataLoaders One course built this way Behind the scenes Launch at the PyTorch Conference What the course taught me Beyond the course Appendix: the common lesson pattern Sources IBM Research, summer 2025 7, in the PyTorch Associate Training course PyTorch Conference 2025 21 October 2025"
 },
 {
 "u": "blog/shape-grammars.html",
