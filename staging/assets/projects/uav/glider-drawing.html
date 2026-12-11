@@ -91,36 +91,37 @@ svg{display:block;width:100%;min-width:1100px;height:auto}
   <header class="tb">
     <div class="big">
       <div><div class="lbl">Model aircraft · dimensional drawing</div><h1>Glider</h1></div>
-      <div class="v" style="color:var(--ink2)">Planform, section and removable modules of a 154 cm foam glider, from the team&rsquo;s plan drawing.</div>
+      <div class="v" style="color:var(--ink2)">Plan, side and front views, the NACA 4411 section and the removable modules of a 154 cm foam glider, traced off the team&rsquo;s plan drawing and flat patterns.</div>
     </div>
     <div><div class="lbl">Dwg no.</div><div class="v">AERO-GLD-001</div></div>
-    <div><div class="lbl">Rev</div><div class="v">A · 2026-12-11</div></div>
+    <div><div class="lbl">Rev</div><div class="v">B · 2026-12-11</div></div>
     <div><div class="lbl">Sheets</div><div class="v">1</div></div>
     <div><div class="lbl">Units</div><div class="v">cm</div></div>
     <div><div class="lbl">Scale</div><div class="v">As noted per view</div></div>
-    <div><div class="lbl">Source</div><div class="v">Plan drawing and entry document, 2018</div></div>
+    <div><div class="lbl">Source</div><div class="v">Plan drawing, flat patterns and entry document, 2018</div></div>
     <div class="notes">
       <div><span class="nh">NOTES:<span>(UNLESS OTHERWISE SPECIFIED)</span></span><ol>
         <li>Do not scale from screen. Read the numbers.</li>
-        <li>All dimensions in cm. Values marked DIM are printed on the plan; values marked SCALED are measured off the plan at 1 : 1 of its 154 cm span.</li>
-        <li>Every dimension is a variable (W1, C2, T1…). Values are in the tables.</li></ol></div>
-      <div><span class="nh" aria-hidden="true">&nbsp;</span><ol start="4">
-        <li>[TBD] = not on the plan. Drawn as a proportional schematic.</li>
-        <li>Removable modules are drawn with a long-dash line.</li>
-        <li>Grayscale by design.</li></ol></div>
+        <li>All dimensions in cm. DIM = printed on the plan. SCALED = measured off the plan, scaled so the span is 154 and the root chord 20.</li>
+        <li>Every dimension is a variable (W1, C2, T1…). Values are in the tables.</li>
+        <li>The plan&rsquo;s L1 arrow ends about 1.6 short of the tailplane trailing edge at the fin; the drawing follows the outline.</li></ol></div>
+      <div><span class="nh" aria-hidden="true">&nbsp;</span><ol start="5">
+        <li>[TBD] = in no source. Drawn as a proportional schematic: fin and winglet heights, depths, dihedral, module sizes, centre of mass.</li>
+        <li>The fin outline follows the team&rsquo;s flat pattern of the earlier plane, scaled to the fin length on this plan.</li>
+        <li>Removable modules are drawn with a long-dash line. Grayscale by design.</li></ol></div>
     </div>
     <div class="figs">
       <div><div class="lbl">W1 · wingspan</div><div class="v">154</div></div>
       <div><div class="lbl">L1 · length</div><div class="v">102</div></div>
       <div><div class="lbl">C1 · root chord</div><div class="v">20</div></div>
-      <div><div class="lbl">C2 · tip chord</div><div class="v">&asymp; 14</div></div>
+      <div><div class="lbl">C2 · tip chord</div><div class="v">13.8</div></div>
       <div><div class="lbl">T1 × T2 · tailplane</div><div class="v">38 × 13</div></div>
       <div><div class="lbl">AF · airfoil</div><div class="v">NACA 4411</div></div>
       <div><div class="lbl">M · mass</div><div class="v">&le; 700 g</div></div>
     </div>
   </header>
-  <div class="sheetwrap"><div class="scroll"><svg id="sh1" viewBox="0 0 1700 1060" role="img" aria-label="Single sheet: plan view with coded dimensions, front view, section A-A through the NACA 4411 wing, details of the removable central stabiliser and the payload dropper, and variable tables"></svg></div>
-  <div class="foot"><span>2026-12-11 &nbsp;|&nbsp; Model aircraft reference</span><span><b>Glider, planform and modules</b> &nbsp;|&nbsp; 1</span></div></div>
+  <div class="sheetwrap"><div class="scroll"><svg id="sh1" viewBox="0 0 1700 1060" role="img" aria-label="Single sheet: plan view traced off the plan with coded dimensions, front view, side elevation, a large section A-A through the NACA 4411 wing with its chord line, mean camber line and spar, details of the removable central stabiliser and the payload dropper, and variable tables"></svg></div>
+  <div class="foot"><span>2026-12-11 &nbsp;|&nbsp; Model aircraft reference</span><span><b>Glider, views, section and modules</b> &nbsp;|&nbsp; 1</span></div></div>
 </div>
 <script>
 (function(){
@@ -149,96 +150,263 @@ function table(x,y,ttl,rows){const ws=[40,88,96],rh=17;tx(x,y-8,ttl,'vt');
  const all=[['Code','Variable','Value']].concat(rows);all.forEach((r,i)=>{let cx2=x;r.forEach((c,j)=>{mk('rect',{x:cx2,y:y+i*rh,width:ws[j],height:rh,class:'thin'});tx(cx2+(j?ws[j]/2:6),y+i*rh+12,c,i?'tc':'th',{'text-anchor':j?'middle':'start'});cx2+=ws[j]})});return y+all.length*rh+36}
 function detailRef(cx,cy,r,lbl,lx,ly){mk('circle',{cx:cx,cy:cy,r:r,class:'ph'});const a=Math.atan2(ly-cy,lx-cx);mk('line',{x1:cx+r*Math.cos(a),y1:cy+r*Math.sin(a),x2:lx,y2:ly,class:'lead'});tx(lx+(lx<cx?-4:4),ly+4,lbl,'dts',{'text-anchor':lx<cx?'end':'start'})}
 
+/* ---- extra line styles for this sheet ---- */
+(function(){const st=document.createElementNS(NS,'style');st.textContent='.mc{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:7 4}.hid{fill:none;stroke:var(--ink2);stroke-width:.8;stroke-dasharray:4 3}.mod{fill:var(--fill);stroke:var(--ink);stroke-width:1.3;stroke-dasharray:12 3 3 3}.modn{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-dasharray:12 3 3 3}.lt{fill:none;stroke:var(--ink);stroke-width:.8}.f2{fill:var(--fill2);stroke:var(--ink);stroke-width:.9}.wv{fill:none;stroke:var(--ink);stroke-width:.7}';document.getElementById('sh1').before(st)})();
+
+/* ---- geometry traced off the plan (cm); a = distance behind the nose, s = distance from the centreline ---- */
+const BRK=38.4,TIP=77,Y0=0.55;
+const le=s=>s<=BRK?15.71+0.36*s/BRK:16.07+2.99*(s-BRK)/38.6;
+const te=s=>{if(s<=BRK)return 35.73-0.60*s/BRK;const t=s-BRK;return 35.13-0.012*t-0.00124*t*t};
+const ch=s=>te(s)-le(s);
+const flapH=s=>33.29-0.0168*s, ailH=s=>31.77-0.0385*(s-42);
+const spar1=s=>s<=BRK?20.68:20.86+2.04*(s-BRK)/38.6, spar2=s=>s<=BRK?25.42:25.42+0.72*(s-BRK)/38.6;
+function af(x){const m=.04,p=.4,t=.11;const yt=5*t*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1015*x**4);const yc=x<p?m/(p*p)*(2*p*x-x*x):m/((1-p)**2)*(1-2*p+2*p*x-x*x);return [yc,yt]}
+const cosU=(n)=>Array.from({length:n+1},(_,i)=>(1-Math.cos(Math.PI*i/n))/2);
+const TP_LE=[[0,90.29],[1.5,90.53],[3.7,90.89],[5.6,91.13],[7.5,91.49],[9.4,91.85],[11.2,92.33],[13.1,92.93],[14.5,93.5],[15.9,94.36],[16.85,95.14],[17.8,96.22],[18.4,97.6],[18.72,99.64]];
+const TP_TE=[[18.72,99.64],[18.45,100.55],[17.8,101.1],[16.85,101.56],[15.9,101.92],[14.0,102.4],[12.2,102.76],[10.3,103.0],[8.4,103.24],[6.6,103.36],[4.7,103.48],[2.57,103.6]];
+const HINGE=99.64;
+const FIN=[[790,470],[780,380],[755,320],[715,255],[665,195],[610,145],[550,105],[480,68],[420,45],[360,38],[300,45],[240,70],[190,110],[140,165],[105,228],[55,380],[133,428],[65,545],[200,562],[350,575],[480,582],[580,583],[650,578],[700,570],[745,555],[775,520]];
+const FK=0.02068, finPt=([x,y])=>[(790-x)*FK,(583-y)*FK];
+const FIN_LINE=[[105,228],[618,420],[580,583]];
+function fsec(a){const ss=(e0,e1,x)=>{const t=Math.min(1,Math.max(0,(x-e0)/(e1-e0)));return t*t*(3-2*t)};
+ const w=a<=37.4?2.52+(1.99-2.52)*ss(31,37.4,a):1.99-0.02216*(a-37.4);const bot=a<=37.4?-6+2.02*ss(25,37.4,a):-2*w;
+ const k=a<1.4?0.84+0.16*Math.sqrt(1-(1-a/1.4)**2):1;return {w:w*k,top:bot/2+(-bot/2)*k,bot:bot/2-(-bot/2)*k}}
+// winglet profile (u aft of the tip leading edge, h up), same curve as the 3D model: drawn, height [TBD]
+const TC=ch(TIP);
+function quad(p0,c,p1,n){return Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t;return [u*u*p0[0]+2*u*t*c[0]+t*t*p1[0],u*u*p0[1]+2*u*t*c[1]+t*t*p1[1]]})}
+const WL=[...quad([0,0],[3.6,3.2],[6.6,7.9],10),...quad([6.6,7.9],[8.0,9.5],[10.1,9.4],8).slice(1),...quad([10.1,9.4],[12.3,9.1],[12.9,6.6],8).slice(1),...quad([12.9,6.6],[TC,2.6],[TC,0],8).slice(1)];
+const P=pts=>pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+const poly=(pts,c,extra)=>mk('polygon',Object.assign({points:P(pts),class:c},extra||{}));
+const line=(pts,c)=>mk('polyline',{points:P(pts),class:c});
+
 begin('sh1');
-notes([[1,'WING CENTRE SECTION IS STRAIGHT, CHORD C1.'],[2,'OUTER PANELS TAPER TO C2 WITH LEADING EDGE SWEEP SW.'],[3,'CENTRAL STABILISER: REMOVABLE MODULE.'],[4,'DROPPER: REMOVABLE MODULE AT CENTRE OF MASS.'],[5,'SERVOS IN FUSELAGE, RODS RUN INSIDE THE WING.'],[0,'FIN HEIGHTS, DIHEDRAL AND DROPPER SIZE [TBD].']]);
+notes([[1,'CENTRE SECTION S1 STRAIGHT, CHORD C1.'],[2,'OUTER PANELS TAPER TO C2, LE SWEPT SW.'],[3,'SPAR LINES SP1, SP2 AS ON THE PLAN.'],[4,'FLAPS F AND AILERONS A, HINGED.'],[5,'WINGLETS CANTED OUT, HEIGHT [TBD].'],[6,'HATCH HT ON THE NOSE POD.'],[7,'CENTRAL STABILISER (DETAIL C).'],[8,'DROPPER AT THE CG (DETAIL D).'],[0,'REMOVABLE MODULES: LONG-DASH LINE.'],[0,'HIDDEN EDGES: SHORT DASH.']]);
 
-// ---- plan view, k px per cm; nose at top
-const k=5.0, cx=990, yN=112;               // fuselage centreline x, nose y
-const X=c=>cx+c*k, Y=c=>yN+c*k;            // c in cm from centreline / nose
-const LE=16;                                // wing leading edge 16 cm behind the nose (SCALED)
-title(cx,44,'PLAN VIEW','SCALE 1:20 (SHEET) · NOSE UP');
-// wing outline: tips at ±77, breaks at ±39.25
-const wing=[[ -77,LE+3.2],[-39.25,LE],[39.25,LE],[77,LE+3.2],[77,LE+3.2+14],[39.25,LE+20],[-39.25,LE+20],[-77,LE+3.2+14]];
-mk('polygon',{points:wing.map(p=>X(p[0])+','+Y(p[1])).join(' '),class:'obj'});
-[-39.25,39.25].forEach(s=>mk('line',{x1:X(s),y1:Y(LE),x2:X(s),y2:Y(LE+20),class:'thin'}));
-// spar line and ailerons
-mk('line',{x1:X(-77),y1:Y(LE+7.5),x2:X(77),y2:Y(LE+7.5),class:'ph'});
-[[-73,-56],[56,73],[-31,-8],[8,31]].forEach(([a,b])=>mk('rect',{x:X(a),y:Y(LE+15.5),width:(b-a)*k,height:2.8*k,class:'hug'}));
-// winglets
-[-77,77].forEach(s=>mk('rect',{x:X(s)-(s<0?3:0),y:Y(LE+4),width:3,height:12*k,class:'hug'}));
-// fuselage: 5.4 wide at nose region to 1.4 at tail, length 102
-mk('polygon',{points:[[-2.5,0],[2.5,0],[2.7,LE+20],[0.7,102],[-0.7,102],[-2.7,LE+20]].map(p=>X(p[0])+','+Y(p[1])).join(' '),class:'obj'});
-// tailplane ellipse 38 x 13, leading edge at 79.6 from nose (SCALED)
-mk('ellipse',{cx:X(0),cy:Y(86.1),rx:19*k,ry:6.5*k,class:'obj'});
-mk('line',{x1:cx,y1:Y(-2),x2:cx,y2:Y(104),class:'cl'});
-// central stabiliser footprint (removable)
-mk('rect',{x:X(-0.6),y:Y(LE+2),width:1.2*k,height:14*k,class:'ph'}); nb(X(5),Y(LE+4)-10,3);
-mk('rect',{x:X(-3),y:Y(LE+3),width:6*k,height:7*k,class:'ph'}); nb(X(-8),Y(LE+12),4);
-nb(X(-58),Y(LE)-14,2); nb(X(-20),Y(LE)-14,1); nb(X(14),Y(LE+20)+14,5);
+/* =========================== PLAN VIEW =========================== */
+{
+const k=4.5,cx=850,yN=104,X=s=>cx+s*k,Y=a=>yN+a*k;
+title(cx,44,'PLAN VIEW','SCALE 1:1 (REFERENCE) · NOSE UP · TRACED OFF THE PLAN');
+const S=[];for(let i=0;i<=40;i++)S.push(TIP*i/40);
+const leR=S.map(s=>[X(s),Y(le(s))]),teR=S.map(s=>[X(s),Y(te(s))]).reverse();
+const leL=S.map(s=>[X(-s),Y(le(s))]).reverse(),teL=S.map(s=>[X(-s),Y(te(s))]);
+// fuselage under the wing: nose pod, hatch, boom
+const bw=a=>a<=37.4?1.99:1.99-0.02216*(a-37.4);
+poly([[X(-2.52),Y(0)],[X(2.52),Y(0)],[X(2.52),Y(33.45)],[X(-2.52),Y(33.45)]],'obj');
+mk('line',{x1:X(-2.52),y1:Y(0.84),x2:X(2.52),y2:Y(0.84),class:'thin'});
+const boom=[];for(let a=7.91;a<=90.4;a+=2.5)boom.push(a);boom.push(90.29);
+line(boom.map(a=>[X(-bw(a)),Y(a)]),'obj');line(boom.map(a=>[X(bw(a)),Y(a)]),'obj');
+mk('line',{x1:X(-1.99),y1:Y(7.91),x2:X(1.99),y2:Y(7.91),class:'obj'});
+poly([...leL,...leR,...teR,...teL],'obj');
+// hidden under the wing: pod sides, boom, and the dropper footprint (detail D)
+[-2.52,2.52,-1.99,1.99].forEach(s=>mk('line',{x1:X(s),y1:Y(le(0)),x2:X(s),y2:Y(Math.abs(s)>2.2?33.45:te(0)),class:'hid'}));
+poly([[X(-3.4),Y(18.5)],[X(3.4),Y(18.5)],[X(3.4),Y(26.5)],[X(-3.4),Y(26.5)]],'hid');
+// panel breaks, spar lines, flaps and ailerons
+[-1,1].forEach(g=>{
+ mk('line',{x1:X(g*BRK),y1:Y(le(BRK)),x2:X(g*BRK),y2:Y(te(BRK)),class:'thin'});
+ [spar1,spar2].forEach(f=>line(S.map(s=>[X(g*s),Y(f(s))]),'lt'));
+ [[7.72,34.06,flapH],[42.0,63.55,ailH]].forEach(([a,b,H])=>{const n=12,ss=Array.from({length:n+1},(_,i)=>a+(b-a)*i/n);
+  poly([...ss.map(s=>[X(g*s),Y(H(s))]),...ss.slice().reverse().map(s=>[X(g*s),Y(te(s))])],'well')});
+ // winglet seen from above: a canted plate, a thin curved sliver outboard of the tip
+ const sl=WL.filter(p=>p[1]>=0).map(([u,h])=>[TIP+0.25+h*Math.sin(0.17)+0.25,le(TIP)+u]);
+ poly([[X(g*TIP),Y(le(TIP))],...sl.map(([s,a])=>[X(g*s),Y(a)]),[X(g*TIP),Y(te(TIP))]],'hug');
+});
+// central stabiliser footprint on the wing centre (removable) and its rear tab
+poly([[X(0),Y(15.59)],[X(0.24),Y(24)],[X(0.24),Y(36.2)],[X(-0.24),Y(36.2)],[X(-0.24),Y(24)]],'mod');
+poly([[X(-1.05),Y(35.73)],[X(1.05),Y(35.73)],[X(1.05),Y(37.29)],[X(-1.05),Y(37.29)]],'mod');
+// tailplane, elevator hinge, notch, fin, horn
+const mir=p=>p.map(([s,a])=>[-s,a]).reverse();
+const tpO=[...mir(TP_LE),...TP_LE.slice(1),...TP_TE.slice(1),[1.4,100.72],[-1.4,100.72],...mir(TP_TE).slice(0,-1)];
+poly(tpO.map(([s,a])=>[X(s),Y(a)]),'obj');
+mk('line',{x1:X(-18.72),y1:Y(HINGE),x2:X(18.72),y2:Y(HINGE),class:'thin'});
+poly([[X(-0.23),Y(90.29)],[X(0.23),Y(90.29)],[X(0.23),Y(105.5)],[X(-0.23),Y(105.5)]],'f2');
+mk('line',{x1:X(-2.8),y1:Y(100.6),x2:X(-2.8),y2:Y(103.6),class:'obj'});
+mk('line',{x1:cx,y1:Y(-3),x2:cx,y2:Y(108),class:'cl'});
+// section A-A at the root, aircraft left (viewer's left)
+mk('line',{x1:X(-3.6),y1:Y(12.6),x2:X(-3.6),y2:Y(39),class:'cut'});
+tx(X(-3.6)-11,Y(12.6)+2,'A','vt');tx(X(-3.6)-11,Y(39)+10,'A','vt');
 // dimensions
-dimH(X(-77),X(77),Y(-3.5),Y(LE+3.2),Y(LE+3.2),'W1  154  DIM');
-dimH(X(-39.25),X(39.25),Y(LE+30),Y(LE+20),Y(LE+20),'S1  78.5  SCALED',{below:true});
-dimV(Y(LE),Y(LE+20),X(-48),X(-39.25),X(-39.25),'C1  20  DIM');
-dimV(Y(LE+3.2),Y(LE+17.2),X(-83),X(-77),X(-77),'C2  ≈14',{side:'l'});
-dimV(Y(0),Y(102),X(-98),X(-2.5),X(-0.7),'L1  102  DIM');
-dimV(Y(0),Y(LE),X(20),X(2.5),X(39.25),'N1  16',{side:'r'});
-dimH(X(-19),X(19),Y(98),Y(86.1),Y(86.1),'T1  38  DIM',{below:true});
-dimV(Y(79.6),Y(92.6),X(26),X(19),X(19),'T2  13  DIM',{side:'r'});
-dimV(Y(LE+20),Y(79.6),X(48),X(39.25),X(19),'X1′  ≈44  TE TO TAIL LE',{side:'r'});
-detailRef(X(0),Y(LE+8),34,'DETAIL C · D',X(40),Y(LE+52));
-detailRef(X(-58),Y(LE+11),26,'SECTION A–A',X(-58)-10,Y(LE+44));
-mk('line',{x1:X(-58),y1:Y(LE-4),x2:X(-58),y2:Y(LE+24),class:'cut'});
-tx(X(-58)+6,Y(LE-5),'A','vt');tx(X(-58)+6,Y(LE+27),'A','vt');
+dimH(X(-TIP),X(TIP),82,Y(le(TIP)),Y(le(TIP)),'W1  154  DIM',{dx:-150});
+dimV(Y(le(0)),Y(le(TIP)),484,X(-BRK),X(-TIP),'SW  3.4',{side:'l'});
+dimH(X(-BRK),X(BRK),Y(36)+30,Y(te(BRK)),Y(te(BRK)),'S1  76.8  SCALED',{below:true,dx:-150});
+dimH(X(BRK),X(TIP),Y(36)+30,Y(te(BRK)),Y(te(TIP)),'S2  38.6  SCALED',{below:true});
+dimV(Y(le(TIP)),Y(te(TIP)),X(TIP)+30,X(TIP)+10,X(TIP)+10,'C2  13.8  SCALED',{side:'r'});
+dimV(Y(le(10)),Y(te(10)),X(12),X(10),X(10),'C1  20  DIM');
+dimV(Y(0),Y(le(0)),X(7),X(2.52),X(0),'N1  15.7',{side:'r'});
+dimH(X(-2.52),X(2.52),Y(5.5),null,null,'B1  5.0',{dx:-40,dy:6});
+dimV(Y(te(0)),Y(90.29),X(9),X(0.5),X(0.5),'X1  54.6  SCALED',{side:'r'});
+dimH(X(-19)+0.5,X(19)-0.5,Y(108)+16,Y(98),Y(98),'T1  38  DIM',{below:true});
+dimV(Y(90.29),Y(103.6),X(19)+22,X(1),X(18.5),'T2  13  DIM',{side:'r'});
+dimV(Y(HINGE),Y(103.6),X(-19)-14,X(-18.7),X(-3),'T3  3.9',{side:'l'});
+callout(X(-1.99),Y(46),X(-14),Y(52),'B3  4.0',-1);
+callout(X(-0.85),Y(88),X(-14),Y(84),'B4  1.6',-1);
+callout(X(-50),Y(spar1(50)),X(-50)-20,Y(spar1(50))+72,'SP1',-1);
+callout(X(-56),Y(spar2(56)),X(-56)+14,Y(spar2(56))+66,'SP2',1);
+// note numbers at their features
+nb(X(-20),Y(le(20))-12,1);nb(X(-60),Y(le(60))-12,2);nb(X(30),Y(spar1(30))+12,3);nb(X(52),Y(ailH(52))-10,4);nb(X(TIP)+12,Y(le(TIP))-4,5);
+callout(X(1.2),Y(11.5),X(14),Y(12),'HT  4.0 × 7.8',1);nb(X(14)+106,Y(12),6);
+nb(X(-4.5),Y(44),7);nb(X(5.5),Y(22.5),8);
+detailRef(X(0),Y(26),48,'DETAIL C · D',X(24),Y(45));
+}
 
-// ---- front view (bottom left)
-const fx=360, fy=820, fk=2.6;
-title(fx,742,'FRONT VIEW','SCALE 1:38 · SCHEMATIC, DIHEDRAL [TBD]');
-mk('rect',{x:fx-77*fk,y:fy-1,width:154*fk,height:2.4,class:'obj'});
-[-77,77].forEach(s=>mk('rect',{x:fx+s*fk-(s<0?2:0),y:fy-12,width:2,height:12,class:'hug'}));
-mk('rect',{x:fx-2.7*fk,y:fy-2,width:5.4*fk,height:6*fk,class:'obj'});
-mk('line',{x1:fx,y1:fy-44,x2:fx,y2:fy-2,class:'ph'});tx(fx+6,fy-34,'3','nbt');
-mk('rect',{x:fx-3*fk,y:fy+6*fk,width:6*fk,height:4*fk,class:'ph'});nb(fx+16,fy+6*fk+6,4);
-mk('line',{x1:fx-80*fk,y1:fy,x2:fx+80*fk,y2:fy,class:'cl'});
-dimH(fx-77*fk,fx+77*fk,fy+58,fy+2,fy+2,'W1  154',{below:true});
+/* =========================== FRONT VIEW =========================== */
+{
+const k=2.35,fx=245,fy=470,X=s=>fx+s*k,Y=y=>fy-y*k;
+title(fx,338,'FRONT VIEW','SCALE 0.52:1 · DIHEDRAL DRAWN FLAT, [TBD]');
+// prop disc (phantom) and blades, behind everything
+mk('circle',{cx:X(0),cy:Y(-3),r:12.7*k,class:'cl'});
+// wing: thickest point of each section, seen from the front
+const S=[];for(let i=0;i<=30;i++)S.push(TIP*i/30);
+const tmax=s=>{let hi=-1,lo=1;cosU(40).forEach(u=>{const[c,t]=af(u);hi=Math.max(hi,c+t);lo=Math.min(lo,c-t)});return [Y0+hi*ch(s),Y0+lo*ch(s)]};
+const top=[...S.map(s=>[X(-s),Y(tmax(s)[0])]).reverse(),...S.slice(1).map(s=>[X(s),Y(tmax(s)[0])])];
+const bot=[...S.map(s=>[X(s),Y(tmax(s)[1])]).reverse(),...S.slice(1).map(s=>[X(-s),Y(tmax(s)[1])])];
+// tail behind: tailplane and fin
+poly([[X(-19),Y(0.5)],[X(19),Y(0.5)],[X(19),Y(0)],[X(-19),Y(0)]],'thin');
+poly([[X(-0.24),Y(0.56)],[X(0.24),Y(0.56)],[X(0.24),Y(11.8)],[X(-0.24),Y(11.8)]],'f2');
+poly([...top,...bot],'obj');
+// winglets, canted 10 deg (cant read off the plan's sliver; height [TBD])
+[-1,1].forEach(g=>{const b=[TIP,Y0-0.35],t=[TIP+9.4*Math.sin(0.17),Y0-0.35+9.4*Math.cos(0.17)];
+ poly([[X(g*b[0]),Y(b[1])],[X(g*(b[0]+0.5)),Y(b[1])],[X(g*(t[0]+0.5)),Y(t[1])],[X(g*t[0]),Y(t[1])]],'hug')});
+// pod cross-section, motor, blades
+mk('rect',{x:X(-2.52),y:Y(0),width:5.04*k,height:6*k,rx:1.3*k,class:'obj'});
+mk('circle',{cx:X(0),cy:Y(-3),r:1.4*k,class:'f2'});
+const bl=a=>{const c=Math.cos(a),s=Math.sin(a),n=[-s,c];return [[X(0),Y(-3)],[X(c*6-n[0]*1.1),Y(-3+s*6-n[1]*1.1)],[X(c*12.7),Y(-3+s*12.7)],[X(c*6+n[0]*1.1),Y(-3+s*6+n[1]*1.1)]]};
+poly(bl(Math.PI/2+0.32),'f2');poly(bl(-Math.PI/2+0.32),'f2');
+mk('circle',{cx:X(0),cy:Y(-3),r:0.55*k,class:'obj'});
+// removable modules: central stabiliser, dropper
+poly([[X(-0.24),Y(2.6)],[X(0.24),Y(2.6)],[X(0.24),Y(11.6)],[X(-0.24),Y(11.6)]],'mod');
+poly([[X(-3.4),Y(-6)],[X(3.4),Y(-6)],[X(3.4),Y(-6.7)],[X(2.6),Y(-7.5)],[X(-2.6),Y(-7.5)],[X(-3.4),Y(-6.7)]],'mod');
+poly([[X(-2),Y(-7.75)],[X(2),Y(-7.75)],[X(2),Y(-11.75)],[X(-2),Y(-11.75)]],'mod');
+mk('line',{x1:X(-82),y1:Y(Y0),x2:X(82),y2:Y(Y0),class:'cl'});
+dimH(X(-TIP),X(TIP),Y(-17),Y(tmax(TIP)[1]),Y(tmax(TIP)[1]),'W1  154',{below:true});
+dimV(Y(Y0+9.0),Y(Y0-0.35),X(TIP)+30,X(TIP+1.8),X(TIP+0.5),'WL [TBD]',{side:'r'});
+dimV(Y(0),Y(-6),X(-16),X(-2.52),X(-2.52),'D1 [TBD]',{side:'l'});
+callout(X(-TIP+4),Y(tmax(TIP-4)[0]),X(-TIP+12),Y(16),'DH 0 [TBD]',1);
+nb(X(TIP)+10,Y(12),5);nb(X(4),Y(9),7);nb(X(5),Y(-11),8);
+}
 
-// ---- section A-A: NACA 4411 at chord C1, scale 2:1 on sheet
-const ax=560, ay=965, ac=20*13;
-title(ax+ac/2,846,'SECTION A–A','NACA 4411 · CHORD C1');
-function naca(n){const up=[],lo=[];for(let i=0;i<=n;i++){const x=(1-Math.cos(Math.PI*i/n))/2,m=.04,p=.4,t=.11;const yt=5*t*(.2969*Math.sqrt(x)-.126*x-.3516*x*x+.2843*x**3-.1015*x**4);const yc=x<p?m/(p*p)*(2*p*x-x*x):m/((1-p)**2)*(1-2*p+2*p*x-x*x);up.push([x,yc+yt]);lo.push([x,yc-yt])}return up.concat(lo.reverse())}
-mk('polygon',{points:naca(40).map(p=>(ax+p[0]*ac)+','+(ay-p[1]*ac)).join(' '),class:'obj'});
-mk('rect',{x:ax+.25*ac,y:ay-.1*ac,width:.1*ac,height:.135*ac,style:'fill:'+HAT,class:'hs'});
-mk('line',{x1:ax-10,y1:ay,x2:ax+ac+10,y2:ay,class:'cl'});
-dimH(ax,ax+ac,ay+44,ay+2,ay+2,'C1  20',{below:true});
-callout(ax+.3*ac,ay-.03*ac,ax+.3*ac-30,ay+30,'SPAR: FOAM CORE BETWEEN CORRUGATED SHEETS',-1);
-callout(ax+.4*ac,ay-.115*ac,ax+ac+20,ay-78,'MAX CAMBER 4% AT 40% CHORD');
-callout(ax+.3*ac,ay-.13*ac,ax+ac+20,ay-52,'THICKNESS 11%');
+/* =========================== SIDE ELEVATION =========================== */
+{
+const k=5.2,sx=92,sy=842,X=a=>sx+a*k,Y=y=>sy-y*k;
+title(360,690,'SIDE ELEVATION','SCALE 1.16:1 · NOSE LEFT · DEPTHS AND HEIGHTS [TBD]');
+// prop disc and blade, motor and spinner
+mk('line',{x1:X(-2.85),y1:Y(-3+12.7),x2:X(-2.85),y2:Y(-3-12.7),class:'cl'});
+const bl=sg=>[[X(-2.85),Y(-3)],[X(-2.85-0.5),Y(-3+sg*6)],[X(-2.85),Y(-3+sg*12.7*Math.cos(0.32))],[X(-2.85+0.4),Y(-3+sg*6)]];
+poly(bl(1),'f2');poly(bl(-1),'f2');
+poly([[X(0),Y(-1.6)],[X(-2.2),Y(-1.7)],[X(-2.2),Y(-4.3)],[X(0),Y(-4.4)]],'f2');
+poly([[X(-2.2),Y(-2.45)],[X(-3.6),Y(-2.72)],[X(-3.6),Y(-3.28)],[X(-2.2),Y(-3.55)]],'obj');
+// fuselage profile
+const A=[];for(let a=0;a<=1.4;a+=0.2)A.push(a);for(let a=2;a<=97;a+=1)A.push(a);
+poly([...A.map(a=>[X(a),Y(fsec(a).top)]),...A.slice().reverse().map(a=>[X(a),Y(fsec(a).bot)])],'obj');
+mk('line',{x1:X(0.84),y1:Y(fsec(0.84).top),x2:X(0.84),y2:Y(fsec(0.84).bot),class:'thin'});
+mk('line',{x1:X(7.91),y1:Y(0),x2:X(7.91),y2:Y(-6),class:'thin'});
+// winglet (near side, height [TBD]) and the root section seen edge-on
+poly(WL.map(([u,h])=>[X(le(TIP)+u),Y(Y0-0.35+h*Math.cos(0.17))]),'hug');
+const c0=ch(0),U=cosU(40);
+poly([...U.map(u=>[X(le(0)+u*c0),Y(Y0+(af(u)[0]+af(u)[1])*c0)]),...U.slice().reverse().map(u=>[X(le(0)+u*c0),Y(Y0+(af(u)[0]-af(u)[1])*c0)])],'obj');
+// central stabiliser on the wing centre (removable, height [TBD])
+const cfK=(36.2-15.59)/15.2,upper=a=>{const u=(a-le(0))/c0;return u<=0||u>=1?Y0:Y0+(af(u)[0]+af(u)[1])*c0};
+poly(FIN.map(finPt).map(([u,h])=>[X(15.59+u*cfK),Y(h*0.8+upper(15.59+u*cfK)-0.05)]),'modn');
+// tail: tailplane edge-on, fin from the pattern with its rudder line
+poly([[X(90.29),Y(0.5)],[X(103.6),Y(0.5)],[X(103.6),Y(0)],[X(90.29),Y(0)]],'obj');
+poly(FIN.map(finPt).map(([u,h])=>[X(90.29+u),Y(0.56+h)]),'obj');
+line(FIN_LINE.map(finPt).map(([u,h])=>[X(90.29+u),Y(0.56+h)]),'thin');
+// dropper below the fuselage at the centre of mass (removable, sizes [TBD]), CG symbol
+poly([[X(18.5),Y(-6)],[X(26.5),Y(-6)],[X(26.5),Y(-6.7)],[X(25.7),Y(-7.5)],[X(19.3),Y(-7.5)],[X(18.5),Y(-6.7)]],'mod');
+poly([[X(20.5),Y(-7.75)],[X(24.5),Y(-7.75)],[X(24.5),Y(-11.75)],[X(20.5),Y(-11.75)]],'mod');
+const gx=X(22.5),gy=Y(-3);mk('circle',{cx:gx,cy:gy,r:5,class:'obj'});mk('path',{d:`M${gx},${gy} L${gx+5},${gy} A5,5 0 0,1 ${gx},${gy+5} Z M${gx},${gy} L${gx-5},${gy} A5,5 0 0,1 ${gx},${gy-5} Z`,style:'fill:var(--ink)'});
+mk('line',{x1:X(-6),y1:Y(-3),x2:X(14),y2:Y(-3),class:'cl'});
+// dimensions
+dimH(X(0),X(102),Y(-19),Y(-6),Y(0.5),'L1  102  DIM',{below:true});
+dimH(X(90.29),X(105.5),Y(15.5),Y(12),Y(2.5),'FL  15.2  SCALED',{});
+dimV(Y(0.56+11.27),Y(0.56),X(108.5),X(98.5),X(105),'FH [TBD]',{side:'r'});
+dimV(Y(0),Y(-6),X(4.6),X(3),X(3),'D1 [TBD]',{side:'r'});
+dimV(Y(-3+12.7),Y(-3-12.7),X(-8),X(-3),X(-3),'P  25.4 (10 IN)  DIM');
+dimV(Y(Y0+9.27),Y(Y0-0.35),X(36),X(le(TIP)+10),X(te(TIP)),'WL [TBD]',{side:'r'});
+callout(gx+3,gy+3,X(30),Y(-14),'CG [TBD]',1);
+nb(X(17),Y(13),7);nb(X(16.5),Y(-10),8);
+}
 
-// ---- detail C: central stabiliser (removable)
-const cxd=1060, cyd=960;
-title(cxd,846,'DETAIL C','CENTRAL STABILISER · SCHEMATIC');
-mk('rect',{x:cxd-90,y:cyd,width:180,height:10,class:'obj'});
-mk('polygon',{points:[[cxd+50,cyd],[cxd-60,cyd],[cxd-45,cyd-60],[cxd+10,cyd-60]].map(p=>p.join(',')).join(' '),class:'hug'});
-dimV(cyd-60,cyd,cxd-80,cyd-60,cyd,'FH [TBD]',{side:'l'});
-callout(cxd+30,cyd-30,cxd+60,cyd-78,'NEAR CENTRE OF MASS');
+/* =========================== SECTION A-A =========================== */
+{
+const c=28,lx=808,cy=868,X=u=>lx+u*20*c,Yv=v=>cy-v*20*c;   // chord 20 cm drawn 560 px
+title(1088,690,'SECTION A–A','NACA 4411 · CHORD C1 · SCALE 6:1');
+const U=cosU(80);
+const up=U.map(u=>[X(u),Yv(af(u)[0]+af(u)[1])]),lo=U.map(u=>[X(u),Yv(af(u)[0]-af(u)[1])]);
+poly([...up,...lo.slice().reverse()],'obj');
+// spar: foam core between two corrugated sheets, between the plan's spar lines SP1 and SP2
+const u0=(20.68-15.71)/20.02,u1=(25.42-15.71)/20.02,n=24,us=Array.from({length:n+1},(_,i)=>u0+(u1-u0)*i/n);
+const yu=u=>af(u)[0]+af(u)[1],yl=u=>af(u)[0]-af(u)[1],sk=1.6/c/20,sh=6.5/c/20;
+const band=(f,a,b)=>[...us.map(u=>[X(u),Yv(f(u)+a)]),...us.slice().reverse().map(u=>[X(u),Yv(f(u)+b)])];
+poly(band(yu,-sk,-sk-sh),'f2');poly(band(yl,sk,sk+sh),'f2');
+line(us.flatMap((u,i)=>[[X(u),Yv(yu(u)-sk-(i%2?sh*0.85:sh*0.15))]]),'wv');
+line(us.flatMap((u,i)=>[[X(u),Yv(yl(u)+sk+(i%2?sh*0.85:sh*0.15))]]),'wv');
+mk('polygon',{points:P(band(yu,-sk-sh,0).slice(0,n+1).concat(us.slice().reverse().map(u=>[X(u),Yv(yl(u)+sk+sh)]))),class:'hs',style:'fill:'+HAT});
+mk('line',{x1:X(u0),y1:Yv(yu(u0)),x2:X(u0),y2:Yv(yl(u0)),class:'thin'});mk('line',{x1:X(u1),y1:Yv(yu(u1)),x2:X(u1),y2:Yv(yl(u1)),class:'thin'});
+// chord line and mean camber line
+mk('line',{x1:X(0)-24,y1:cy,x2:X(1)+24,y2:cy,class:'cl'});
+line(U.map(u=>[X(u),Yv(af(u)[0])]),'mc');
+mk('circle',{cx:X(0.4),cy:Yv(0.04),r:2.6,class:'dot'});
+// dimensions and callouts
+dimV(Yv(0.04),cy,X(0.4),null,null,'',{side:'r'});
+callout(X(0.4)+2,Yv(0.022),X(0.58),cy-66,'m  4% C1 = 0.8 AT p',1);
+const ut=0.3;dimV(Yv(yu(ut)),Yv(yl(ut)),X(ut)-170,X(ut)-3,X(ut)-3,'t  11% C1 = 2.2',{side:'l'});
+dimH(X(0),X(0.4),cy+52,Yv(yl(0.01)),Yv(0.04)+6,'p  40% C1 = 8',{below:true});
+dimH(X(0),X(1),cy+98,cy+6,cy+6,'C1  20  DIM',{below:true});
+dimH(X(u0),X(u1),Yv(0.2),Yv(yu(u0)),Yv(yu(u1)),'SP  4.7  SCALED');
+dimH(X(0),X(u0),Yv(0.2),Yv(yu(0.0)),null,'SP1  5.0',{});
+callout(X(0.62),Yv(af(0.62)[0]),X(0.66),cy-92,'MEAN CAMBER LINE (DASHED)',1);
+callout(X(0.86),cy,X(0.9),cy+44,'CHORD LINE',1);
+callout(X(u0+0.03),Yv(0.05),X(0.15),cy-74,'FOAM CORE (HATCHED)',-1);
+callout(X(u1-0.02),Yv(yu(u1-0.02)-sk-sh/2),X(0.62),cy-130,'CORRUGATED SHEETS · LAYERS [TBD]',1);
+callout(X(0.06),Yv(af(0.06)[0]-af(0.06)[1]),X(0.12),cy+30,'FOLDED FOAM SKIN',1);
+nb(X(u1)+14,Yv(0.135),3);
+}
 
-// ---- detail D: dropper (removable)
-const dx=1380, dy=965;
-title(dx,846,'DETAIL D','DROPPER · SCHEMATIC');
-mk('rect',{x:dx-50,y:dy-30,width:100,height:14,class:'obj'});
-mk('rect',{x:dx-28,y:dy-16,width:56,height:44,class:'hug'});
-mk('line',{x1:dx-34,y1:dy+6,x2:dx+34,y2:dy+6,class:'cut'});
-mk('line',{x1:dx+34,y1:dy+6,x2:dx+62,y2:dy+6,class:'thin'});
-callout(dx,dy+20,dx-60,dy+48,'OBJECT 50 g',-1);
-callout(dx+20,dy+6,dx+76,dy+38,'RUBBER BAND');
-callout(dx+62,dy+6,dx+92,dy-14,'PULL ROD TO SERVO');
-callout(dx+40,dy-23,dx+70,dy-62,'HOUSING, UPSIDE DOWN');
+/* =========================== DETAIL C: CENTRAL STABILISER =========================== */
+{
+const k=7.4,ox=1040,oy=470,X=a=>ox+(a-15.71)*k,Y=y=>oy-y*k;
+title(1225,318,'DETAIL C','CENTRAL STABILISER · REMOVABLE · SCALE 1.6:1');
+const c0=ch(0),U=cosU(40);
+const cfK=(36.2-15.59)/15.2,upper=a=>{const u=(a-le(0))/c0;return u<=0||u>=1?Y0:Y0+(af(u)[0]+af(u)[1])*c0};
+poly(FIN.map(finPt).map(([u,h])=>[X(15.59+u*cfK),Y(h*0.8+upper(15.59+u*cfK)-0.05)]),'mod');
+poly([...U.map(u=>[X(le(0)+u*c0),Y(Y0+(af(u)[0]+af(u)[1])*c0)]),...U.slice().reverse().map(u=>[X(le(0)+u*c0),Y(Y0+(af(u)[0]-af(u)[1])*c0)])],'obj');
+mk('line',{x1:X(13.6),y1:Y(0),x2:X(38.5),y2:Y(0),class:'ph'});
+dimH(X(15.59),X(36.2),Y(-2.6),Y(Y0-0.1),Y(Y0),'CS  20.6  SCALED',{below:true});
+dimV(Y(0.8*11.27+2.3),Y(2.3),X(39.5),X(31),X(36.2),'CH [TBD]',{side:'r'});
+callout(X(15.71),Y(Y0),X(13.4),Y(-3.2),'ROOT SECTION (SEE A–A)',-1);
+nb(X(33),Y(10.5),7);
+}
 
-// ---- tables (right column)
-let ty=110;
-ty=table(1450,ty,'Planform',[['W1','wingspan','154 DIM'],['L1','length','102 DIM'],['C1','root chord','20 DIM'],['C2','tip chord','≈14 SCALED'],['S1','centre span','78.5 SCALED'],['SW','tip LE sweep','≈3 SCALED'],['N1','nose to LE','≈16 SCALED']]);
-ty=table(1450,ty,'Tail',[['T1','tail span','38 DIM'],['T2','tail chord','13 DIM'],['X1′','TE to tail LE','≈44 SCALED'],['FH','fin height','[TBD]']]);
-ty=table(1450,ty,'Section',[['AF','airfoil','NACA 4411'],['t/c','thickness','11%'],['m','max camber','4%'],['p','camber at','40% C']]);
-ty=table(1450,ty,'Mass and power',[['M','mass','≤ 700 g EST'],['P','prop','10 × 4.5'],['BAT','battery','2200 mAh 3S']]);
+/* =========================== DETAIL D: DROPPER =========================== */
+{
+const k=10,ox=1222,oy=594,X=x=>ox+x*k,Y=y=>oy-y*k;   // front view of the module, fuselage bottom at y = 0
+title(1220,530,'DETAIL D','DROPPER · REMOVABLE · FIXED UPSIDE DOWN · SIZES [TBD]');
+mk('rect',{x:X(-2.52),y:Y(3.4),width:5.04*k,height:3.4*k,rx:10,class:'ph'});
+tx(X(0),Y(1.4)+3,'FUSELAGE','sl',{'text-anchor':'middle'});
+poly([[X(-3.4),Y(0)],[X(3.4),Y(0)],[X(3.4),Y(-0.7)],[X(2.6),Y(-1.5)],[X(-2.6),Y(-1.5)],[X(-3.4),Y(-0.7)]],'mod');
+poly([[X(-2.4),Y(-1.5)],[X(2.4),Y(-1.5)],[X(2.4),Y(-2)],[X(-2.4),Y(-2)]],'f2');
+poly([[X(-2),Y(-2)],[X(2),Y(-2)],[X(2),Y(-6)],[X(-2),Y(-6)]],'hug');
+line([[X(2.65),Y(-1.2)],[X(2.2),Y(-5.6)],[X(1.6),Y(-6.2)],[X(-1.6),Y(-6.2)],[X(-2.2),Y(-5.6)],[X(-2.65),Y(-1.2)]],'thin');
+mk('circle',{cx:X(2.75),cy:Y(-1.3),r:3,class:'obj'});
+mk('line',{x1:X(2.75),y1:Y(-1.3),x2:X(6.2),y2:Y(-1.3),class:'cut'});
+poly([[X(6.2),Y(-0.3)],[X(6.8),Y(-0.3)],[X(6.8),Y(-2.3)],[X(6.2),Y(-2.3)]],'f2');
+callout(X(-3.1),Y(-0.6),X(-7.5),Y(-0.6),'HOLDER HOUSING',-1);
+callout(X(-2),Y(-4),X(-7.5),Y(-3.6),'OBJECT 50 g',-1);
+callout(X(-2.2),Y(-5.6),X(-7.5),Y(-6.4),'RUBBER BAND',-1);
+callout(X(4.6),Y(-1.3),X(8),Y(-4.2),'PULL ROD',1);
+callout(X(6.5),Y(-0.6),X(8),Y(1.4),'SERVO HANDLE',1);
+dimH(X(-2),X(2),Y(-7.6),Y(-6.1),Y(-6.1),'OB [TBD]',{below:true});
+nb(X(-4.4),Y(1.7),8);
+}
+
+/* =========================== TABLES =========================== */
+let ty=70;
+ty=table(1450,ty,'Planform',[['W1','wingspan','154 DIM'],['L1','length','102 DIM'],['C1','root chord','20 DIM'],['C2','tip chord','13.8 SCALED'],['S1','centre section','76.8 SCALED'],['S2','outer panel','38.6 SCALED'],['SW','tip LE sweep','3.4 SCALED'],['N1','nose to LE','15.7 SCALED'],['SP1','LE to spar 1','5.0 SCALED'],['SP','spar 1 to 2','4.7 SCALED'],['WL','winglet h','[TBD]'],['DH','dihedral','[TBD]']])-14;
+ty=table(1450,ty,'Controls',[['F','flap span','26.3 SCALED'],['A','aileron span','21.5 SCALED'],['F/A','hinge to TE','2.5–3.3 SCALED']])-14;
+ty=table(1450,ty,'Fuselage',[['B1','pod width','5.0 SCALED'],['B2','pod length','33.5 SCALED'],['B3','boom at wing','4.0 SCALED'],['B4','boom at tail','1.6 SCALED'],['HT','hatch','4.0 × 7.8 SCALED'],['D1','pod depth','[TBD]']])-14;
+ty=table(1450,ty,'Tail',[['T1','tail span','38 DIM'],['T2','tail chord','13 DIM'],['T3','elevator','3.9 SCALED'],['X1','TE to tail LE','54.6 SCALED'],['FL','fin length','15.2 SCALED'],['FH','fin height','[TBD]']])-14;
+ty=table(1450,ty,'Section',[['AF','airfoil','NACA 4411'],['t','thickness','11% C1'],['m','max camber','4% C1'],['p','camber at','40% C1']])-14;
+ty=table(1450,ty,'Modules and power',[['CS','stabiliser','20.6 SCALED'],['CH','stab. height','[TBD]'],['OB','object','50 g · [TBD]'],['CG','centre mass','[TBD]'],['P','propeller','10 × 4.5 in'],['M','mass','≤ 700 g']]);
 
 })();
 </script>
