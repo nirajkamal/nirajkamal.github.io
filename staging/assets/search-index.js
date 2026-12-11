@@ -152,6 +152,14 @@ window.SITE_SEARCH = [
 "w": "Cubes Rough sketches Pattern sheets Walking Origami mechanisms, paper prototypes From 2016"
 },
 {
+"u": "projects/uniacco.html",
+"k": "Case study",
+"g": "Work",
+"t": "Redesigning a student housing funnel",
+"d": "How research and analytics reshaped four pages of UniAcco’s website: the get-in-touch page, the property page, the listing page and the home page.",
+"w": "How the work was done Two phases Three ways of listening The get-in-touch page What the first fold got wrong What the numbers said Three parts of one page Pain points The redesign The property page Questions for the analytics Issues raised in interviews, to validate The old first fold Price last: the trust flow Offers, navigation and an adaptive header The map Room types Facilities, places nearby and reviews Why so little orange The listing page Filters that filtered everything out Cards A bottom navigation bar on mobile Map and pins The home page Ordering the page by data Ten folds What the research on home pages says The sections Notes and sources Product analyst UniAcco, Mumbai, July 2021 to May 2022 User sessions, interviews, questionnaires, Amplitude, Hotjar, Google Analytics 20 November 2021"
+},
+{
 "u": "projects/vr-ecosystem.html",
 "k": "Project",
 "g": "Work",
