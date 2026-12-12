@@ -197,7 +197,7 @@ window.SITE_SEARCH = [
 "g": "Talks",
 "t": "PyTorch and foundation models",
 "d": "Lightning talk, Georgia Tech Dev-Day, August 2025",
-"w": "Lightning talk, Georgia Tech Dev-Day, August 2025 PyTorch and foundation models Hosted by IBM in the Klaus research wing."
+"w": "Lightning talk, Georgia Tech Dev-Day, August 2025 PyTorch and foundation models Hosted by IBM in the Klaus research wing. Slides and the event page ."
 },
 {
 "u": "work.html",

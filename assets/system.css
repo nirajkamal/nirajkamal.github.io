@@ -222,19 +222,21 @@ pre,
 
 /* The cutting mat. Minor lines every cell, major lines on the four column
    guides, as on a real mat. The cell divides the page width (44 cells, 11 per
-   column), so the column guides fall on grid lines; the minor grid runs on
-   past the page edge to the window edge. */
+   column). Both are drawn as continuous gradients from the same origin, the
+   major lines as darker minor lines every eleventh cell, so the guides always
+   fall on grid lines; a repeated tile would be rounded to whole pixels and
+   drift. The minor grid runs on past the page edge to the window edge. */
 .guides {
   position: absolute;
   inset: 0;
-  width: var(--page);
+  /* one pixel wider than the page, so the last major line, at the page's
+     right edge, is inside the box */
+  width: calc(var(--page) + 1px);
   margin-inline: auto;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
   pointer-events: none;
   z-index: 0;
-  border-inline: 1px solid var(--grid-major);
   --grid-cell: calc(var(--page) / 44);
+  background-image: repeating-linear-gradient(to right, var(--grid-major) 0 1px, transparent 1px calc(var(--grid-cell) * 11));
 }
 
 .guides::before {
@@ -242,20 +244,18 @@ pre,
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -50vw;
-  right: -50vw;
+  /* a whole number of cells either side, so the gradient's lines land on the
+     same pixels as the major lines */
+  left: calc(var(--grid-cell) * -80);
+  right: calc(var(--grid-cell) * -80 + 1px);
   z-index: -1;
-  background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: var(--grid-cell) var(--grid-cell);
-  background-position: 50vw 0;
+  background-image:
+    repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px var(--grid-cell)),
+    repeating-linear-gradient(to bottom, var(--grid) 0 1px, transparent 1px var(--grid-cell));
 }
 
 .guides > i {
-  border-right: 1px solid var(--grid-major);
-}
-
-.guides > i:last-child {
-  border-right: 0;
+  display: none;
 }
 
 .wrap {
@@ -884,12 +884,8 @@ body {
   /* one column: the guide lines carry no structure here, and text set to the
      page edge sat on them (F1, F4) */
   .guides {
-    border-inline: 0;
     --grid-cell: calc(var(--page) / 24);
-  }
-
-  .guides > i {
-    display: none;
+    background-image: none;
   }
 
   .row,
