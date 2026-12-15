@@ -17,7 +17,7 @@
   var ROWS = '.lists li';
   var busy = false, queued = false;
 
-  function cell() { return parseFloat(getComputedStyle(g).getPropertyValue('--mat')) || 25; }
+  function cell() { return parseFloat(getComputedStyle(g).getPropertyValue('--mat-cell')) || 25; }
 
   function lift(el, c, top) {
     el.style.marginTop = '';
