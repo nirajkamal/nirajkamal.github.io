@@ -198,11 +198,12 @@
     .aside-pic { grid-column: 3 / 5; display: block; padding: var(--s4); border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--surface); }
     .aside-pic img { display: block; width: 100%; height: auto; }
 
-    .lists { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+    .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
     .lists h3 { padding-inline: var(--cell); font-size: var(--t-meta); font-weight: 600; color: var(--ink-2); }
     .lists ul { margin: var(--s3) var(--cell) 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
-    .lists li { border-bottom: 1px solid var(--line); }
-    .lists li a { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); padding-block: var(--s3); text-decoration: none; }
+    .lists li { border-bottom: 1px solid var(--line); display: flex; align-items: center; }
+    .lists li a { flex: 1; }
+    .lists li a { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s4); padding-block: var(--s2); text-decoration: none; }
     .lists b { font-weight: 600; }
     .lists li a:hover b { text-decoration: underline; }
     .lists i { font-style: normal; font-size: var(--t-small); color: var(--ink-2); text-align: right; }
@@ -488,6 +489,7 @@
 </div>
 
 <script src="assets/search.js" defer></script>
+<script src="assets/mat.js" defer></script>
 <script src="assets/staging-feedback.js" defer></script>
 </body>
 </html>

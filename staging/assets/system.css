@@ -70,8 +70,11 @@
 
   /* layout */
   --gutter: clamp(16px, 4vw, 40px);
+  /* the mat: one whole-pixel cell; the page is a whole number of cells per
+     column, so every guide, inset and section rule falls on a grid line (D97) */
+  --mat: 25px;
   --page: min(1200px, 100vw - 2 * var(--gutter));
-  --cell: var(--s5);
+  --cell: var(--mat);
   /* gap between the columns of a ruled list set one cell in from the page edge
      on repeat(4, 1fr): each gap straddles a column guide, so words stay one cell
      clear of every guide line */
@@ -220,21 +223,25 @@ pre,
   overflow-x: clip;
 }
 
-/* The cutting mat. Minor lines every cell, major lines on the four column
-   guides, as on a real mat. The cell divides the page width (44 cells, 11 per
-   column), so the column guides fall on grid lines; the minor grid runs on
-   past the page edge to the window edge. */
+/* The cutting mat (D97). One cell, --mat, in whole pixels, so no line is
+   rounded and nothing drifts. The grid starts at the page's left edge and
+   repeats sideways and down in steps of one cell. Nothing is drawn twice: the
+   darker lines are grid lines picked out, as on lab-notebook paper. Vertical:
+   the page edges and the column guides (each column is a whole number of
+   cells). Horizontal: section boundaries, which mat.js moves onto a grid row. */
+@supports (width: round(down, 101px, 25px)) {
+  :root { --page: round(down, min(1200px, 100vw - 2 * var(--gutter)), calc(4 * var(--mat))); }
+}
+
 .guides {
   position: absolute;
-  inset: 0;
-  width: var(--page);
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  top: 0;
+  bottom: 0;
+  left: round(down, calc((100% - var(--page)) / 2), 1px);
+  width: calc(var(--page) + 1px);
   pointer-events: none;
   z-index: 0;
-  border-inline: 1px solid var(--grid-major);
-  --grid-cell: calc(var(--page) / 44);
+  background-image: repeating-linear-gradient(to right, var(--grid-major) 0 1px, transparent 1px calc(var(--page) / 4));
 }
 
 .guides::before {
@@ -242,20 +249,35 @@ pre,
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -50vw;
-  right: -50vw;
+  left: calc(-80 * var(--mat));
+  right: calc(-80 * var(--mat) + 1px);
   z-index: -1;
   background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: var(--grid-cell) var(--grid-cell);
-  background-position: 50vw 0;
+  background-size: var(--mat) var(--mat);
 }
 
 .guides > i {
-  border-right: 1px solid var(--grid-major);
+  display: none;
 }
 
-.guides > i:last-child {
-  border-right: 0;
+/* reading pages (blog posts, explainers): no grid behind the text. Inside
+   the page only the two page edges and the section rules stay (H119) */
+.reading .guides {
+  background-image: linear-gradient(to right, var(--grid-major) 0 1px, transparent 1px calc(100% - 1px), var(--grid-major) calc(100% - 1px));
+}
+
+.reading .guides::before {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(80 * var(--mat) + 1px), transparent calc(80 * var(--mat) + 1px), transparent calc(100% - 80 * var(--mat) - 1px), #000 calc(100% - 80 * var(--mat) - 1px));
+  mask-image: linear-gradient(to right, #000 calc(80 * var(--mat) + 1px), transparent calc(80 * var(--mat) + 1px), transparent calc(100% - 80 * var(--mat) - 1px), #000 calc(100% - 80 * var(--mat) - 1px));
+}
+
+/* a section boundary: one grid row drawn darker across the whole mat */
+.guides > b {
+  position: absolute;
+  left: calc(-80 * var(--mat));
+  right: calc(-80 * var(--mat) + 1px);
+  height: 1px;
+  background: var(--grid-major);
 }
 
 .wrap {
@@ -878,18 +900,22 @@ body {
 @media (max-width: 860px) {
   :root {
     --t-body: 1rem;
-    --cell: var(--s4);
+    --cell: var(--mat);
   }
 
   /* one column: the guide lines carry no structure here, and text set to the
      page edge sat on them (F1, F4) */
-  .guides {
-    border-inline: 0;
-    --grid-cell: calc(var(--page) / 24);
+  /* one column: the mat is finer and only the page edges are picked out */
+  :root {
+    --mat: 16px;
   }
 
-  .guides > i {
-    display: none;
+  @supports (width: round(down, 101px, 25px)) {
+    :root { --page: round(down, 100vw - 2 * var(--gutter), var(--mat)); }
+  }
+
+  .guides {
+    background-image: linear-gradient(to right, var(--grid-major) 0 1px, transparent 1px calc(100% - 1px), var(--grid-major) calc(100% - 1px));
   }
 
   .row,

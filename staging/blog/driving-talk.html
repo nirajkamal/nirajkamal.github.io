@@ -64,7 +64,10 @@
 
     #frames img { display: block; width: 100%; height: auto; background: var(--surface); }
     .tree { margin-top: var(--s5); }
-    .tree .way { border-color: var(--f-panel-line); background: var(--f-panel); }
+    .tree .way { border-color: var(--f-panel-line); background: var(--f-panel); padding: var(--s4); }
+    .way svg.tree-g { background: none; border-bottom: 0; }
+    .way svg.tree-g text { font-size: 13px; }
+    .pair > .slides { grid-column: 1 / -1; }
     .way .chips-list { margin: var(--s3) 0 0; padding: 0 var(--s4) var(--s4); list-style: none; }
     .way .chips-list li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); padding-block: var(--s2); border-top: 0; grid-template-columns: none; }
     .chips-list span { padding: var(--s2) var(--s3); border-radius: 6px; background: var(--f-ink); color: #fff; font-size: var(--t-meta); font-weight: 500; }
@@ -76,6 +79,7 @@
     .prose { margin: var(--s5) var(--cell) 0; max-width: 62ch; font-size: 1.0625rem; line-height: 1.6; }
     .sec h2 + .prose { margin-top: var(--s4); }
     .slides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s5); }
+    .slides.wide { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
     .slides.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .slides.one { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
     .slides.one .slide { grid-column: 1; }
@@ -142,7 +146,7 @@
   <meta property="og:title" content="Driving the autonomous future · Niraj Kamal Karunanidhi">
   <meta property="og:description" content="A lecture on how a self-driving car works: the five steps of the stack, modular and end-to-end designs, and testing in simulation.">
 </head>
-<body>
+<body class="reading">
 <div class="page">
   <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
@@ -281,21 +285,10 @@
         <p class="prose">Planning decides what the car does next. In a modular system, separate features handle separate manoeuvres. Lane following, lane keeping and cruise control manage the speed along the road. Lane changes and junctions are handled by features for sideways movement. Depending on the situation, one of these features takes control.</p>
         <div class="pair tree">
           <div class="way">
-            <h3>Sideways</h3>
-            <ul class="chips-list">
-              <li><span>Going straight</span></li>
-              <li><span>Changing lane</span><i>left</i><i>right</i></li>
-              <li><span>Turning</span><i>left</i><i>right</i></li>
-              <li><span>Swerving</span><i>left</i><i>right</i></li>
-            </ul>
+            <svg class="tree-g" viewBox="0 0 560 232" role="img" aria-label="A tree. Sideways planning branches into going straight, changing lane, turning and swerving; the last three each branch into left and right."><g fill="none" stroke="#8a8a8a" stroke-width="1.5"><path d="M280 44V61 M76 61H484 M76 61V78 M212 61V78 M160 135H174 M160 173H174 M160 110V173 M348 61V78 M296 135H310 M296 173H310 M296 110V173 M484 61V78 M432 135H446 M432 173H446 M432 110V173"/></g><rect x="170" y="8" width="220" height="36" rx="4" fill="var(--f-ink, #222)"/><text x="280" y="30.5" text-anchor="middle" class="inv" style="font-size:14px">Sideways</text><rect x="12" y="78" width="128" height="32" rx="4" fill="#5e5e5e"/><text x="76" y="98.5" text-anchor="middle" class="inv" style="font-size:13px">Going straight</text><rect x="148" y="78" width="128" height="32" rx="4" fill="#5e5e5e"/><text x="212" y="98.5" text-anchor="middle" class="inv" style="font-size:13px">Changing lane</text><rect x="174" y="120" width="102" height="30" rx="4" fill="var(--f-pill, #e2e2de)"/><text x="225" y="139.5" text-anchor="middle" style="font-size:13px">Left</text><rect x="174" y="158" width="102" height="30" rx="4" fill="var(--f-pill, #e2e2de)"/><text x="225" y="177.5" text-anchor="middle" style="font-size:13px">Right</text><rect x="284" y="78" width="128" height="32" rx="4" fill="#5e5e5e"/><text x="348" y="98.5" text-anchor="middle" class="inv" style="font-size:13px">Turning</text><rect x="310" y="120" width="102" height="30" rx="4" fill="var(--f-pill, #e2e2de)"/><text x="361" y="139.5" text-anchor="middle" style="font-size:13px">Left</text><rect x="310" y="158" width="102" height="30" rx="4" fill="var(--f-pill, #e2e2de)"/><text x="361" y="177.5" text-anchor="middle" style="font-size:13px">Right</text><rect x="420" y="78" width="128" height="32" rx="4" fill="#5e5e5e"/><text x="484" y="98.5" text-anchor="middle" class="inv" style="font-size:13px">Swerving</text><rect x="446" y="120" width="102" height="30" rx="4" fill="var(--f-pill, #e2e2de)"/><text x="497" y="139.5" text-anchor="middle" style="font-size:13px">Left</text><rect x="446" y="158" width="102" height="30" rx="4" fill="var(--f-pill, #e2e2de)"/><text x="497" y="177.5" text-anchor="middle" style="font-size:13px">Right</text></svg>
           </div>
           <div class="way">
-            <h3>Lengthways</h3>
-            <ul class="chips-list">
-              <li><span>Driving forward</span><i>braking</i><i>cruising</i><i>accelerating</i></li>
-              <li><span>Standing still</span></li>
-              <li><span>Reversing</span><i>braking</i><i>cruising</i><i>accelerating</i></li>
-            </ul>
+            <svg class="tree-g" viewBox="0 0 560 232" role="img" aria-label="A tree. Lengthways planning branches into reversing, standing still and driving forward; reversing and driving forward each branch into braking, cruising and accelerating."><g fill="none" stroke="#8a8a8a" stroke-width="1.5"><path d="M280 44V61 M100 61H460 M100 61V78 M28 135H42 M28 173H42 M28 211H42 M28 110V211 M280 61V78 M460 61V78 M388 135H402 M388 173H402 M388 211H402 M388 110V211"/></g><rect x="170" y="8" width="220" height="36" rx="4" fill="var(--f-ink, #222)"/><text x="280" y="30.5" text-anchor="middle" class="inv" style="font-size:14px">Lengthways</text><rect x="16" y="78" width="168" height="32" rx="4" fill="#5e5e5e"/><text x="100" y="98.5" text-anchor="middle" class="inv" style="font-size:13px">Reversing</text><rect x="42" y="120" width="140" height="30" rx="4" fill="var(--f-pill, #e2e2de)"/><text x="112" y="139.5" text-anchor="middle" style="font-size:13px">Braking</text><rect x="42" y="158" width="140" height="30" rx="4" fill="var(--f-pill, #e2e2de)"/><text x="112" y="177.5" text-anchor="middle" style="font-size:13px">Cruising</text><rect x="42" y="196" width="140" height="30" rx="4" fill="var(--f-pill, #e2e2de)"/><text x="112" y="215.5" text-anchor="middle" style="font-size:13px">Accelerating</text><rect x="196" y="78" width="168" height="32" rx="4" fill="#5e5e5e"/><text x="280" y="98.5" text-anchor="middle" class="inv" style="font-size:13px">Standing still</text><rect x="376" y="78" width="168" height="32" rx="4" fill="#5e5e5e"/><text x="460" y="98.5" text-anchor="middle" class="inv" style="font-size:13px">Driving forward</text><rect x="402" y="120" width="140" height="30" rx="4" fill="var(--f-pill, #e2e2de)"/><text x="472" y="139.5" text-anchor="middle" style="font-size:13px">Braking</text><rect x="402" y="158" width="140" height="30" rx="4" fill="var(--f-pill, #e2e2de)"/><text x="472" y="177.5" text-anchor="middle" style="font-size:13px">Cruising</text><rect x="402" y="196" width="140" height="30" rx="4" fill="var(--f-pill, #e2e2de)"/><text x="472" y="215.5" text-anchor="middle" style="font-size:13px">Accelerating</text></svg>
           </div>
         </div>
         <p class="tree-note">The main planner works like a brain. Beneath it sits a second layer that works like a spinal cord. This supervisor treats the driving software as just another driver and watches it. If it predicts a collision less than half a second away, for example with a pedestrian, it brakes the car on its own.</p>
@@ -355,7 +348,7 @@
               <li><b>Against</b><span>Hard to debug, can be unpredictable, and a new rule cannot simply be added.</span></li>
             </ul>
           </div>
-        <div class="slides two">
+        <div class="slides wide">
           <figure class="slide"><a href="../assets/talks/driving/slides/s51.jpg"><img src="../assets/talks/driving/slides/s51.jpg" width="1260" height="680" loading="lazy" alt="Slide 51 of the lecture: End-to-end with interpretable outputs"></a><figcaption>End-to-end with interpretable outputs. <span>Source: Wayve</span></figcaption></figure>
           <figure class="slide"><a href="../assets/talks/driving/slides/s52.jpg"><img src="../assets/talks/driving/slides/s52.jpg" width="1260" height="680" loading="lazy" alt="Slide 52 of the lecture: An end-to-end variational model"></a><figcaption>An end-to-end variational model. <span>Source: Amini et al., ICRA 2019</span></figcaption></figure>
         </div>
@@ -479,6 +472,7 @@
 })();
 </script>
 <script src="../assets/search.js" defer></script>
+<script src="../assets/mat.js" defer></script>
 <script src="../assets/staging-feedback.js" defer></script>
 </body>
 </html>
