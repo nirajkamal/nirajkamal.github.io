@@ -15,9 +15,38 @@
       z-index: 1;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: var(--s2);
+      gap: 0;
       align-items: end;
-      padding-block: var(--s8) var(--s7);
+      padding-block: calc(3 * var(--cell));
+    }
+    /* the fold's fine grid (D100): full strength behind the figure, gone
+       before the words, fading out over the last rows */
+    .intro.fold::before {
+      -webkit-mask-image: linear-gradient(to left, #000 calc(26 * var(--cell)), transparent calc(40 * var(--cell))), linear-gradient(to bottom, #000 calc(100% - 4 * var(--cell)), transparent);
+      mask-image: linear-gradient(to left, #000 calc(26 * var(--cell)), transparent calc(40 * var(--cell))), linear-gradient(to bottom, #000 calc(100% - 4 * var(--cell)), transparent);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
+    /* grid as pixels (D100, after Reforge): seven cells of the figure's own
+       occupancy grid step out of its left edge into the paper. Each sits
+       inside one grid cell, its lines left showing. */
+    .intro.fold::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      left: calc(23 * var(--cell) + 1px);
+      top: calc(6 * var(--cell) + 1px);
+      width: calc(var(--cell) - 1px);
+      height: calc(var(--cell) - 1px);
+      background: rgba(245, 143, 143, 0.46);
+      box-shadow:
+        0 var(--cell) rgba(245, 143, 143, 0.46),
+        calc(-1 * var(--cell)) var(--cell) rgba(245, 143, 143, 0.3),
+        0 calc(2 * var(--cell)) rgba(245, 143, 143, 0.3),
+        calc(-1 * var(--cell)) calc(2 * var(--cell)) rgba(245, 143, 143, 0.18),
+        calc(-2 * var(--cell)) calc(2 * var(--cell)) rgba(245, 143, 143, 0.18),
+        calc(-2 * var(--cell)) calc(3 * var(--cell)) rgba(143, 159, 240, 0.3);
+      pointer-events: none;
     }
 
     .intro-text { grid-column: 1 / 3; padding-inline: var(--cell); }
@@ -40,10 +69,10 @@
     .intro-links a { display: inline-block; padding-block: 10px; }  /* 44 px to tap */
 
     /* the figure beside the introduction: a published figure, framed like every other plate */
-    .mat { grid-column: 3 / 5; margin: 0; border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--surface); overflow: hidden; }
+    .mat { display: flex; flex-direction: column; grid-column: 3 / 5; align-self: start; margin: 0 -1px 0 0; border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--surface); overflow: hidden; }
     /* the junction figure: a drawn sheet with three planning steps (D77) */
     .mat.jx { border-radius: var(--r-fig, 0px); }
-    .jx-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 48px; padding: var(--s2) var(--s4); border-bottom: 1px solid var(--line); background: var(--surface); }
+    .jx-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); box-sizing: border-box; height: calc(2 * var(--cell)) ; min-height: 48px; padding: var(--s2) var(--s4); border-bottom: 1px solid var(--line); background: var(--surface); }
     .jx-title { font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
     .jx-time { display: inline-flex; align-items: center; gap: var(--s2); flex: none; font-family: var(--mono); font-size: 12px; color: var(--ink-2); }
     .jx-time i { display: block; width: 72px; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #7cc8f6, #2b62c8 40%, #7b4fd3 75%, #c2338f); }
@@ -68,6 +97,7 @@
     .mat a { display: block; }
     .mat img { display: block; width: 100%; height: auto; }
     .mat figcaption {
+      flex: 1;
       display: flex;
       justify-content: space-between;
       gap: var(--s4);
@@ -93,12 +123,17 @@
       color: var(--ink);
       text-decoration: none;
     }
-    .proj + .proj { margin-top: var(--s7); }
+    .proj + .proj { margin-top: -1px; }
     /* picture and words are one card (staging note: "it's two cards everywhere") */
-    .proj { gap: 0; align-items: stretch; border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--surface); overflow: hidden; transition: border-color var(--fast) var(--ease); }
-    .proj:hover { border-color: var(--ink); }
-    .proj .shot { border: 0; border-right: 1px solid var(--edge); border-radius: 0; }
-    .proj .tb { display: flex; flex-direction: column; justify-content: flex-end; border: 0; border-radius: 0; }
+    /* D100: a card is a box on the grid. Its right and bottom borders hang one
+       pixel past its track, so neighbours share one line and every border is
+       a grid line. */
+    .proj { position: relative; gap: 0; align-items: stretch; margin-right: -1px; border: 1px solid var(--edge); border-radius: 0; background: var(--surface); overflow: hidden; transition: border-color var(--fast) var(--ease); }
+    .proj:hover, .proj:focus-visible { z-index: 2; border-color: var(--ink); outline-offset: -3px; }
+    .proj .shot { aspect-ratio: auto; min-height: calc(20 * var(--cell)); border: 0; border-radius: 0; }
+    .proj .tb { display: flex; flex-direction: column; justify-content: flex-end; border: 0; border-left: 1px solid var(--edge); border-radius: 0; margin-left: -1px; padding: var(--cell); }
+    .proj .tb dl { margin: var(--cell) calc(-1 * var(--cell)) calc(-1 * var(--cell)); }
+    .proj .tb dl div { padding: var(--s2) var(--cell); }
 
     .shot {
       grid-column: 1 / 4;
@@ -127,22 +162,24 @@
     .tb dd { margin: 0; }
 
     /* smaller plates share a row; the picture carries them and the words stay short */
-    .tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--s6) var(--s2); margin-top: var(--s7); }
+    .tiles { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; margin-top: var(--s7); }
     .sec-head + .tiles { margin-top: 0; }
-    .tile { display: flex; flex-direction: column; color: var(--ink); text-decoration: none; border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--surface); overflow: hidden; transition: border-color var(--fast) var(--ease); }
+    .tile { position: relative; display: flex; flex-direction: column; margin: 0 -1px -1px 0; color: var(--ink); text-decoration: none; border: 1px solid var(--edge); border-radius: 0; background: var(--surface); overflow: hidden; transition: border-color var(--fast) var(--ease); }
+    .tile:hover, .tile:focus-visible { z-index: 2; outline-offset: -3px; }
     .tile .shot { border: 0; border-bottom: 1px solid var(--edge); border-radius: 0; }
     .tile-text { flex: 1; }
-    .tile dl { margin: var(--s4) calc(-1 * var(--cell)) 0; font-size: var(--t-small); }
+    .tile dl { margin: var(--cell) calc(-1 * var(--cell)) 0; font-size: var(--t-small); }
     .tile dl div { display: grid; grid-template-columns: 5ch 1fr; gap: var(--s3); padding: var(--s2) var(--cell); border-top: 1px solid var(--line); }
     .tile dt { color: var(--ink-3); }
     .tile dd { margin: 0; }
     .tile.half { grid-column: span 6; }
     .tile.third { grid-column: span 4; }
     .tile.small { grid-column: span 3; }
-    .tile .shot { aspect-ratio: 16 / 10; }
-    .tile.third .shot { aspect-ratio: 4 / 3; }
+    .tile .shot { aspect-ratio: auto; height: calc(15 * var(--cell)); }
+    .tile.third .shot { height: calc(12 * var(--cell)); }
+    .tile.small .shot { height: calc(8 * var(--cell)); }
     /* words are inset by one cell, like every heading, so they never start on a guide line (H2) */
-    .tile-text { padding: var(--s3) var(--cell) var(--s4); }
+    .tile-text { padding: var(--cell); }
     .tile-text:has(dl) { padding-bottom: 0; }
     .shot { position: relative; }
     .shot > .tag { position: absolute; top: var(--s3); right: var(--s3); z-index: 2; }
@@ -225,15 +262,20 @@
       .aside-line { grid-column: 1; }
       .aside-pic { display: none; }
       .proj { grid-template-columns: 1fr; }
-      .tiles { gap: var(--s5) var(--s2); margin-top: var(--s6); }
+      .tiles { margin-top: var(--s6); }
       .soon li { grid-template-columns: 1fr auto; gap: var(--s1) var(--s4); }
       .soon span, .soon i { grid-column: 1; }
       .soon em { grid-column: 2; grid-row: 1; }
       .tile.half, .tile.third { grid-column: span 12; }
       .tile.small { grid-column: span 6; }
-      .shot { grid-column: 1; aspect-ratio: 16 / 10; }
-      .proj .shot { border-right: 0; border-bottom: 1px solid var(--edge); }
-      .proj + .proj { margin-top: var(--s6); }
+      .shot { grid-column: 1; }
+      .proj .shot { min-height: calc(12 * var(--cell)); }
+      .proj .tb { border-left: 0; margin-left: 0; border-top: 1px solid var(--edge); }
+      .tile .shot, .tile.third .shot { height: calc(12 * var(--cell)); }
+      .tile.small .shot { height: calc(7 * var(--cell)); }
+      /* one column: the words sit over the whole fold, so it has no grid */
+      .intro.fold::before, .intro.fold::after { display: none; }
+      .mat { margin-right: -1px; }
       .more-card { grid-template-columns: 1fr; padding: var(--s4); }
       .more-card .more-n, .more-card .more-go { grid-row: auto; grid-column: 1; }
       .more-card .more-list { grid-column: 1; }
@@ -281,7 +323,7 @@
 
   <main>
     <div class="wrap">
-      <div class="intro">
+      <div class="intro fold">
         <div class="intro-text">
           <div class="who">
             <img src="assets/niraj.png" alt="" width="48" height="48">

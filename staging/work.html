@@ -8,7 +8,16 @@
   <meta name="description" content="Projects by Niraj Kamal Karunanidhi: computer science, product and architecture.">
   <link rel="stylesheet" href="assets/system.css">
   <style>
-    .page-head { padding-block: var(--s8) var(--s5); }
+    .page-head { padding-block: calc(3 * var(--cell)) calc(2 * var(--cell)); }
+    /* the opening screen is the page's one fold of fine grid (D100): on the
+       open right of the header, gone before the words */
+    .page-head > .c3 { background: none; }
+    .page-head.fold::before {
+      -webkit-mask-image: linear-gradient(to left, #000 calc(8 * var(--cell)), transparent calc(22 * var(--cell))), linear-gradient(to bottom, #000 calc(100% - 3 * var(--cell)), transparent);
+      mask-image: linear-gradient(to left, #000 calc(8 * var(--cell)), transparent calc(22 * var(--cell))), linear-gradient(to bottom, #000 calc(100% - 3 * var(--cell)), transparent);
+      -webkit-mask-composite: source-in;
+      mask-composite: intersect;
+    }
     .page-head .lead { margin-top: var(--s5); max-width: 46ch; }
 
     /* filter: three lines of work plus All */
@@ -31,28 +40,30 @@
       position: relative;
       z-index: 1;
       display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: var(--s5);
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 0;
       /* the cards sit on the page edges, like the plates on Home; their words start one cell in */
       padding: 0 0 var(--s8);
     }
 
-    .wcard { grid-column: span 4; }
-    .wcard .media { aspect-ratio: 16 / 10; }
+    /* D100: cards are boxes on the grid, sharing one line with each neighbour */
+    .wcard { grid-column: span 4; margin: 0 -1px -1px 0; }
+    .wcard:hover, .wcard:focus-visible { z-index: 2; outline-offset: -3px; }
+    .wcard .media { aspect-ratio: auto; height: calc(10 * var(--cell)); border-bottom: 1px solid var(--edge); }
     .media--fig { background: #fdfdfd; }
     .media--fig svg { display: block; width: 100%; height: 100%; }
 
     /* studio architecture sits after the computational and product work, on smaller cards */
     .wcard--small { grid-column: span 3; }
     .wcard--small h3 { font-size: 1.05rem; }
-    .wcard--small .card-body { padding: var(--s3) var(--cell) var(--s4); }
+    .wcard--small .media { height: calc(8 * var(--cell)); }
     .wcard .media.fit { background: var(--surface); }
     .wcard .media.fit img { object-fit: contain; padding: var(--s4); }
     .wcard .media.sheet-ground { background: #e7e5df; }
     .wcard .media.top img { object-position: top; }
     .wcard .media.left img { object-position: left center; }
     .wcard .media--ink { background: var(--ink); }
-    .wcard .card-body { padding: var(--s4) var(--cell) var(--s5); }
+    .wcard .card-body { padding: var(--cell); }
     .wcard h3 { font-size: 1.2rem; }
     .wcard[hidden] { display: none; }
 
@@ -71,7 +82,7 @@
 
     /* the first card is twice the size: the one to open if you open only one */
     .wcard--lead { grid-column: span 8; grid-row: span 2; }
-    .wcard--lead .media { aspect-ratio: auto; flex: 1; min-height: 320px; }
+    .wcard--lead .media { height: auto; flex: 1; min-height: calc(13 * var(--cell)); }
     .wcard--lead .media img { position: absolute; inset: 0; }
     .wcard--lead h3 { font-size: var(--t-h2); }
     .wcard--lead .card-body p:last-child { font-size: 1rem; max-width: 44ch; }
@@ -97,8 +108,9 @@
 
     /* phone: two compact columns, picture and name only, so the whole index is a short scroll */
     @media (max-width: 560px) {
-      .index { gap: var(--s3); }
-      .wcard .card-body { padding: var(--s3) var(--cell); }
+      .wcard .media, .wcard--small .media { height: calc(7 * var(--cell)); }
+      .page-head.fold::before { display: none; }
+      .wcard .card-body { padding: var(--cell) calc(var(--cell) / 2); }
       /* four pills as two even rows, not three and one */
       .filter { display: grid; grid-template-columns: 1fr 1fr; }
       .filter .btn { justify-content: center; }
@@ -153,7 +165,7 @@
 
   <main>
     <div class="wrap">
-      <div class="row page-head">
+      <div class="row page-head fold">
         <div class="c3">
           <h1>Work</h1>
           <p class="lead">Computer science and computational research first, then products I have built, then the architecture I trained in. Work done for an employer appears only where it is public.</p>
