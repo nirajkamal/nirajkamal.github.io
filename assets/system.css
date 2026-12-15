@@ -1405,3 +1405,11 @@ html { scrollbar-color: #b9b9b4 transparent; caret-color: var(--accent); }
   .abstract .abstract-src { grid-column: 1; }
   .cite-box pre { font-size: 0.75rem; }
 }
+
+/* reading pages (blog posts, explainers): no grid behind the text. Inside
+   the page only the two page edges stay (H119) */
+.reading .guides > i { border-right: 0; }
+.reading .guides::before {
+  -webkit-mask-image: linear-gradient(to right, #000 50vw, transparent 50vw, transparent calc(100% - 50vw), #000 calc(100% - 50vw));
+  mask-image: linear-gradient(to right, #000 50vw, transparent 50vw, transparent calc(100% - 50vw), #000 calc(100% - 50vw));
+}
