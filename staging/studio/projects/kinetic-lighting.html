@@ -245,7 +245,7 @@
         if (k === 0) { hits[i] = onSeam ? Math.hypot(x + t * Math.cos(th), t * Math.sin(th)) : null; kinds[i] = kind; }
       }
       ax.push(XR);
-      for (m = 0; m < ax.length - 1; m++) seg(g, rot([ax[m], 0], t0), rot([ax[m + 1], 0], t0), m === 0 ? 'vl' : (m % 2 ? 'mt' : 'vl'));
+      for (m = 0; m < ax.length - 1; m++) seg(g, rot([ax[m], 0], t0), rot([ax[m + 1], 0], t0), ((th <= Math.PI / 2 + 1e-6 ? m + 1 : m) % 2) ? 'mt' : 'vl');
       ax.pop();
       // the joint: a fold wherever folds of two pieces meet on it, a plain joint beyond
       var sa = t0 + A, r0 = 0, last = 'vl', any = false;
