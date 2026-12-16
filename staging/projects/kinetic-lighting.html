@@ -228,6 +228,7 @@
   function rot(p, t) { var c = Math.cos(t), s = Math.sin(t); return [p[0] * c - p[1] * s, p[0] * s + p[1] * c]; }
   function f(p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }
   function el(t, at) { var e = document.createElementNS(NS, t); for (var k in at) e.setAttribute(k, at[k]); return e; }
+  function opp(k) { return k === 'mt' ? 'vl' : 'mt'; }
   function seg(g, p, q, cls) { g.appendChild(el('path', { d: 'M' + f(p) + 'L' + f(q), 'class': cls })); }
   function draw(N, deg) {
     var th = deg * Math.PI / 180, g = document.createDocumentFragment(), k, m, i;
@@ -248,12 +249,13 @@
       for (m = 0; m < ax.length - 1; m++) seg(g, rot([ax[m], 0], t0), rot([ax[m + 1], 0], t0), ((th <= Math.PI / 2 + 1e-6 ? m + 1 : m) % 2) ? 'mt' : 'vl');
       ax.pop();
       // the joint: a fold wherever folds of two pieces meet on it, a plain joint beyond
-      var sa = t0 + A, r0 = 0, last = 'vl', any = false;
+      // every radial line from the centre follows one rule: obtuse side of a fold = the fold's kind, acute side = the other (H142, H144)
+      var sa = t0 + A, r0 = 0, last = 'vl', any = false, ia = th - A < Math.PI / 2;
       for (i = 1; i <= N; i++) if (hits[i] != null) {
-        seg(g, rot([r0, 0], sa), rot([hits[i], 0], sa), any ? last : (kinds[i] === 'mt' ? 'vl' : 'mt'));
+        seg(g, rot([r0, 0], sa), rot([hits[i], 0], sa), any ? (ia ? last : opp(last)) : (ia ? opp(kinds[i]) : kinds[i]));
         r0 = hits[i]; last = kinds[i]; any = true;
       }
-      seg(g, rot([r0, 0], sa), rot([R, 0], sa), any ? last : 'seam');
+      seg(g, rot([r0, 0], sa), rot([R, 0], sa), any ? (ia ? last : opp(last)) : 'seam');
     }
     var rim = [];
     for (k = 0; k < 8; k++) rim.push(rot([R, 0], TH0 + A + k * Math.PI / 4).map(function (v) { return v.toFixed(1); }).join(','));
