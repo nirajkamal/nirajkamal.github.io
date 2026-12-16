@@ -274,7 +274,7 @@ footer.studio nav,.signature {display:flex;gap:18px;align-items:center;flex-wrap
 
 /* Plates cover */
 .plates .intro {background:none;grid-template-columns:42% 52%;gap:6%;padding-block:75px}
-.plates .bio h1 {font:400 clamp(33px,3.3vw,49px)/1.06 Georgia,serif;letter-spacing:-.047em}
+.plates .bio h1 {font:600 clamp(33px,3.3vw,49px)/1.06 var(--font);letter-spacing:-.047em}
 .deck {position:relative;isolation:isolate;min-width:0;display:grid;align-content:start}
 .deck:before,.deck:after {content:'';position:absolute;inset:60px 0 0;z-index:-1;background:#ded8f3;transform:rotate(-4deg);box-shadow:0 8px 18px #32281717}
 .deck:after {background:#fbd3af;transform:rotate(3deg)}
@@ -461,7 +461,7 @@ footer.studio nav[aria-label=Contact] {gap:12px}
 .page-writing [data-demo=shape-grammars]{display:grid;grid-template-columns:52% 42%;padding:36px 4%;gap:6%;margin-block:34px;background:#f7e5d2;border:0}
 .page-writing [data-demo=shape-grammars] .instrument{background:none;padding:0}
 .page-writing [data-demo=shape-grammars] input{accent-color:#ac4826}
-.page-writing [data-demo=shape-grammars] h3{font:400 clamp(32px,4vw,56px)/1.03 Georgia,serif;letter-spacing:-.045em;color:#763525}
+.page-writing [data-demo=shape-grammars] h3{font:600 clamp(30px,3.4vw,48px)/1.05 var(--font);letter-spacing:-.045em;color:#763525}
 .page-writing .instrument output{font-size:15px;line-height:1.45}
 .page-writing [data-demo=pytorch-course] .instrument{border-radius:0;background:radial-gradient(#cfc4d1 .75px,transparent .8px) 0 0/13px 13px,#f4f2f5}
 @media(prefers-reduced-motion:no-preference){
