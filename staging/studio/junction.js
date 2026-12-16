@@ -131,10 +131,10 @@ function strip(g,path,y,width,material,start=0,end=1){
  return mesh(g,geo,material,0,0,0);
 }
 const mission=curve([[5.7,40],[5.7,12],[5.8,6],[8,1],[13,-1.25],[20,-1.25],[30,-1.25]]);
-strip(route,mission,.11,3.9,flat(0x097bfd,.46));
+strip(route,mission,.11,3.9,flat(0x947ace,.46));
 const local=curve([[5.7,37],[5.7,33],[5.3,30],[3.7,26],[3.25,22],[3.25,17],[3.45,13],[3.45,9],[3.52,5],[4.45,2.25],[8,-.4],[13,-1.25],[21,-1.25]]);
-strip(plan,local,.19,.92,flat(0x0fa592));
-strip(plan,local,.21,.56,flat(0x65ffe2));
+strip(plan,local,.19,.92,flat(0xc48930));
+strip(plan,local,.21,.56,flat(0xffe397));
 function car(x,z,angle,ego=false){
  const body=group(plan);body.position.set(x,.09,z);body.rotation.y=angle;
  const surface=ego?'#302f48':'#f2f2ed';
@@ -227,11 +227,11 @@ const ego=car(5.7,37,0,true);
 const parked=car(6.88,22,0);
 const actor=car(-25,2.25,-Math.PI/2);
 for(const [x,z,a] of [[-5.8,-18,Math.PI],[-16,-4.8,Math.PI/2],[20,-8,Math.PI/2],[-2,15,Math.PI]]) car(x,z,a);
-const glow=flat(0xffb057);
+const glow=flat(0xff7366);
 box(actor,0,1.62,.22,1.3,.09,1.65,glow);
 for(const x of [-1,1])box(actor,0,.72,x*1.91,1.99,.24,.13,glow);
-const halo=mesh(ego,new T.RingGeometry(2.52,2.72,48),flat(0x65ffe2),0,.07,0);halo.rotation.x=-Math.PI/2;
-const hazard=mesh(plan,new T.RingGeometry(2.7,2.9,48),flat(0xd35244),6.88,.12,22);hazard.rotation.x=-Math.PI/2;
+const halo=mesh(ego,new T.RingGeometry(2.52,2.72,48),flat(0xffe397),0,.07,0);halo.rotation.x=-Math.PI/2;
+const hazard=mesh(plan,new T.RingGeometry(2.7,2.9,48),flat(0xff9982),6.88,.12,22);hazard.rotation.x=-Math.PI/2;
 const prediction=group(plan);
 for(let i=0;i<24;i++) box(prediction,i*1.62,.32,2.25,1.06,.05,.32,glow);
 const conflict=mesh(plan,new T.RingGeometry(1.9,2.18,48),glow,4.45,.34,2.25);conflict.rotation.x=-Math.PI/2;
@@ -276,10 +276,10 @@ play.onclick=()=>{
 scrub.oninput=()=>{pause();drive(scrub.value/100);render()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 drive(0);
-const films=[route,plan].map(g=>box(g,0,.055,8,60,.015,64,flat(0x518cc2,0)));
+const films=[route,plan].map(g=>box(g,0,.055,8,60,.015,64,flat(0x8c74b9,0)));
 // Sample the original 3D meshes for an illustrative depth scan. No sensor data.
-root.background=new T.Color(0x071124);
-root.fog=new T.FogExp2(0x071124,.021);
+root.background=new T.Color(0x191922);
+root.fog=new T.FogExp2(0x191922,.021);
 let seed=87;
 const rand=()=>((seed=seed*16807%2147483647)/2147483647);
 function scan(parent){
@@ -290,7 +290,7 @@ function scan(parent){
   const color=m.material.color.getHexString();
   const roadDetail=['a9afb8','f0f1ee','ffdc91','c7c9cc','eeece6','b5b3ac'].includes(color);
   if(roadDetail){
-    const shades={a9afb8:0x132444,f0f1ee:0x516785,ffdc91:0x95836b,c7c9cc:0x101c37,eeece6:0x1b3150,b5b3ac:0x233955};
+    const shades={a9afb8:0x34323f,f0f1ee:0x817c89,ffdc91:0x988772,c7c9cc:0x262533,eeece6:0x3d3946,b5b3ac:0x3e3944};
     m.material=flat(shades[color]);
     return;
   }
@@ -309,10 +309,10 @@ function scan(parent){
     if(pt.y<.28)continue;
     const power=.18+rand()*.82;
     coords.push(pt.x,pt.y,pt.z);
-    tones.push(.09*power,(leaf?.72:.37)*power,.95*power);
+    tones.push((leaf?.46:.34)*power,.26*power,(leaf?.54:.67)*power);
    }
   }
-  m.material=flat(leaf?0x081e31:0x0b1932);
+  m.material=flat(leaf?0x262336:0x211f2c);
  });
  const geometry=new T.BufferGeometry();
  geometry.setAttribute('position',new T.Float32BufferAttribute(coords,3));
@@ -328,38 +328,38 @@ for(const v of plan.children.filter(m=>m.isGroup&&m.children.some(n=>n.geometry?
  for(const part of v.children){
    if(!part.isMesh||part.material.isMeshBasicMaterial)continue;
    const glass=part.geometry.type==='CylinderGeometry';
-   part.material=flat(glass?0x081426:v===ego?0xecf5ff:v===actor?0x96572f:0x214775);
-   outline(part,v===ego?0xc4ebff:v===actor?0xffba71:0x6cbbff);
+   part.material=flat(glass?0x353242:v===ego?0xfff8e8:v===actor?0xbb5540:0x514c67);
+   if(v!==ego)outline(part,v===ego?0xfff7e5:v===actor?0xffab98:0xaa9ec8);
  }
 }
 function marker(target,w,h,d,color){
  const frame=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(w,h,d)),new T.LineBasicMaterial({color,transparent:true,opacity:.68}));
  frame.position.y=h/2;target.add(frame);
 }
-for(const p of people)marker(p,.89,2.3,.86,0xffdc81);
-for(const b of bikes)marker(b,2.5,2.55,.87,0x77efde);
-marker(parked,2.32,1.92,4.64,0xff8079);
-marker(actor,2.32,1.92,4.64,0xffb35a);
+for(const p of people)marker(p,.89,2.3,.86,0xf2d8ff);
+for(const b of bikes)marker(b,2.5,2.55,.87,0xcec3ff);
+marker(parked,2.32,1.92,4.64,0xffa98e);
+marker(actor,2.32,1.92,4.64,0xff796b);
 function badge(obj,text,color,height){
  const can=document.createElement('canvas');can.width=384;can.height=80;
  const g=can.getContext('2d');
  g.font='600 44px Arial';g.textAlign='center';g.textBaseline='middle';
  const w=g.measureText(text).width+34;
- g.fillStyle='#07142bec';g.fillRect(192-w/2,2,w,76);g.fillStyle=color;g.fillText(text,192,42);
+ g.fillStyle='#191620ec';g.fillRect(192-w/2,2,w,76);g.fillStyle=color;g.fillText(text,192,42);
  const tex=new T.CanvasTexture(can);tex.colorSpace=T.SRGBColorSpace;
  const spr=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true,depthTest:false,depthWrite:false,fog:false}));
  spr.position.y=height;spr.renderOrder=10;obj.add(spr);return spr;
 }
-const tags=[badge(parked,'PARKED','#ffb1ab',3.5),badge(actor,'CROSSING','#ffd187',4),badge(bikes[0],'CYCLIST','#82f3df',3.7)];
+const tags=[badge(parked,'PARKED','#ffb39d',3.5),badge(actor,'CROSSING','#ffa499',4),badge(bikes[0],'CYCLIST','#e4d0ff',3.7)];
 for(const [i,person] of people.entries()){
- person.children[0].material=flat(0xffcb6b);
+ person.children[0].material=flat(0xf6c9ff);
 }
-for(const bike of bikes)for(const m of bike.children)if(m.isMesh)m.material=flat(0x62ddc7);
-for(let i=0;i<4;i++)strip(plan,local,.145+i*.005,1.1+i*.39,flat(0x14e8cc,.067));
+for(const bike of bikes)for(const m of bike.children)if(m.isMesh)m.material=flat(0xc7adfc);
+for(let i=0;i<4;i++)strip(plan,local,.145+i*.005,1.1+i*.39,flat(0xffba4a,.067));
 // Extend the scan past the visible junction and break up the skyline.
 const city=[],colors=[];
 function dot(x,y,z,brightness){
- city.push(x,y,z);colors.push(.045*brightness,.33*brightness,.79*brightness);
+ city.push(x,y,z);colors.push(.43*brightness,.27*brightness,.61*brightness);
 }
 for(let i=0;i<34;i++){
  const sign=i%2?1:-1;
@@ -386,23 +386,14 @@ cityGeo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
 base.add(new T.Points(cityGeo,new T.PointsMaterial({size:.092,vertexColors:true,transparent:true,opacity:.8,blending:T.AdditiveBlending,depthWrite:false})));
 for(const side of [-1,1]){
  for(let i=0;i<15;i++){
-  box(base,side*3.85,.02,-27-i*4,.11,.03,1.9,flat(0x485b7a));
-  box(base,33+i*4,.02,-3+side*3.45,1.9,.03,.11,flat(0x485b7a));
+  box(base,side*3.85,.02,-27-i*4,.11,.03,1.9,flat(0x635e75));
+  box(base,33+i*4,.02,-3+side*3.45,1.9,.03,.11,flat(0x635e75));
  }
- for(const z of [-1.25,1.25]){
-  const wheel=mesh(ego,new T.CylinderGeometry(.39,.39,.23,16),flat(0x070f1b),side*.94,.39,z);
-  wheel.rotation.z=Math.PI/2;
- }
- box(ego,side*1.02,.95,-.72,.35,.12,.24,flat(0xdbe6f8));
- box(ego,side*.57,.75,2.09,.66,.16,.075,flat(0xff655c));
+ box(ego,side*.6,.77,2.09,.45,.1,.08,flat(0xfc6757));
 }
-box(ego,0,.74,2.095,1.2,.056,.07,flat(0xec675c));
-box(ego,0,1.61,.15,1.1,.065,1.24,flat(0xacc2db));
-mesh(ego,new T.CylinderGeometry(.32,.34,.13,24),flat(0x1a2d4a),0,1.71,.15);
-mesh(ego,new T.CylinderGeometry(.31,.32,.04,24),flat(0xbadfff),0,1.8,.15);
-const horizon=box(base,0,-1.4,0,320,.1,320,flat(0x071124));
-for(const z of [-65,80])box(base,0,-.035,z,16,.01,84,flat(0x132444));
-for(const x of [-70,70])box(base,x,-.035,-3,82,.01,14,flat(0x132444));
+const horizon=box(base,0,-1.4,0,320,.1,320,flat(0x191922));
+for(const z of [-65,80])box(base,0,-.035,z,16,.01,84,flat(0x34323f));
+for(const x of [-70,70])box(base,x,-.035,-3,82,.01,14,flat(0x34323f));
 
 let angle=.14,split=0;
 function render(){

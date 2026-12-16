@@ -363,8 +363,8 @@ footer.studio nav,.signature {display:flex;gap:18px;align-items:center;flex-wrap
 .keyline {font-size:13px;gap:14px;flex-wrap:wrap}
 .keyline span:before {content:'';display:inline-block;width:15px;vertical-align:middle;border-top:6px solid #b2b4f3;margin-right:4px}
 .keyline span:nth-child(2):before {border-top:3px solid #4840e6}
-.keyline span:nth-child(3):before {border-top:3px dashed #d75c28}
-.keyline span:last-child:before {border:2px solid #d35244;border-radius:50%;width:9px;height:9px}
+.keyline span:nth-child(3):before {border-top:3px dashed #e45c50}
+.keyline span:last-child:before {border:2px solid #c37756;border-radius:50%;width:9px;height:9px}
 .planner .rail {border:0;border-top:1px solid #dedbd4;margin-top:11px;padding:0;font-size:13px}
 .planner .rail a {font-size:13px}
 @media(max-width:480px){.keyline{gap:5px 9px;font-size:11px}.playback{gap:7px}.playback .explode{font-size:12px}.playback .play{min-width:58px;font-size:12px;padding-inline:8px}}
@@ -374,10 +374,10 @@ footer.studio nav,.signature {display:flex;gap:18px;align-items:center;flex-wrap
 .software a+a img{object-fit:cover;object-position:0 0;transform:rotate(3deg)}
 footer.studio nav[aria-label=Contact] {gap:12px}
 
-.drawing{background:#071124}
-.keyline span:first-child:before{border-color:#2770db}
-.keyline span:nth-child(2):before{border-color:#009f8b}
+.drawing{background:#191922}
+.keyline span:first-child:before{border-color:#9179c5}
+.keyline span:nth-child(2):before{border-color:#ce8e1c}
 .planner header small {font-size:0}
 .planner header small:after{content:"3D / SIMULATION";font-size:11px}
 
-.drawing:after{content:"";position:absolute;inset:0;background:linear-gradient(#06112685,transparent 17%),radial-gradient(ellipse at 50% 60%,transparent 50%,#02091b45 100%);pointer-events:none}
+.drawing:after{content:"";position:absolute;inset:0;background:linear-gradient(#18151e85,transparent 17%),radial-gradient(ellipse at 50% 60%,transparent 50%,#19152245 100%);pointer-events:none}
