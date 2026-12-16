@@ -161,6 +161,23 @@ main:has(.mechanism) .page-head h1{font-size:clamp(42px,5.5vw,80px);letter-spaci
 }
 
 @media(max-width:540px){.page-head:has(.mechanism) .jumps{display:flex;font-size:13px;gap:10px;justify-content:space-between}}
+
+.mechanism{padding:20px 24px;background:radial-gradient(#d2d0cb .6px,transparent .8px) 0 0/17px 17px,#f1efea;color:#262626}
+.assembly,.stages{grid-column:1/-1}
+.assembly{position:relative;aspect-ratio:1.49;touch-action:pan-y pinch-zoom;cursor:grab}
+.assembly:active{cursor:grabbing}
+.assembly img,.assembly canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.stages{display:flex;justify-content:center;gap:3px;margin-bottom:6px}
+.stages button{font:500 14px/1.2 var(--font);padding:8px 13px;border:none;cursor:pointer;color:#414047;background:#ffffff91;min-height:42px;border-radius:5px}
+.stages button[aria-pressed=true]{background:#28282a;color:white}
+.mechanism input{accent-color:#292929}
+.mechanism figcaption{color:#464646}
+.mechanism figcaption a{display:inline-block;text-decoration:underline;text-underline-offset:3px}
+.mechanism:not(.interactive) :is(input,label,.stages){display:none}
+@media(max-width:620px){.mechanism{padding:12px}.stages button{font-size:13px;padding:6px;flex:1}.assembly{aspect-ratio:1.24}}
+
+.mesh-label small{font-size:12px;font-weight:400;margin-left:10px;white-space:nowrap}
+@media(max-width:520px){.mesh-label{font-size:16px}.mesh-label small{font-size:11px}.mechanism{scroll-margin-top:80px}}
 </style><link rel="stylesheet" href="end.css"></head>
 <body id="top">
 <div class="page">
@@ -186,14 +203,17 @@ main:has(.mechanism) .page-head h1{font-size:clamp(42px,5.5vw,80px);letter-spaci
       <div class="row page-head">
         <div class="c3">
           <h1>Research</h1>
-          <p class="lead">I work on robotics and computational geometry. I study how cuts, folds and moving joints let a flat sheet change shape.</p>
+          <p class="lead">I work on robotics and computational geometry. My research explores how to program a sheet to change shape using cuts, folds and moving joints.</p>
           <ul class="jumps" aria-label="On this page"><li><a href="#papers">Papers and projects</a></li><li><a href="#threads">Other projects</a></li><li><a href="#talks">Talks</a></li></ul>
         </div><figure class="mechanism" id="rotation">
-<div class="mesh-label"><b>Rotating squares</b><output for="theta">18°</output></div>
-<svg viewBox="0 0 510 278" role="img" aria-label="Alternating rotations open gaps between connected squares."></svg>
-<label for="theta">Closed</label><input id="theta" aria-label="Rotate squares in degrees" type="range" min="0" max="45" value="18"><label for="theta">Open</label>
-<figcaption>Each square turns opposite its neighbors. The sheet grows wider and taller.</figcaption>
-</figure><script defer src="rotation.js"></script>
+<div class="mesh-label"><b>Two-layer Kagome mechanism</b><small>Drag to rotate</small></div>
+<div class="assembly" tabindex="0" role="group" aria-label="Three-dimensional diagram of the two layers. Drag sideways or use left and right arrows to rotate.">
+<img alt="Two-layer expansion and contraction, from the published paper" src="../assets/research/auxetic/fig10-two-layer-bend.png">
+</div>
+<div class="stages"><button type="button" aria-pressed="true">Layers apart</button><button type="button" aria-pressed="false">Assembled</button><button type="button" aria-pressed="false">Side view</button></div>
+<label for="theta">Flat</label><input id="theta" aria-label="Illustrative bending of the stacked layers" type="range" min="0" max="100" value="72"><label for="theta">Bent</label>
+<figcaption>In this schematic, the top layer expands as the bottom layer contracts. Together they bend. <a href="../assets/research/auxetic/fig10-two-layer-bend.png">Figure 10 from the paper</a></figcaption>
+</figure><script type="module" src="rotation.js"></script>
       </div>
     </div>
 
@@ -291,7 +311,7 @@ main:has(.mechanism) .page-head h1{font-size:clamp(42px,5.5vw,80px);letter-spaci
 <div class="desk-name"><a href="index.html">Niraj Kamal Karunanidhi</a>
 <p>Software engineer with a background in architecture.</p></div>
 <nav aria-label="Contact"><a href="https://github.com/nirajkamal">GitHub</a><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a><a href="../assets/resume/Niraj_Kamal_Resume.pdf">Email in résumé</a></nav>
-<a class="tile-link" href="research.html#rotation" aria-label="Explore the rotating squares behind the mark"><svg aria-hidden="true" viewBox="0 0 275 100"><rect x="8" y="11" width="32" height="32" style="transform:rotate(-3deg)" fill="#909090"/><rect x="53" y="11" width="32" height="32" style="transform:rotate(9deg)" fill="#a2a2a2"/><rect x="98" y="11" width="32" height="32" style="transform:rotate(-15deg)" fill="#b9b9b9"/><rect x="143" y="11" width="32" height="32" style="transform:rotate(21deg)" fill="#cfcfcf"/><rect x="188" y="11" width="32" height="32" style="transform:rotate(-27deg)" fill="#dedede"/><rect x="233" y="11" width="32" height="32" style="transform:rotate(33deg)" fill="#f7f7f7"/><rect x="8" y="56" width="32" height="32" style="transform:rotate(3deg)" fill="#909090"/><rect x="53" y="56" width="32" height="32" style="transform:rotate(-9deg)" fill="#a2a2a2"/><rect x="98" y="56" width="32" height="32" style="transform:rotate(15deg)" fill="#b9b9b9"/><rect x="143" y="56" width="32" height="32" style="transform:rotate(-21deg)" fill="#cfcfcf"/><rect x="188" y="56" width="32" height="32" style="transform:rotate(27deg)" fill="#dedede"/><rect x="233" y="56" width="32" height="32" style="transform:rotate(-33deg)" fill="#f7f7f7"/></svg></a>
+<a class="tile-link" href="research.html#rotation" aria-label="Explore the two-layer mechanism"><svg aria-hidden="true" viewBox="0 0 275 100"><rect x="8" y="11" width="32" height="32" style="transform:rotate(-3deg)" fill="#909090"/><rect x="53" y="11" width="32" height="32" style="transform:rotate(9deg)" fill="#a2a2a2"/><rect x="98" y="11" width="32" height="32" style="transform:rotate(-15deg)" fill="#b9b9b9"/><rect x="143" y="11" width="32" height="32" style="transform:rotate(21deg)" fill="#cfcfcf"/><rect x="188" y="11" width="32" height="32" style="transform:rotate(-27deg)" fill="#dedede"/><rect x="233" y="11" width="32" height="32" style="transform:rotate(33deg)" fill="#f7f7f7"/><rect x="8" y="56" width="32" height="32" style="transform:rotate(3deg)" fill="#909090"/><rect x="53" y="56" width="32" height="32" style="transform:rotate(-9deg)" fill="#a2a2a2"/><rect x="98" y="56" width="32" height="32" style="transform:rotate(15deg)" fill="#b9b9b9"/><rect x="143" y="56" width="32" height="32" style="transform:rotate(-21deg)" fill="#cfcfcf"/><rect x="188" y="56" width="32" height="32" style="transform:rotate(27deg)" fill="#dedede"/><rect x="233" y="56" width="32" height="32" style="transform:rotate(-33deg)" fill="#f7f7f7"/></svg></a>
 <nav aria-label="Footer"><a href="work.html">Work</a><a href="writing.html">Writing</a><a href="research.html">Research</a><a href="resume.html">Résumé</a><a href="work.html?view=objects">Object library</a><a href="dresden.html">Dresden</a><a href="../archive/index.html">Architecture archive</a><a href="system.html">Design system</a><a href="brand.html">Brand</a></nav><a class="to-top" href="#top">Back to top</a>
 </footer>
 </div>
