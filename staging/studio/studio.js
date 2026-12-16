@@ -182,15 +182,25 @@ if(edges){
     edges.onclick=()=>reveal(wipe.value<50?100:0);
     reveal(66);
   };
-  photo.src=document.querySelector('.pair img').src;
+  const files=[['research/humanscapes/building.jpg','Humanscapes Habitat'],['projects/origami-robot/lead-three-robots.jpg','Folded walking robots'],['projects/uav/kanpur-launch.jpg','Glider launch, Kanpur']];
+  let current=0;
+  const next=document.querySelector('#change-photo');
+  const path=new URL('../',document.querySelector('.pair img').src);
+  const loadImage=()=>{
+    next.textContent=(current+1)+' / 3';
+    canvas.setAttribute('aria-label',files[current][1]);
+    photo.src=new URL('../'+files[current][0],path).href;
+  };
+  next.onclick=()=>{current=(current+1)%files.length;loadImage()};
+  loadImage();
 }
 // Alternate cover for staging comparisons. Keep the original links and controls.
 if(drawing && new URLSearchParams(location.search).get('view')==='plates'){
   const intro=document.querySelector('.intro');
   const planner=intro.querySelector('.planner');
   const photo=intro.querySelector('.print');
-  photo.insertAdjacentHTML('afterbegin','<h3>Edges in a glider photograph</h3>');
-  photo.insertAdjacentHTML('beforeend','<p>Slide across the wing. The filter compares each pixel with its eight neighbours. Abrupt changes in brightness trace the wing against the sky.</p>');
+  photo.insertAdjacentHTML('afterbegin','<h3>Edges in a photograph</h3>');
+  photo.insertAdjacentHTML('beforeend','<p>Slide across the image. The filter compares each pixel with its eight neighbours. Abrupt changes in brightness trace the outlines of objects.</p>');
   const attention=document.querySelector('[data-demo=transformers]');
   document.body.classList.add('plates');
   const deck=document.createElement('div');

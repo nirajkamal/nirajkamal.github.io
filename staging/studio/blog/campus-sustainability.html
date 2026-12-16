@@ -116,7 +116,23 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Campus Sustainability Challenge · Niraj Kamal Karunanidhi">
   <meta property="og:description" content="How a student team at IIT Roorkee sensed whether washrooms, hostel rooms and library tables were in use, and switched the lights to match. Inter IIT Tech Meet 2018.">
-</head>
+<style>
+  .sec .slides.hardware{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .hardware .slide a{display:block;overflow:hidden;aspect-ratio:1.42}
+  .slides.hardware .slide img{height:100%;width:100%;object-fit:cover;transform:scale(1.15)}
+  .hardware .slide:nth-child(-n+2) img {transform:translateY(12%) scale(1.48)}
+  .hardware .slide:nth-child(3) img{transform:translateY(-13%) scale(1.48)}
+  .slides.hardware figcaption{font-size:14px;line-height:1.4}
+  #stage .fig-pills {margin:12px 0}
+  #room{position:relative;aspect-ratio:5/3;width:min(100%,570px);margin:auto}
+  #room canvas{width:100%;height:100%}
+  #room span{position:absolute;transform:translate(-50%,-50%);background:#292b34;color:white;text-align:center;border-radius:50%;font:bold 13px/22px Arial;width:22px}
+  #room .detected{background:#ffda65;color:#211e18;border:2px solid #343034}
+  #stage .cam{align-items:center}
+  .library-view{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:16px;background:#f7f5ef;padding:14px;border-radius:9px;margin-bottom:18px}
+  .library-view p {font-size:16px;margin-top:10px;line-height:1.45}
+  @media(max-width:700px){.sec .slides.hardware{grid-template-columns:1fr 1fr}.library-view{grid-template-columns:1fr;gap:0}}
+  </style></head>
 <body class="reading">
 <div class="page">
   <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -216,7 +232,7 @@
             </tbody>
           </table>
         </div>
-        <div class="slides crop">
+        <div class="slides crop hardware">
           <figure class="slide"><a href="../../assets/explainers/campus-sustainability/video-magnet.jpg"><img src="../../assets/explainers/campus-sustainability/video-magnet.jpg" width="1280" height="720" loading="lazy" alt="Video frame captioned Magnets: a round magnet fixed to a door bolt"></a><figcaption>A magnet on the bolt. <span>CSC_IITR_VID</span></figcaption></figure>
           <figure class="slide"><a href="../../assets/explainers/campus-sustainability/video-reed.jpg"><img src="../../assets/explainers/campus-sustainability/video-reed.jpg" width="1280" height="720" loading="lazy" alt="Video frame captioned Reed switch: thin red wires running into the edge of a door frame"></a><figcaption>The reed switch in the frame. <span>CSC_IITR_VID</span></figcaption></figure>
           <figure class="slide"><a href="../../assets/explainers/campus-sustainability/video-switchboard.jpg"><img src="../../assets/explainers/campus-sustainability/video-switchboard.jpg" width="1280" height="720" loading="lazy" alt="Video frame captioned Switch board: a white panel with a socket and switches mounted on a room wall"></a><figcaption>The unit by the room's switches. <span>CSC_IITR_VID</span></figcaption></figure>
@@ -242,10 +258,15 @@
         </div>
         <p class="prose">My part was the code that finds people in the camera image, and the wifi module that switches the lights. It works in four steps.</p>
         <p class="prose">First, someone marks each table once as a rectangle on a camera image. Second, a detector finds the people in every frame and puts a box around each. Third, the code checks every table against every person: if the two rectangles overlap, the table counts one more person. Fourth, a small board on the wifi network asks a computer for the counts about every two seconds, and sets one output pin for each table.</p>
-        <p class="prose">The picture below is the camera frame, 640 by 516 pixels, with the eight zones from the file in the project. Drag the person, or select it and use the arrow keys.</p>
+        <p class="prose">Choose a position to see which lamps turn on. The 3D desks illustrate the outputs. The camera diagram below uses the eight original zone rectangles. Drag the person box or move it with the arrow keys.</p>
 
         <figure class="stage fig-panel" id="stage">
-          <div class="cam">
+          <div class="fig-pills" role="group" aria-label="Position of the person">
+            <button type="button" aria-pressed="false" data-x="25" data-y="375"><b>1</b>Nobody at a table</button>
+            <button type="button" aria-pressed="true" data-x="415" data-y="165"><b>2</b>At zone 0</button>
+            <button type="button" aria-pressed="false" data-x="88" data-y="165"><b>3</b>Between zones 1 and 2</button>
+            <button type="button" aria-pressed="false" data-x="440" data-y="60"><b>4</b>At zone 7</button>
+          </div><div class="library-view"><div id="room" hidden aria-hidden="true"></div><div><h3 id="result">Lights off</h3><p>Each desk represents a camera zone. A yellow number means the detector saw someone there. Only desks 0–5 have a lamp connected to the board.</p><p>Try zones 1 and 2. One person can switch on two lamps if their box overlaps both zones.</p></div></div><script type="module" src="../library.js"></script><div class="cam">
             <div class="cam-pic">
               <svg id="frame" viewBox="0 0 640 516" role="group" aria-label="The camera frame with eight tagged zones and one movable person box">
                 <rect class="floor" x="0" y="0" width="640" height="516"/>
@@ -264,12 +285,7 @@
               <p class="msg">Sent to the board: <code id="msg">000000</code></p>
             </div>
           </div>
-          <div class="fig-pills" role="group" aria-label="Position of the person">
-            <button type="button" aria-pressed="true" data-x="25" data-y="375"><b>1</b>Nobody at a table</button>
-            <button type="button" aria-pressed="false" data-x="415" data-y="165"><b>2</b>At zone 0</button>
-            <button type="button" aria-pressed="false" data-x="88" data-y="165"><b>3</b>Between zones 1 and 2</button>
-            <button type="button" aria-pressed="false" data-x="440" data-y="60"><b>4</b>At zone 7</button>
-          </div>
+
           <div class="step-note" aria-live="polite">
             <h3 id="note-h">All lights off</h3>
             <p id="note-p">The person box touches no zone. Every count is 0, and the board sets all six pins low.</p>
@@ -399,7 +415,7 @@ if (xdi &lt;= (abs(result[v]['bottomright']['x'] - result[v]['topleft']['x'])
   var person = document.getElementById('person');
   var rows = document.getElementById('rows');
   var pills = Array.prototype.slice.call(document.querySelectorAll('#stage .fig-pills button'));
-  var px = 25, py = 375;
+  var px = 415, py = 165;
 
   function el(name, attrs, text) {
     var e = document.createElementNS(NS, name);
@@ -454,7 +470,7 @@ if (xdi &lt;= (abs(result[v]['bottomright']['x'] - result[v]['topleft']['x'])
       }
       if (on) hit.push(z[0]);
     });
-    document.getElementById('msg').textContent = msg;
+    document.getElementById('msg').textContent = msg; document.getElementById('result').textContent=high.length ? 'Lights on at '+list(hit.filter(function(i){return i<6})) : (hit.length?'Person detected, no lamp connected':'All lights off');
     var h, p;
     if (!hit.length) {
       h = 'All lights off';

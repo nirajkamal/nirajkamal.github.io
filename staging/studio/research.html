@@ -114,7 +114,13 @@
  #threads li i {text-align:left}
  #threads li b {font-size:16px}
  #threads li span {font-size:14px}
-}</style></head>
+}
+#talks .card{position:relative}
+#talks .card-body{position:static}
+#talks .card a:first-of-type::after{position:absolute;content:'';inset:0}
+#talks .card a+a{position:relative;z-index:2}
+#talks .card:has(a):hover,#talks .card:focus-within{box-shadow:0 6px 18px #18152021}
+</style></head>
 <body>
 <div class="page">
   <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>

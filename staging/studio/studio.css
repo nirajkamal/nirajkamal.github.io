@@ -368,3 +368,16 @@ footer.studio nav,.signature {display:flex;gap:18px;align-items:center;flex-wrap
 .planner .rail {border:0;border-top:1px solid #dedbd4;margin-top:11px;padding:0;font-size:13px}
 .planner .rail a {font-size:13px}
 @media(max-width:480px){.keyline{gap:5px 9px;font-size:11px}.playback{gap:7px}.playback .explode{font-size:12px}.playback .play{min-width:58px;font-size:12px;padding-inline:8px}}
+
+.pass .gtmark{display:block;width:78%;height:auto;mix-blend-mode:multiply}
+.studio #change-photo{position:absolute;z-index:2;top:4px;right:4px;background:#20202cdd;color:white;border-radius:5px;min-height:32px;padding:4px 10px;font:12px monospace}
+.software a+a img{object-fit:cover;object-position:0 0;transform:rotate(3deg)}
+footer.studio nav[aria-label=Contact] {gap:12px}
+
+.drawing{background:#071124}
+.keyline span:first-child:before{border-color:#2770db}
+.keyline span:nth-child(2):before{border-color:#009f8b}
+.planner header small {font-size:0}
+.planner header small:after{content:"3D / SIMULATION";font-size:11px}
+
+.drawing:after{content:"";position:absolute;inset:0;background:linear-gradient(#06112685,transparent 17%),radial-gradient(ellipse at 50% 60%,transparent 50%,#02091b45 100%);pointer-events:none}
