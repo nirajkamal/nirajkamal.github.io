@@ -3,13 +3,13 @@ const cards = [...deck.children];
 const toggle = document.querySelector('.flat-list');
 let current=0, list=false, timer;
 function layout(){
+  cards.forEach((card,i)=>card.classList.toggle('front',i===current));
   let offset=0;
   cards.forEach((card,i)=>{
     const peek=card.querySelector('h3').offsetHeight+card.querySelector('.ribbon').offsetHeight;
     card.style.setProperty('--y',offset+'px');
     card.style.setProperty('--edge',peek+'px');
     offset+=i===current?card.offsetHeight-7:peek;
-    card.classList.toggle('front',i===current);
     card.querySelector('button').setAttribute('aria-expanded',list||i===current);
     card.querySelector('.manifest').inert=!list&&i!==current;
   });
@@ -23,7 +23,7 @@ cards.forEach((card,i)=>{
   let seed=i+31;
   const codes=card.querySelectorAll('canvas');
   const ctx=codes[0].getContext('2d');
-  ctx.fillStyle='#22222c';
+  ctx.fillStyle='#202221';
   for(let y=0;y<76;y+=4)for(let x=10;x<410;x+=4){
     seed=(seed*16807)%2147483647;
     if(seed%2)ctx.fillRect(x,y,4,4);

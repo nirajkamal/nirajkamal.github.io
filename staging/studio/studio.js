@@ -85,7 +85,7 @@ function prepareImage(lab) {
 function render(topic,index,weights) {
   let art='';
   let caption='';
-  const blue=topic==='gpu-matmul'?'#b4b3ff':topic==='shape-grammars'?'#693b37':'#613d76', ink=topic==='gpu-matmul'?'#fff2cc':'#20342f', muted='#424149', orange='#ee8651';
+  const blue=topic==='gpu-matmul'?'#8cc6d5':topic==='shape-grammars'?'#693b37':topic==='pytorch-course'?'#325869':'#613d76', ink=topic==='gpu-matmul'?'#fff2cc':'#20342f', muted='#454847', orange='#ee8651';
   function rect(x,y,w,h,fill) {
     art+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+fill+'"/>';
   }
