@@ -381,3 +381,37 @@ footer.studio nav[aria-label=Contact] {gap:12px}
 .planner header small:after{content:"3D / SIMULATION";font-size:11px}
 
 .drawing:after{content:"";position:absolute;inset:0;background:linear-gradient(#18151e85,transparent 17%),radial-gradient(ellipse at 50% 60%,transparent 50%,#19152245 100%);pointer-events:none}
+
+.keyline span:nth-child(4):before{border:2px solid #c37756;border-radius:50%;width:9px;height:9px}
+.keyline span:last-child:before{border:0;width:20px;height:10px;background:#8c62b6;border-radius:0;clip-path:polygon(0 38%,60% 38%,60% 0,100% 50%,60% 100%,60% 62%,0 62%)}
+@media(max-width:520px){.keyline{font-size:12px;gap:7px 12px}}
+
+.planner:not(.live) .view-width{display:none}
+.planner .view-width{min-height:44px;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:0 4px;background:none;border:none;color:inherit;cursor:pointer}
+.planner .rail{column-gap:5px}
+.keyline span:nth-child(3):before{border:0;background:#ed675a;height:3px}
+@media(max-width:370px){.planner .rail .hint{display:none}}
+
+.intro:has(.movable){position:relative;isolation:isolate}
+.movable{position:relative}
+.ticket-wrap{width:36%;transform:rotate(7deg) translateY(10%)}
+.ticket-wrap .pass{width:100%;transform:none}
+.movable,.movable .pass,.movable header,.movable figcaption,.movable .keyline,.movable .rail,.movable[data-study="1"] .loupe,.movable[data-study="2"] .loupe {cursor:grab;user-select:none;-webkit-user-select:none}
+.movable:not(.planner),.movable .pass,.movable header,.movable figcaption,.movable .keyline,.movable .rail {touch-action:none;-webkit-touch-callout:none}
+.movable.held,.movable.held *{cursor:grabbing!important}
+.movable.held{filter:drop-shadow(0 15px 13px #32261933)}
+.movable:focus-visible{outline:2px solid #6d5185;outline-offset:5px}
+.intro .tidy{position:absolute;right:5px;top:0;font-size:13px;color:#292430;background:#fffefa;box-shadow:0 2px 6px #29243025;border:0;padding:9px 13px;z-index:99999;cursor:pointer}
+.proofs .print .rail{justify-content:space-between}
+@media(max-width:780px){
+ .ticket-wrap{width:39%;transform:rotate(5deg)}
+ .proofs .print .rail{gap:0 4px}
+ .intro .proofs{margin-top:22px}
+ .intro .planner{margin-top:12px}
+}
+
+.proofs>.print:first-child:before{transition:transform .28s,background .28s}
+.proofs>.print[data-study="1"]:before{transform:rotate(-4deg);background:#e3d9fa}
+.proofs>.print[data-study="2"]:before{transform:rotate(6deg);background:#fae3ca}
+.proofs>.print.movable:is(:hover,:focus-within){transform:rotate(-4deg)}
+.ticket-wrap .pass{display:grid;width:100%}

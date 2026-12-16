@@ -182,17 +182,72 @@ if(edges){
     edges.onclick=()=>reveal(wipe.value<50?100:0);
     reveal(66);
   };
-  const files=[['research/humanscapes/building.jpg','Humanscapes Habitat'],['projects/origami-robot/lead-three-robots.jpg','Folded walking robots'],['projects/uav/kanpur-launch.jpg','Glider launch, Kanpur']];
-  let current=0;
   const next=document.querySelector('#change-photo');
-  const path=new URL('../',document.querySelector('.pair img').src);
-  const loadImage=()=>{
-    next.textContent=(current+1)+' / 3';
-    canvas.setAttribute('aria-label',files[current][1]);
-    photo.src=new URL('../'+files[current][0],path).href;
+  const card=canvas.closest('.print'),link=card.querySelector('.rail a');
+  const slider=card.querySelector('#wipe'),original=link.href;
+  const tool=document.createElement('button');
+  tool.type='button';edges.after(tool);
+  const art=document.createElement('canvas');
+  art.width=w;art.height=h;canvas.after(art);
+  const pen=art.getContext('2d');
+  const words=['fold','the','map','in','half'];
+  const weights=JSON.parse(document.querySelector('[data-demo=transformers]').dataset.weights);
+  let current=0,levels=7,token=2;
+  function square(){
+    pen.fillStyle='#fae3ca';pen.fillRect(0,0,w,h);
+    pen.save();pen.translate(w/2,h/2);
+    for(let i=0;i<=levels;i++){
+      pen.fillStyle=i===levels?'#ed623b':i%2?'#f7e6d2':'#aa4629';
+      pen.fillRect(-129,-129,258,258);
+      pen.rotate(Math.atan(1/3));pen.scale(Math.sqrt(10)/4,Math.sqrt(10)/4);
+    }
+    pen.restore();
+    pen.fillStyle='#80311d';pen.font='26px monospace';pen.fillText('×'+levels,18,260);
+    art.setAttribute('aria-label',levels+' successive inscribed squares');
+    tool.textContent=levels===10?'Reset':'Inscribe';
+  }
+  function arcs(){
+    pen.fillStyle='#e3d9fa';pen.fillRect(0,0,w,h);
+    const x=i=>60+110*i;
+    pen.textAlign='center';
+    const row=weights[token];
+    row.forEach((v,i)=>{
+      if(i>token||!v)return;
+      pen.beginPath();pen.moveTo(x(token),192);
+      pen.bezierCurveTo(x(token)+40,78,x(i)-40,78,x(i),192);
+      pen.lineWidth=3+19*v;pen.strokeStyle='#694395';pen.stroke();
+    });
+    words.forEach((word,i)=>{
+      pen.fillStyle=i===token?'#402552':i>token?'#827590':'#4e3a61';
+      pen.font='bold 38px Arial';pen.fillText(word,x(i),228);
+      if(i<=token){pen.font='28px monospace';pen.fillText(Math.round(row[i]*100)+'%',x(i),269)}
+    });
+    pen.textAlign='start';
+    art.setAttribute('aria-label',words[token]+' attends to '+row.map((v,i)=>words[i]+' '+Math.round(v*100)+'%').join(', '));
+    tool.textContent='Next word';
+  }
+  function change(){
+    card.dataset.study=current;next.textContent=(current+1)+' / 3';
+    next.setAttribute('aria-label','Next study, '+['Shape grammar','Attention','Edge detection'][current]);
+    for(const el of [slider,canvas,edges])el.style.display=current?'none':'';
+    for(const el of [art,tool])el.style.display=current?'':'none';
+    link.textContent=['Edge detection','Shape grammar','Attention'][current];
+    link.href=[original,new URL('shape-grammars.html',original),new URL('transformers.html',original)][current];
+    if(current===1)square();
+    if(current===2)arcs();
+  }
+  next.onclick=()=>{current=(current+1)%3;change()};
+  tool.onclick=()=>{
+    if(current===1){levels=levels===10?0:levels+1;square()}
+    if(current===2){token=(token+1)%5;arcs()}
   };
-  next.onclick=()=>{current=(current+1)%files.length;loadImage()};
-  loadImage();
+  art.onclick=e=>{
+    if(current===1)return tool.click();
+    token=Math.max(0,Math.min(4,Math.floor(e.offsetX/art.clientWidth*5)));arcs();
+  };
+  art.style.cursor='pointer';
+  change();
+  photo.src=new URL('../research/humanscapes/building.jpg',new URL('../',document.querySelector('.pair img').src)).href;
 }
 // Alternate cover for staging comparisons. Keep the original links and controls.
 if(drawing && new URLSearchParams(location.search).get('view')==='plates'){
@@ -229,4 +284,73 @@ if(drawing && new URLSearchParams(location.search).get('view')==='plates'){
   activate(0);
   document.querySelector('.proofs').hidden=true;
   document.querySelector('.section h2').textContent='Experiments';
+}
+
+if(drawing&&!document.body.classList.contains('plates')){
+ const board=document.querySelector('.intro');
+ const ticket=board.querySelector('.pass');
+ const wrap=document.createElement('div');
+ wrap.className='ticket-wrap';
+ ticket.replaceWith(wrap);wrap.append(ticket);
+ const cards=[board.querySelector('.planner'),board.querySelector('.proofs .print'),wrap];
+ const reset=document.createElement('button');
+ reset.type='button';reset.className='tidy';reset.textContent='Reset cards';reset.hidden=true;
+ board.append(reset);
+ let top=5;
+ function restore(){
+   for(const card of cards){card.style.translate='';card.style.zIndex=''}
+   reset.hidden=true;
+ }
+ reset.onclick=restore;
+ cards.forEach((card,i)=>{
+  card.classList.add('movable');
+  card.tabIndex=0;
+  card.setAttribute('aria-label',['Motion planning','Visual study','Georgia Tech'][i]+' card. Drag to move, or use arrow keys. Escape resets.');
+  card.addEventListener('pointerdown',()=>card.style.zIndex=++top);
+  card.addEventListener('focusin',()=>card.style.zIndex=++top);
+  function start(){
+   const r=card.getBoundingClientRect(),b=board.getBoundingClientRect();
+   const [x,y]=card.style.translate.split(' ').map(parseFloat);
+   return (dx,dy)=>{
+     const mx=Math.max(b.left-r.left,Math.min(dx,b.right-r.right));
+     const my=Math.max(b.top+12-r.top,Math.min(dy,b.bottom-8-r.bottom));
+     card.style.translate=((x||0)+mx)+'px '+((y||0)+my)+'px';
+     reset.hidden=false;
+   };
+  }
+  let press,dragged=false;
+  card.addEventListener('dragstart',e=>e.preventDefault());
+  card.addEventListener('pointerdown',e=>{
+    dragged=false;
+    if(!e.isPrimary||e.button!==0||e.target.closest('.drawing,input,button'))return;
+    if(e.target.closest('.loupe')&&card.dataset.study==='0')return;
+    e.target.setPointerCapture(e.pointerId);
+    press={x:e.clientX,y:e.clientY,id:e.pointerId,apply:start()};
+  });
+  card.addEventListener('pointermove',e=>{
+    if(!press||press.id!==e.pointerId)return;
+    const dx=e.clientX-press.x,dy=e.clientY-press.y;
+    if(!dragged&&Math.hypot(dx,dy)<6)return;
+    if(!dragged){
+
+     card.classList.add('held');dragged=true;
+    }
+    press.apply(dx,dy);
+  });
+  function release(){press=null;card.classList.remove('held')}
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])card.addEventListener(type,e=>{if(e.type!=='lostpointercapture'||e.target===card)release()});
+
+  card.addEventListener('click',e=>{
+    if(dragged&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
+    dragged=false;
+  },true);
+  card.onkeydown=e=>{
+    if(e.target!==card)return;
+    if(e.key==='Escape')restore();
+    const d={ArrowLeft:[-26,0],ArrowRight:[26,0],ArrowUp:[0,-26],ArrowDown:[0,26]}[e.key];
+    if(d){e.preventDefault();start()(...d)}
+  };
+ });
+ let width=board.clientWidth;
+ new ResizeObserver(()=>{if(width!==board.clientWidth){restore();width=board.clientWidth}}).observe(board);
 }
