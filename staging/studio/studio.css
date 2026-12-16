@@ -416,18 +416,29 @@ footer.studio nav[aria-label=Contact] {gap:12px}
 .proofs>.print.movable:is(:hover,:focus-within){transform:rotate(-4deg)}
 .ticket-wrap .pass{display:grid;width:100%}
 
-.proofs .studies{display:grid;width:55%;padding-top:76px;position:relative}
-.proofs .studies>.study{grid-area:1/1;align-self:start;position:relative;width:100%;margin:0;min-width:0;box-shadow:0 1px 3px #28191618,0 6px 15px #2819161c;background:#fffefa;transform:rotate(-3deg);transition:transform .22s,top .22s;top:0;padding:0 9px 2px}
-.proofs .studies>.study:before,.proofs .studies>.study:after{display:none}
-.proofs .studies>.study[data-depth="1"]{top:-38px;transform:rotate(1deg)}
-.proofs .studies>.study[data-depth="2"]{top:-76px;transform:rotate(-2deg)}
-.proofs .studies>.study[data-study="1"]{background:#fbe8d5}
-.proofs .studies>.study[data-study="2"]{background:#ebe4fa}
-.study strong{display:flex;align-items:center;gap:8px;height:38px;font-size:14px;letter-spacing:-.02em}
-.study strong:before{content:"";width:9px;height:9px;border:1.5px solid;border-radius:50%}
-.study[data-study="1"] strong:before{border-radius:0;transform:rotate(19deg);color:#aa4629}
-.study[data-study="2"] strong:before{background:#694395;border-color:#694395}
+
+.proofs .studies{display:grid;width:54%;padding:22px 0 18px;position:relative}
+.proofs .studies>.study{
+ grid-area:1/1;position:relative;width:100%;min-width:0;margin:0;
+ box-shadow:0 1px 3px #291c1221,0 5px 14px #291c1224;
+ background:#fffefa;transform:rotate(-2deg);top:0;left:0;
+ transition:transform .24s,top .24s,left .24s; padding:9px 9px 2px
+}
+.proofs .studies>.study[data-depth="1"]{top:-19px;left:4%;transform:rotate(3.5deg)}
+.proofs .studies>.study[data-depth="2"]{top:17px;left:-3%;transform:rotate(-5deg)}
+.study:not(.loose):is([data-depth="1"],[data-depth="2"])>*{pointer-events:none}
+.study:not(.loose):is([data-depth="1"],[data-depth="2"]) .rail{visibility:hidden}
+.study:not(.loose):is([data-depth="1"],[data-depth="2"]) :is(.loupe,canvas):not(.loupe canvas){
+ position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:cover
+}
+.study .loupe canvas{height:100%;object-fit:cover}
 .study .rail{justify-content:space-between}
 .study canvas{max-width:100%}
-@media(max-width:780px){.proofs .studies{width:56%}.study strong{font-size:13px}}
+@media(max-width:780px){
+ .proofs .studies{width:55%}
+ .proofs .studies>.study{padding:6px 6px 1px}
+ .proofs .studies>.study[data-depth="1"]{top:-22px;left:4%}
+ .proofs .studies>.study[data-depth="2"]{top:21px;left:-2%}
+ .proofs .studies .study .rail :is(a,button){font-size:12px;letter-spacing:-.025em}
+}
 @media(prefers-reduced-motion:reduce){.proofs .studies>.study{transition:none}}

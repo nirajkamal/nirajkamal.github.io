@@ -193,12 +193,12 @@ if(edges){
       item.querySelector('a').href=new URL(file,link.href);
       pile.append(item);
     }
-    const name=document.createElement('strong');name.textContent=title;
-    item.prepend(name);
+    item.querySelector('a').textContent=title;
+    item.querySelector('a').setAttribute('aria-label','Read '+title);
     return [item.querySelector('canvas'),item.querySelector('button')];
   }
   study(card,0,'Edge detection');
-  link.textContent='Read';
+
   const [tile,inscribe]=study(document.createElement('div'),1,'Shape grammar','shape-grammars.html');
   const [tokens,advance]=study(document.createElement('div'),2,'Attention','transformers.html');
   const words=['fold','the','map','in','half'];
@@ -305,22 +305,28 @@ if(drawing&&!document.body.classList.contains('plates')){
  board.append(reset);
  let top=5;arrange();
  function restore(){
-   for(const card of cards){card.style.translate='';card.style.zIndex=''}
+   for(const card of cards){card.style.translate='';card.style.zIndex='';card.classList.remove('loose')}
    order=studies.slice();arrange();reset.hidden=true;
  }
  reset.onclick=restore;
  cards.forEach((card,i)=>{
   card.classList.add('movable');
   card.tabIndex=0;
-  card.setAttribute('aria-label',(['Motion planning','Georgia Tech'][i]||card.querySelector('strong').textContent)+' card. Drag to move, or use arrow keys. Escape resets.');
+  card.setAttribute('aria-label',(['Motion planning','Georgia Tech'][i]||card.querySelector('a').textContent)+' card. Drag to move, or use arrow keys. Escape resets.');
   card.addEventListener('pointerdown',()=>card.style.zIndex=++top);
-  card.addEventListener('focusin',()=>card.style.zIndex=++top);
+  card.addEventListener('focusin',e=>{
+    card.style.zIndex=++top;
+    if(card.matches(':focus-visible')&&studies.includes(card)&&!card.style.translate){
+      order=[card,...order.filter(item=>item!==card)];arrange();
+    }
+  });
   function start(){
    const r=card.getBoundingClientRect(),b=board.getBoundingClientRect();
    const [x,y]=card.style.translate.split(' ').map(parseFloat);
    return (dx,dy)=>{
      const mx=Math.max(b.left-r.left,Math.min(dx,b.right-r.right));
      const my=Math.max(b.top+12-r.top,Math.min(dy,b.bottom-8-r.bottom));
+     card.classList.add('loose');
      card.style.translate=((x||0)+mx)+'px '+((y||0)+my)+'px';
      reset.hidden=false;
    };
@@ -340,11 +346,17 @@ if(drawing&&!document.body.classList.contains('plates')){
     if(!dragged&&Math.hypot(dx,dy)<6)return;
     if(!dragged){
 
-     card.classList.add('held');dragged=true;
+     card.classList.add('held','loose');dragged=true;
     }
     press.apply(dx,dy);
   });
-  function release(){press=null;card.classList.remove('held')}
+  function release(){
+    if(press&&dragged&&studies.includes(card)){
+      order=[...order.filter(item=>item!==card),card];
+      arrange();card.style.zIndex=++top;
+    }
+    press=null;card.classList.remove('held');
+  }
   for(const type of ['pointerup','pointercancel','lostpointercapture'])card.addEventListener(type,e=>{if(e.type!=='lostpointercapture'||e.target===card)release()});
 
   card.addEventListener('click',e=>{
@@ -361,7 +373,13 @@ if(drawing&&!document.body.classList.contains('plates')){
     if(e.key==='Escape')restore();
     if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}
     const d={ArrowLeft:[-26,0],ArrowRight:[26,0],ArrowUp:[0,-26],ArrowDown:[0,26]}[e.key];
-    if(d){e.preventDefault();start()(...d)}
+    if(d){
+      e.preventDefault();start()(...d);
+      if(studies.includes(card)){
+        order=[...order.filter(item=>item!==card),card];
+        arrange();card.style.zIndex=++top;
+      }
+    }
   };
  });
  let width=board.clientWidth;
