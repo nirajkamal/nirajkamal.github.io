@@ -102,7 +102,19 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Research · Niraj Kamal Karunanidhi">
   <meta property="og:description" content="Papers, projects and talks by Niraj Kamal Karunanidhi, including a preprint on kirigami derived from auxetic mechanisms.">
-</head>
+<style>#threads li>:is(a,div) {display:grid;grid-template-columns:132px minmax(0,1fr) 1.35fr .64fr;align-items:center;gap:20px}
+#threads .plate {width:100%;height:86px;object-fit:cover;border-radius:5px;background:#f4efe7}
+#threads li:last-child .plate {object-fit:contain;background:white}
+#threads li span {grid-column:auto;overflow-wrap:anywhere}
+#talks .plate {display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#f4f2ef}
+#talks .card {overflow:hidden;display:flex;flex-direction:column}
+@media(max-width:900px){
+ #threads li>:is(a,div){grid-template-columns:26% minmax(0,1fr);gap:6px 14px}
+ #threads .plate{grid-row:1/4;height:auto;aspect-ratio:1.12;align-self:start}
+ #threads li i {text-align:left}
+ #threads li b {font-size:16px}
+ #threads li span {font-size:14px}
+}</style></head>
 <body>
 <div class="page">
   <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -181,11 +193,11 @@
       <div class="wrap">
         <h2 id="threads-h">Other projects</h2>
         <ul class="threads merged-rows">
-          <li><a href="blog/campus-sustainability.html"><b>Campus Sustainability Challenge</b><span>Low-cost occupancy sensing for washrooms, hostel rooms and the library.</span><i>Inter IIT Tech Meet, 2018</i></a></li>
-          <li><a href="projects/origami-robot.html"><b>Origami robot</b><span>Folded mechanisms that walk and change shape.</span><i>From 2016</i></a></li>
-          <li><a href="blog/shape-grammars.html"><b>Shape grammars and the Shape Machine</b><span>Rules that rewrite drawings, and the machine that applies them.</span><i>Georgia Tech</i></a></li>
-          <li><a href="dresden.html"><b>Research exchange at TU Dresden</b><span>Where the work on programmable materials started.</span><i>DAAD, 2020</i></a></li>
-          <li><div><b>Kirigami and auxetic simulators</b><span>Public forks: <a href="https://github.com/nirajkamal/OrigamiSimulator">OrigamiSimulator</a> and <a href="https://github.com/nirajkamal/bistable-auxetic-surface-structures">bistable-auxetic-surface-structures</a>.</span><i>Code</i></div>
+          <li><a href="blog/campus-sustainability.html"><img class="plate" src="../assets/projects/campus-sustainability/lab-test-bench.jpg" alt="Occupancy sensor test bench"><b>Campus Sustainability Challenge</b><span>Low-cost occupancy sensing for washrooms, hostel rooms and the library.</span><i>Inter IIT Tech Meet, 2018</i></a></li>
+          <li><a href="projects/origami-robot.html"><img class="plate" src="../assets/projects/origami-robot/lead-three-robots.jpg" alt="Three folded walking robots"><b>Origami robot</b><span>Folded mechanisms that walk and change shape.</span><i>From 2016</i></a></li>
+          <li><a href="blog/shape-grammars.html"><svg aria-label="A rule that puts a turned square inside a square, and the nest of squares made by applying it six times." class="plate" role="img" viewBox="0 0 480 300"><text fill="#222222" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" text-anchor="start" x="36" y="72">rule</text><polygon fill="#d9d9d5" points="36.0,98.0 92.0,98.0 92.0,154.0 36.0,154.0"></polygon><path d="M100 126 H126 M120 121 L126 126 L120 131" fill="none" stroke="#666666" stroke-width="0.9"></path><polygon fill="#d9d9d5" points="134.0,98.0 190.0,98.0 190.0,154.0 134.0,154.0"></polygon><polygon fill="#a8b4f0" points="148.2,98.9 189.1,112.2 175.8,153.1 134.9,139.8"></polygon><text fill="#6b6b6b" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" text-anchor="start" x="36" y="196">match a square,</text><text fill="#6b6b6b" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" text-anchor="start" x="36" y="214">add one inside it</text><text fill="#222222" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" text-anchor="start" x="262" y="44">applied six times</text><polygon fill="#d9d9d5" points="252.0,62.0 460.0,62.0 460.0,270.0 252.0,270.0"></polygon><polygon fill="#f3f3f0" points="303.0,62.0 460.0,113.0 409.0,270.0 252.0,219.0"></polygon><polygon fill="#d9d9d5" points="341.5,74.5 447.5,151.5 370.5,257.5 264.5,180.5"></polygon><polygon fill="#f3f3f0" points="367.5,93.4 428.6,177.5 344.5,238.6 283.4,154.5"></polygon><polygon fill="#d9d9d5" points="382.5,114.0 408.0,192.5 329.5,218.0 304.0,139.5"></polygon><polygon fill="#a8b4f0" points="388.7,133.3 388.7,198.7 323.3,198.7 323.3,133.3"></polygon><polygon fill="#2f6fd0" points="388.7,149.3 372.7,198.7 323.3,182.7 339.3,133.3"></polygon></svg><b>Shape grammars and the Shape Machine</b><span>Rules that rewrite drawings, and the machine that applies them.</span><i>Georgia Tech</i></a></li>
+          <li><a href="dresden.html"><img class="plate" src="../assets/dresden/adam-prototypes-home-office.jpg" alt="Paper prototypes from Dresden"><b>Research exchange at TU Dresden</b><span>Where the work on programmable materials started.</span><i>DAAD, 2020</i></a></li>
+          <li><div><img class="plate" src="../assets/research/kirigami-fig06-program.png" alt="Programmed kirigami pattern"><b>Kirigami and auxetic simulators</b><span>Public forks: <a href="https://github.com/nirajkamal/OrigamiSimulator">OrigamiSimulator</a> and <a href="https://github.com/nirajkamal/bistable-auxetic-surface-structures">bistable-auxetic-surface-structures</a>.</span><i>Code</i></div>
 </li>
         </ul>
       </div>
@@ -195,7 +207,7 @@
       <div class="wrap">
         <h2 id="talks-h">Talks</h2>
         <div class="notes three">
-          <div class="card" id="talk-cognizance">
+          <div class="card" id="talk-cognizance"><img class="plate" src="../assets/talks/driving/slides/s01.jpg" alt="Driving the Autonomous Future title slide">
             <div class="card-body">
               <p class="card-meta">Keynote, Cognizance, IIT Roorkee, March 2024</p>
               <h3>Driving the autonomous future</h3>
@@ -204,14 +216,14 @@
 
             </div>
           </div>
-          <div class="card" id="talk-data-science">
+          <div class="card" id="talk-data-science"><img class="plate" src="junction.webp" alt="Illustration of a motion planner at a junction">
             <div class="card-body">
               <p class="card-meta">Tech talk, IIT Roorkee, March 2025</p>
               <h3>Autonomous driving and data science</h3>
               <p>For the Mehta Family School of Data Science.</p>
             </div>
           </div>
-          <div class="card" id="talk-dev-day">
+          <div class="card" id="talk-dev-day"><svg class="plate" viewBox="0 0 480 270" role="img" aria-label="Layers of a neural network"><rect width="480" height="270" fill="#27242c"/><path d="M58 75L176 45" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 75L176 105" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 75L176 165" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 75L176 225" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 135L176 45" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 135L176 105" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 135L176 165" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 135L176 225" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 195L176 45" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 195L176 105" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 195L176 165" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 195L176 225" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 45L296 75" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 45L296 135" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 45L296 195" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 105L296 75" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 105L296 135" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 105L296 195" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 165L296 75" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 165L296 135" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 165L296 195" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 225L296 75" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 225L296 135" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 225L296 195" stroke="#b2a1d4" stroke-width="1.5"/><path d="M296 75L415 135" stroke="#b2a1d4" stroke-width="1.5"/><path d="M296 135L415 135" stroke="#b2a1d4" stroke-width="1.5"/><path d="M296 195L415 135" stroke="#b2a1d4" stroke-width="1.5"/><circle cx="58" cy="75" r="12" fill="#efad84"/><circle cx="58" cy="135" r="12" fill="#efad84"/><circle cx="58" cy="195" r="12" fill="#efad84"/><circle cx="176" cy="45" r="12" fill="#c4b3e8"/><circle cx="176" cy="105" r="12" fill="#c4b3e8"/><circle cx="176" cy="165" r="12" fill="#c4b3e8"/><circle cx="176" cy="225" r="12" fill="#c4b3e8"/><circle cx="296" cy="75" r="12" fill="#c4b3e8"/><circle cx="296" cy="135" r="12" fill="#c4b3e8"/><circle cx="296" cy="195" r="12" fill="#c4b3e8"/><circle cx="415" cy="135" r="12" fill="#fff0ba"/></svg>
             <div class="card-body">
               <p class="card-meta">Lightning talk, Georgia Tech Dev-Day, August 2025</p>
               <h3>PyTorch and foundation models</h3>
