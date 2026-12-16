@@ -182,18 +182,30 @@ if(edges){
     edges.onclick=()=>reveal(wipe.value<50?100:0);
     reveal(66);
   };
-  const next=document.querySelector('#change-photo');
   const card=canvas.closest('.print'),link=card.querySelector('.rail a');
-  const slider=card.querySelector('#wipe'),original=link.href;
-  const tool=document.createElement('button');
-  tool.type='button';edges.after(tool);
-  const art=document.createElement('canvas');
-  art.width=w;art.height=h;canvas.after(art);
-  const pen=art.getContext('2d');
+  const pile=document.createElement('div');
+  pile.className='studies';card.replaceWith(pile);pile.append(card);
+  function study(item,index,title,file){
+    item.className='print study';
+    item.dataset.study=index;
+    if(index){
+      item.innerHTML='<canvas width="560" height="288"></canvas><div class="rail"><a>Read</a><button type="button"></button></div>';
+      item.querySelector('a').href=new URL(file,link.href);
+      pile.append(item);
+    }
+    const name=document.createElement('strong');name.textContent=title;
+    item.prepend(name);
+    return [item.querySelector('canvas'),item.querySelector('button')];
+  }
+  study(card,0,'Edge detection');
+  link.textContent='Read';
+  const [tile,inscribe]=study(document.createElement('div'),1,'Shape grammar','shape-grammars.html');
+  const [tokens,advance]=study(document.createElement('div'),2,'Attention','transformers.html');
   const words=['fold','the','map','in','half'];
   const weights=JSON.parse(document.querySelector('[data-demo=transformers]').dataset.weights);
-  let current=0,levels=7,token=2;
+  let levels=7,token=2;
   function square(){
+    const pen=tile.getContext('2d');
     pen.fillStyle='#fae3ca';pen.fillRect(0,0,w,h);
     pen.save();pen.translate(w/2,h/2);
     for(let i=0;i<=levels;i++){
@@ -203,10 +215,11 @@ if(edges){
     }
     pen.restore();
     pen.fillStyle='#80311d';pen.font='26px monospace';pen.fillText('×'+levels,18,260);
-    art.setAttribute('aria-label',levels+' successive inscribed squares');
-    tool.textContent=levels===10?'Reset':'Inscribe';
+    tile.setAttribute('aria-label',levels+' successive inscribed squares');
+    inscribe.textContent=levels===10?'Reset':'Inscribe';
   }
   function arcs(){
+    const pen=tokens.getContext('2d');
     pen.fillStyle='#e3d9fa';pen.fillRect(0,0,w,h);
     const x=i=>60+110*i;
     pen.textAlign='center';
@@ -223,30 +236,14 @@ if(edges){
       if(i<=token){pen.font='28px monospace';pen.fillText(Math.round(row[i]*100)+'%',x(i),269)}
     });
     pen.textAlign='start';
-    art.setAttribute('aria-label',words[token]+' attends to '+row.map((v,i)=>words[i]+' '+Math.round(v*100)+'%').join(', '));
-    tool.textContent='Next word';
+    tokens.setAttribute('aria-label',words[token]+' attends to '+row.map((v,i)=>words[i]+' '+Math.round(v*100)+'%').join(', '));
+    advance.textContent='Next word';
   }
-  function change(){
-    card.dataset.study=current;next.textContent=(current+1)+' / 3';
-    next.setAttribute('aria-label','Next study, '+['Shape grammar','Attention','Edge detection'][current]);
-    for(const el of [slider,canvas,edges])el.style.display=current?'none':'';
-    for(const el of [art,tool])el.style.display=current?'':'none';
-    link.textContent=['Edge detection','Shape grammar','Attention'][current];
-    link.href=[original,new URL('shape-grammars.html',original),new URL('transformers.html',original)][current];
-    if(current===1)square();
-    if(current===2)arcs();
-  }
-  next.onclick=()=>{current=(current+1)%3;change()};
-  tool.onclick=()=>{
-    if(current===1){levels=levels===10?0:levels+1;square()}
-    if(current===2){token=(token+1)%5;arcs()}
-  };
-  art.onclick=e=>{
-    if(current===1)return tool.click();
-    token=Math.max(0,Math.min(4,Math.floor(e.offsetX/art.clientWidth*5)));arcs();
-  };
-  art.style.cursor='pointer';
-  change();
+  inscribe.onclick=()=>{levels=levels===10?0:levels+1;square()};
+  advance.onclick=()=>{token=(token+1)%5;arcs()};
+  tokens.onclick=e=>{token=Math.max(0,Math.min(4,Math.floor(e.offsetX/tokens.clientWidth*5)));arcs()};
+  tile.onclick=inscribe.onclick;
+  square();arcs();
   photo.src=new URL('../research/humanscapes/building.jpg',new URL('../',document.querySelector('.pair img').src)).href;
 }
 // Alternate cover for staging comparisons. Keep the original links and controls.
@@ -292,20 +289,30 @@ if(drawing&&!document.body.classList.contains('plates')){
  const wrap=document.createElement('div');
  wrap.className='ticket-wrap';
  ticket.replaceWith(wrap);wrap.append(ticket);
- const cards=[board.querySelector('.planner'),board.querySelector('.proofs .print'),wrap];
+ const studies=[...board.querySelectorAll('.study')];
+ const cards=[board.querySelector('.planner'),wrap,...studies];
+ let order=studies.slice();
+ function arrange(){
+   order.slice().reverse().forEach((item,n)=>{
+     const k=order.length-1-n;
+     if(item.style.translate)return;
+     item.dataset.depth=k;
+     item.style.zIndex=++top;
+   });
+ }
  const reset=document.createElement('button');
  reset.type='button';reset.className='tidy';reset.textContent='Reset cards';reset.hidden=true;
  board.append(reset);
- let top=5;
+ let top=5;arrange();
  function restore(){
    for(const card of cards){card.style.translate='';card.style.zIndex=''}
-   reset.hidden=true;
+   order=studies.slice();arrange();reset.hidden=true;
  }
  reset.onclick=restore;
  cards.forEach((card,i)=>{
   card.classList.add('movable');
   card.tabIndex=0;
-  card.setAttribute('aria-label',['Motion planning','Visual study','Georgia Tech'][i]+' card. Drag to move, or use arrow keys. Escape resets.');
+  card.setAttribute('aria-label',(['Motion planning','Georgia Tech'][i]||card.querySelector('strong').textContent)+' card. Drag to move, or use arrow keys. Escape resets.');
   card.addEventListener('pointerdown',()=>card.style.zIndex=++top);
   card.addEventListener('focusin',()=>card.style.zIndex=++top);
   function start(){
@@ -342,11 +349,17 @@ if(drawing&&!document.body.classList.contains('plates')){
 
   card.addEventListener('click',e=>{
     if(dragged&&e.detail){e.preventDefault();e.stopImmediatePropagation()}
+    else if(studies.includes(card)&&order[0]!==card&&!card.style.translate){
+      order=[card,...order.filter(item=>item!==card)];
+      arrange();
+      if(!e.target.closest('a,button,input'))e.stopImmediatePropagation();
+    }
     dragged=false;
   },true);
   card.onkeydown=e=>{
     if(e.target!==card)return;
     if(e.key==='Escape')restore();
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click()}
     const d={ArrowLeft:[-26,0],ArrowRight:[26,0],ArrowUp:[0,-26],ArrowDown:[0,26]}[e.key];
     if(d){e.preventDefault();start()(...d)}
   };
