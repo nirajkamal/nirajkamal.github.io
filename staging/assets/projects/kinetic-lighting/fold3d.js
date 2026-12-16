@@ -139,7 +139,7 @@ function init() {
   function mode(m) {
     modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
     const three = m === '3d';
-    svg.hidden = three; host.hidden = !three; panel.hidden = !three;
+    svg.toggleAttribute('hidden', three); host.hidden = !three; panel.hidden = !three;   // an SVG element has no .hidden property
     if (three) {
       if (!renderer) { try { setup(); } catch (err) { sr.textContent = '3D needs WebGL, which this browser has turned off.'; return; } }
       rebuild(); size();
