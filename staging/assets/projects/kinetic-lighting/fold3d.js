@@ -19,7 +19,7 @@ function init() {
   const sm = $('t3-sm'), smo = $('t3-sm-o'), ld = $('t3-light'), ldo = $('t3-light-o'), sr = $('t3-read');
 
   let renderer = null, scene, camera, mesh, lines, bulb, lamp, folder = null, pat = null, raf = 0, idle = 0, shown = 0;
-  let yaw = 0.6, pitch = 0.9, dist = 3.1, side = 1;
+  let yaw = 0.6, pitch = 0.9, dist = 3.1, side = 1, turned = false;   // until dragged, the camera looks into the lit side
   let goal = Number(pc.value) / 100;
 
   function setup() {
@@ -51,7 +51,7 @@ function init() {
         if (pinch) dist = Math.min(8, Math.max(1.4, dist * pinch / d));
         pinch = d; wake(); return;
       }
-      yaw -= (e.clientX - last[0]) * 0.008; pitch = Math.min(1.5, Math.max(-1.5, pitch + (e.clientY - last[1]) * 0.008));
+      turned = true; yaw -= (e.clientX - last[0]) * 0.008; pitch = Math.min(1.5, Math.max(-1.5, pitch + (e.clientY - last[1]) * 0.008));
       last = [e.clientX, e.clientY]; wake();
     });
     const up = e => { pts.delete(e.pointerId); pinch = 0; if (pts.size === 1) last = [...pts.values()][0]; };
@@ -127,6 +127,7 @@ function init() {
     folder.step(steps);
     const cup = sync();
     let ke = 0; for (const v of folder.v) ke += v * v;
+    if (!turned) pitch = side * Math.abs(pitch);
     camera.position.set(dist * Math.cos(pitch) * Math.sin(yaw), dist * Math.sin(pitch), dist * Math.cos(pitch) * Math.cos(yaw));
     camera.lookAt(0, side * cup * 0.4, 0);
     renderer.render(scene, camera);
