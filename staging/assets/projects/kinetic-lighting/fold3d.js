@@ -42,6 +42,16 @@ function init() {
     scene.add(bulb);
     const mat = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, flatShading: true, metalness: 0, transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
     mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat); mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh);
+    // paper is translucent: light reaching one side also shows on the other (H147). The far side gets a share
+    // of the diffuse light; a second layer of paper in between still blocks it through the shadow map.
+    const glow = { value: 0.7 };
+    mat.onBeforeCompile = sh => {
+      sh.uniforms.uGlow = glow;
+      const chunk = THREE.ShaderChunk.lights_physical_pars_fragment.replace(
+        'reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );',
+        'reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseColor );\n\treflectedLight.directDiffuse += uGlow * saturate( - dot( geometryNormal, directLight.direction ) ) * directLight.color * BRDF_Lambert( material.diffuseColor );');
+      sh.fragmentShader = 'uniform float uGlow;\n' + sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', chunk);
+    };
     lines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.85 }));
     scene.add(lines);
     material();
