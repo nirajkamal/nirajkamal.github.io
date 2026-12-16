@@ -46,6 +46,42 @@ if (views.length) {
   showWork();
 }
 
+// Compute both filters on the same small crop, once, so switching is instantaneous.
+function prepareImage(lab) {
+  const image=new Image(),panel=lab.querySelector('.display');
+  const buffer=document.createElement('canvas'),ctx=buffer.getContext('2d');
+  const w=buffer.width=480,h=buffer.height=228;
+  const frames=[];
+  panel.replaceChildren(buffer);
+  buffer.setAttribute('role','img');
+  let current=0;
+  function show(index){
+    current=index;
+    if(frames[index])ctx.putImageData(frames[index],0,0);
+    buffer.setAttribute('aria-label',['Humanscapes Habitat in grayscale','Blurred building','Edges of the building'][index]);
+  }
+  image.onload=()=>{
+    const k=Math.max(w/image.width,h/image.height);
+    ctx.drawImage(image,(w-image.width*k)/2,(h-image.height*k)/2,image.width*k,image.height*k);
+    const data=ctx.getImageData(0,0,w,h).data;
+    const intensity=Float32Array.from({length:w*h},(_,i)=>.299*data[i*4]+.587*data[i*4+1]+.114*data[i*4+2]);
+    for(let i=0;i<3;i++)frames.push(ctx.createImageData(w,h));
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+      const at=y*w+x,v=intensity[at];
+      let sum=0;
+      for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){
+        sum+=intensity[Math.max(0,Math.min(h-1,y+j))*w+Math.max(0,Math.min(w-1,x+i))];
+      }
+      [v,sum/9,Math.abs(v*9-sum)].forEach((value,n)=>{
+        const d=frames[n].data;
+        d[4*at]=d[4*at+1]=d[4*at+2]=value;d[4*at+3]=255;
+      });
+    }
+    show(current);
+  };
+  image.src=document.querySelector('img[src$="/humanscapes/building.jpg"]').src;
+  return show;
+}
 function render(topic,index,weights) {
   let art='';
   let caption='';
@@ -82,30 +118,32 @@ function render(topic,index,weights) {
     caption='For the 8 × 8 product, '+(1024/size)+' input loads across all blocks before caching. Each block computes '+size+' × '+size+' outputs.';
   } else if (topic==='shape-grammars') {
     const t=index/100;
-    let points=[[150,8],[350,8],[350,208],[150,208]];
-    for (let i=0;i<10;i++) {
-      art+='<polygon points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+(i===1?orange:blue)+'" stroke-width="2"/>';
-      points=points.map(([x,y],j)=>[x+t*(points[(j+1)%4][0]-x),y+t*(points[(j+1)%4][1]-y)]);
+    for(const [col,steps] of [1,4,9].entries()){
+      let points=[[0,0],[138,0],[138,138],[0,138]];
+      art+='<g transform="translate('+(14+col*167)+' 18)">';
+      for(let i=0;i<=steps;i++){
+        art+='<polygon points="'+points.map(p=>p.join(',')).join(' ')+'" fill="'+(i===steps?'#ee8558':i%2?'#f5d0ac':'#fcede0')+'" stroke="#793528" stroke-width="1.6"/>';
+        points=points.map(([x,y],j)=>[x+t*(points[(j+1)%4][0]-x),y+t*(points[(j+1)%4][1]-y)]);
+      }
+      label(69,193,steps+(steps===1?' step':' steps'),'#793528');
+      art+='</g>';
     }
-    caption='Mark '+index+'% along each side, join the marks and repeat nine times.';
+    caption='Mark '+index+'% along every side. Join the marks and repeat on the new square.';
   } else if (topic==='cv-basics') {
-    const pixel=(x,y)=>Math.hypot(x-13,y-4)<2.5 ? 240 : y>9+2*Math.sin(x*.37) ? 47 : 154;
-    for (let x=0;x<36;x++) for(let y=0;y<15;y++) {
-      let sum=0;
-      for(let i=-1;i<=1;i++) for(let j=-1;j<=1;j++) sum+=pixel(x+i,y+j);
-      const v=[pixel(x,y),sum/9,Math.abs(9*pixel(x,y)-sum)][index];
-      rect(17+x*13,12+y*13,12,12,'rgb('+[v,v,v].join(',')+')');
-    }
-    caption=['Original grayscale image.','Each output is the mean of nine intensities.','Absolute eight-neighbour Laplacian. Bright pixels mark abrupt changes.'][index];
+    caption=['Humanscapes Habitat, Auroville. Grayscale input.','A 3 × 3 mean softens each edge.','The eight-neighbor Laplacian picks out abrupt changes in brightness.'][index];
   } else {
     const layers=[[110],[40,110,180],[40,110,180],[110]];
     for(let i=0;i<3;i++) for(const a of layers[i]) for(const b of layers[i+1]) {
       const start=55+i*130;
       art+='<path d="M'+start+' '+a+' L'+(start+130)+' '+b+'" stroke="#94a8c5" fill="none"/>';
+      const from=index?[start+130,b]:[start,a],to=index?[start,a]:[start+130,b];
+      const delay=(index?2-i:i)*.28;
+      art+='<path class="pulse" d="M'+from.join(' ')+' L'+to.join(' ')+'" fill="none" stroke-width="1.6" stroke="'+(index?orange:blue)+'" stroke-dasharray="240" style="animation-delay:'+delay+'s"/>';
       const x=start+65, y=(a+b)/2, direction=index?-1:1;
       art+='<path transform="translate('+x+' '+y+') rotate('+Math.atan2(b-a,130)*180/Math.PI+')" d="M'+(-6*direction)+' -4 L'+(6*direction)+' 0 L'+(-6*direction)+' 4Z" fill="'+(index?orange:blue)+'"/>';
     }
     layers.forEach((ys,i)=>ys.forEach(y=>art+='<circle cx="'+(55+130*i)+'" cy="'+y+'" r="13" fill="'+(index?orange:blue)+'"/>'));
+    ['Input','Hidden','Hidden','Output'].forEach((word,i)=>label(55+130*i,216,word));
     caption=index?'Gradients travel back from the loss toward earlier layers.':'Inputs travel through the hidden layers to produce a prediction.';
   }
   return {art,caption};
@@ -120,9 +158,22 @@ for (const lab of document.querySelectorAll('.lab')) {
   const topic=lab.dataset.demo;
   const weights=JSON.parse(lab.dataset.weights || 'null');
   const controls=lab.querySelector('.controls');
+  const photo=topic==='cv-basics'?prepareImage(lab):null;
+  let cost;
+  if(topic==='gpu-matmul'&&document.body.classList.contains('page-writing')){
+    cost=document.createElement('div');
+    cost.className='reuse';
+    cost.innerHTML='Input loads <b></b><span><i></i></span>';
+    lab.querySelector('.copy').append(cost);
+  }
   const update=index=>{
+    if(cost){
+      const n=2**index;
+      cost.querySelector('b').textContent=1024/n;
+      cost.querySelector('i').style.width=100/n+'%';
+    }
     const result=render(topic,index,weights);
-    lab.querySelector('.display').innerHTML='<svg viewBox="0 0 500 220" role="img" aria-label="'+result.caption+'">'+result.art+'</svg>';
+    if(photo)photo(index);else lab.querySelector('.display').innerHTML='<svg viewBox="0 0 500 220" role="img" aria-label="'+result.caption+'">'+result.art+'</svg>';
     lab.querySelector('output').textContent=result.caption;
     controls.querySelectorAll('button').forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
   };

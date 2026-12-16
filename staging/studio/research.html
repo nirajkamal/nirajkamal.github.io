@@ -120,8 +120,49 @@
 #talks .card a:first-of-type::after{position:absolute;content:'';inset:0}
 #talks .card a+a{position:relative;z-index:2}
 #talks .card:has(a):hover,#talks .card:focus-within{box-shadow:0 6px 18px #18152021}
-</style></head>
-<body>
+
+main:has(.mechanism) .page-head{display:grid;grid-template-columns:.91fr 1.09fr;align-items:center;gap:6%;padding-block:56px}
+main:has(.mechanism) .page-head .c3{width:auto;grid-column:auto}
+main:has(.mechanism) .page-head h1{font-size:clamp(42px,5.5vw,80px);letter-spacing:-.055em}
+.mechanism{margin:0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 15px;padding:20px 24px;background:radial-gradient(#d9d0c5 .75px,transparent .8px) 0 0/16px 16px,#f4f0e8;color:#302b40}
+.mesh-label,.mechanism svg,.mechanism figcaption{grid-column:1/-1}
+.mesh-label{display:flex;align-items:center;justify-content:space-between;font-size:18px}
+.mesh-label output{font:600 15px monospace}
+.mechanism label,.mechanism figcaption{font-size:14px}
+.mechanism svg{width:100%;max-height:300px}
+.mechanism input{accent-color:#514382;height:42px;width:100%;min-width:0;cursor:ew-resize}
+.mechanism figcaption{color:#534c5e;line-height:1.4}
+#papers .sheets{display:grid;grid-template-columns:1.18fr 1fr;gap:40px 26px}
+#papers .sheet-card{border:none;background:none;display:block;position:relative}
+#papers .sheet-card .media{border:0;aspect-ratio:1.7;background:#eee9e1}
+#papers .sheet-card .card-body{padding:16px 0 0}
+#papers h3{font-size:clamp(23px,2.3vw,34px);letter-spacing:-.035em;line-height:1.08}
+#papers .card-meta{font-size:14px}
+#papers #paper .media{background:#282735;padding:10px}
+#papers #paper img{object-fit:contain}
+#papers #auxetic .media{background:white}
+#papers .tag{top:10px;right:10px}
+#talks .notes{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
+#talks .card{background:transparent;border:0}
+#talks #talk-cognizance{grid-row:span 2}
+#talks #talk-cognizance h3{font-size:clamp(24px,2.5vw,37px);line-height:1.1;letter-spacing:-.035em}
+#talks .card-body{padding:16px 0}
+#talks .card:not(#talk-cognizance){display:grid;grid-template-columns:34% 1fr;gap:16px;border-top:1px solid #cfcac1;align-items:start}
+#talks .card:not(#talk-cognizance) .plate{margin-top:18px;object-fit:cover}
+#talks .card:has(a):hover{box-shadow:none}
+#talks .card:has(a):hover h3{text-decoration:underline}
+@media(max-width:780px){
+ main:has(.mechanism) .page-head,#papers .sheets,#talks .notes{grid-template-columns:1fr;gap:24px}
+ main:has(.mechanism) .page-head{padding-block:28px}
+ .mechanism{padding:13px}
+ #talks .card:not(#talk-cognizance){grid-template-columns:1fr}
+ #talks .card:not(#talk-cognizance) .plate{margin-top:0}
+ #talks .card-body{padding:8px 0}
+}
+
+@media(max-width:540px){.page-head:has(.mechanism) .jumps{display:flex;font-size:13px;gap:10px;justify-content:space-between}}
+</style><link rel="stylesheet" href="end.css"></head>
+<body id="top">
 <div class="page">
   <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
@@ -145,9 +186,14 @@
       <div class="row page-head">
         <div class="c3">
           <h1>Research</h1>
-          <p class="lead">My research is on robotics and computational geometry, including kirigami and auxetic mechanisms. My earlier projects cover computational energy optimization for buildings, and city planning.</p>
+          <p class="lead">I work on robotics and computational geometry. I study how cuts, folds and moving joints let a flat sheet change shape.</p>
           <ul class="jumps" aria-label="On this page"><li><a href="#papers">Papers and projects</a></li><li><a href="#threads">Other projects</a></li><li><a href="#talks">Talks</a></li></ul>
-        </div>
+        </div><figure class="mechanism" id="rotation">
+<div class="mesh-label"><b>Rotating squares</b><output for="theta">18°</output></div>
+<svg viewBox="0 0 510 278" role="img" aria-label="Alternating rotations open gaps between connected squares."></svg>
+<label for="theta">Closed</label><input id="theta" aria-label="Rotate squares in degrees" type="range" min="0" max="45" value="18"><label for="theta">Open</label>
+<figcaption>Each square turns opposite its neighbors. The sheet grows wider and taller.</figcaption>
+</figure><script defer src="rotation.js"></script>
       </div>
     </div>
 
@@ -241,14 +287,13 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap row">
-      <div><b>Niraj Kamal Karunanidhi</b>Software engineer. Robotics, computer vision and machine learning.</div>
-      <div><b>Site</b><ul><li><a href="work.html">Work</a></li><li><a href="research.html">Research</a></li><li><a href="writing.html">Writing</a></li></ul></div>
-      <div><b>More</b><ul><li><a href="dresden.html">TU Dresden projects</a></li><li><a href="../archive/index.html">Architecture archive</a></li><li><a href="system.html">Design system</a></li><li><a href="brand.html">Brand</a></li></ul></div>
-      <div><b>Elsewhere</b><ul><li><a href="https://github.com/nirajkamal">GitHub</a></li><li><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a></li><li><a href="resume.html">Resume</a></li></ul></div>
-    </div>
-  </footer>
+  <footer class="desk-end">
+<div class="desk-name"><a href="index.html">Niraj Kamal Karunanidhi</a>
+<p>Software engineer with a background in architecture.</p></div>
+<nav aria-label="Contact"><a href="https://github.com/nirajkamal">GitHub</a><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a><a href="../assets/resume/Niraj_Kamal_Resume.pdf">Email in résumé</a></nav>
+<a class="tile-link" href="research.html#rotation" aria-label="Explore the rotating squares behind the mark"><svg aria-hidden="true" viewBox="0 0 275 100"><rect x="8" y="11" width="32" height="32" style="transform:rotate(-3deg)" fill="#fbe0a2"/><rect x="53" y="11" width="32" height="32" style="transform:rotate(9deg)" fill="#dfb592"/><rect x="98" y="11" width="32" height="32" style="transform:rotate(-15deg)" fill="#c9b6f1"/><rect x="143" y="11" width="32" height="32" style="transform:rotate(21deg)" fill="#b39adc"/><rect x="188" y="11" width="32" height="32" style="transform:rotate(-27deg)" fill="#adaaeb"/><rect x="233" y="11" width="32" height="32" style="transform:rotate(33deg)" fill="#fff8ed"/><rect x="8" y="56" width="32" height="32" style="transform:rotate(3deg)" fill="#fbe0a2"/><rect x="53" y="56" width="32" height="32" style="transform:rotate(-9deg)" fill="#dfb592"/><rect x="98" y="56" width="32" height="32" style="transform:rotate(15deg)" fill="#c9b6f1"/><rect x="143" y="56" width="32" height="32" style="transform:rotate(-21deg)" fill="#b39adc"/><rect x="188" y="56" width="32" height="32" style="transform:rotate(27deg)" fill="#adaaeb"/><rect x="233" y="56" width="32" height="32" style="transform:rotate(-33deg)" fill="#fff8ed"/></svg></a>
+<nav aria-label="Footer"><a href="work.html">Work</a><a href="writing.html">Writing</a><a href="research.html">Research</a><a href="resume.html">Résumé</a><a href="work.html?view=objects">Object library</a><a href="dresden.html">Dresden</a><a href="../archive/index.html">Architecture archive</a><a href="system.html">Design system</a><a href="brand.html">Brand</a></nav><a class="to-top" href="#top">Back to top</a>
+</footer>
 </div>
 <script src="assets/search.js" defer></script>
 <script src="../assets/mat.js" defer></script>

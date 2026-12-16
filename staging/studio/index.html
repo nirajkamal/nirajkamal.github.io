@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="studio.css">
 <script defer src="studio.js"></script>
 <script defer src="assets/search.js"></script>
-</head>
+<link rel="stylesheet" href="end.css"></head>
 <body class="page-index" id="top">
 <header class="nav">
     <div class="wrap">
@@ -44,15 +44,21 @@
 </section>
 <div class="software"><a href="https://github.com/nirajkamal/myclippings.koplugin"><img src="../assets/code/myclippings-koreader.jpg" alt="My Clippings on a KOReader screen"><span><small>Open source</small><strong>KOReader plugins</strong>Turn saved highlights into a book on your e-reader.</span></a><a href="blog/pytorch-course.html"><img src="../assets/blog/pytorch/storyboard.png" alt="PyTorch lesson storyboard"><span><small>Teaching</small><strong>Teaching PyTorch visually</strong>Seven hands-on labs, from a forward pass to gradients.</span></a></div>
 <div class="section"><h2>Experiments</h2><a href="writing.html">All writing</a></div><article class="lab" data-weights='[[1,0,0,0,0],[0.62,0.38,0,0,0],[0.31,0.18,0.51,0,0],[0.06,0.42,0.26,0.26,0],[0.07,0.11,0.52,0.11,0.19]]'  data-demo="transformers">
-<div class="copy"><p class="eyebrow">Language models</p><h3><a href="blog/transformers.html">Causal attention in a transformer</a></h3><p>Select a word to read its attention weights in the worked example. Blank cells hide future words.</p></div>
+<div class="copy"><p class="eyebrow">Language models</p><h3><a href="blog/transformers.html">Causal attention in a transformer</a></h3><p>Select a word to see which earlier words it reads. These weights come from the article’s seeded example.</p></div>
 <div class="instrument"><div class="display"></div><div class="controls"></div><output aria-live="polite"></output></div>
 </article><article class="lab" data-weights=''  data-demo="gpu-matmul">
-<div class="copy"><p class="eyebrow">GPU programming</p><h3><a href="blog/gpu-matmul.html">Tiled matrix multiplication on a GPU</a></h3><p>Change the tile size to count how many input values the threads load.</p></div>
+<div class="copy"><p class="eyebrow">GPU programming</p><h3><a href="blog/gpu-matmul.html">Tiled matrix multiplication on a GPU</a></h3><p>Larger tiles let neighboring threads reuse more of the same inputs. Change the tile size to see how much less they load.</p></div>
 <div class="instrument"><div class="display"></div><div class="controls"></div><output aria-live="polite"></output></div>
 </article>
 <div class="section"><h2>From the workshop</h2><a href="work.html?view=objects">Object gallery</a></div>
 <div class="pair"><a href="projects/uav-aeromodelling.html#s-interiit"><img src="../assets/projects/uav/kanpur-launch.jpg" alt="Holding the glider at Kanpur">A wing rebuilt overnight</a>
 <a href="projects/nauprostir.html"><img src="../assets/projects/nauprostir/cutaway-tunnel.jpg" alt="Section through the wind tunnel">A studio inside a wind tunnel</a></div></main>
-<footer class="studio"><a class="signature" href="index.html"><svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>Niraj Kamal Karunanidhi</a><nav aria-label="Footer"><a href="work.html">Work</a><a href="writing.html">Writing</a><a href="research.html">Research</a><a href="resume.html">Résumé</a></nav><nav aria-label="Contact"><a href="https://github.com/nirajkamal">GitHub</a><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a><a href="../assets/resume/Niraj_Kamal_Resume.pdf">Email in résumé</a></nav><a href="#top">Back to top</a></footer>
+<footer class="desk-end">
+<div class="desk-name"><a href="index.html">Niraj Kamal Karunanidhi</a>
+<p>Software engineer with a background in architecture.</p></div>
+<nav aria-label="Contact"><a href="https://github.com/nirajkamal">GitHub</a><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a><a href="../assets/resume/Niraj_Kamal_Resume.pdf">Email in résumé</a></nav>
+<a class="tile-link" href="research.html#rotation" aria-label="Explore the rotating squares behind the mark"><svg aria-hidden="true" viewBox="0 0 275 100"><rect x="8" y="11" width="32" height="32" style="transform:rotate(-3deg)" fill="#fbe0a2"/><rect x="53" y="11" width="32" height="32" style="transform:rotate(9deg)" fill="#dfb592"/><rect x="98" y="11" width="32" height="32" style="transform:rotate(-15deg)" fill="#c9b6f1"/><rect x="143" y="11" width="32" height="32" style="transform:rotate(21deg)" fill="#b39adc"/><rect x="188" y="11" width="32" height="32" style="transform:rotate(-27deg)" fill="#adaaeb"/><rect x="233" y="11" width="32" height="32" style="transform:rotate(33deg)" fill="#fff8ed"/><rect x="8" y="56" width="32" height="32" style="transform:rotate(3deg)" fill="#fbe0a2"/><rect x="53" y="56" width="32" height="32" style="transform:rotate(-9deg)" fill="#dfb592"/><rect x="98" y="56" width="32" height="32" style="transform:rotate(15deg)" fill="#c9b6f1"/><rect x="143" y="56" width="32" height="32" style="transform:rotate(-21deg)" fill="#b39adc"/><rect x="188" y="56" width="32" height="32" style="transform:rotate(27deg)" fill="#adaaeb"/><rect x="233" y="56" width="32" height="32" style="transform:rotate(-33deg)" fill="#fff8ed"/></svg></a>
+<nav aria-label="Footer"><a href="work.html">Work</a><a href="writing.html">Writing</a><a href="research.html">Research</a><a href="resume.html">Résumé</a><a href="work.html?view=objects">Object library</a></nav><a class="to-top" href="#top">Back to top</a>
+</footer>
 <script src="../assets/staging-feedback.js" defer></script>
 </body></html>

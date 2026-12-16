@@ -131,8 +131,16 @@ const mission=curve([[5.7,68],[5.7,40],[5.7,20],...rightTurn,[69,2.25]]);
 strip(route,mission,.11,3.45,flat(0x947ace,.46));
 const local=curve([[5.7,37],[5.7,33],[5.3,30],[3.7,26],[3.25,22],[3.55,18.6],[5.2,14.6],...rightTurn]);
 const stopU=local.getLengths(1400)[700]/local.getLength();
-strip(plan,local,.19,.92,flat(0xc48930));
-strip(plan,local,.21,.56,flat(0xffe397));
+// Keep the mission visible. The local path only extends into the junction on green.
+const proceed=group(plan),hold=group(plan);
+const lineU=stopU+2.9/local.getLength();
+for(const [layer,a,b] of [[plan,0,lineU],[proceed,lineU,1]]){
+ strip(layer,local,.19,.92,flat(0xc48930),a,b);
+ strip(layer,local,.21,.56,flat(0xffe397),a,b);
+ for(let i=0;i<4;i++)strip(layer,local,.145+i*.005,1.1+i*.39,flat(0xffba4a,.067),a,b);
+}
+const stopPoint=local.getPointAt(lineU);
+box(hold,stopPoint.x,.23,stopPoint.z,3.1,.025,.28,flat(0xffdd8b));
 // Conventional four-door sedan. Longitudinal sections sweep the fenders,
 // greenhouse and trunk. Local forward is -Z, with no external hardware.
 function sedan(body,hero,hue){
@@ -327,8 +335,8 @@ const conflict=mesh(plan,new T.RingGeometry(1.9,2.18,48),glow,9.5,.34,2.25);conf
 const scrub=document.querySelector('.time'),play=document.querySelector('.play'),note=document.querySelector('.beat');
 const explanation=[
  'A parked car blocks the route. The plan bends left to pass it.',
- 'The car yields to two pedestrians and a car approaching from the left.',
- 'The car turns into the curb lane behind the crossing car.'
+ 'The plan stops at red. Two pedestrians and a car cross the route.',
+ 'On green, the plan follows the crossing car into the curb lane.'
 ];
 const green=flat(0x302f39),red=flat(0xff5042);
 const smooth=t=>t*t*(3-2*t);
@@ -342,7 +350,9 @@ function drive(t){
  });
  const phase=t<.34?0:t<.65?1:2;
  ego.userData.tail.color.setHex(phase===1?0xff241b:0xad3439);
- const u=routeAt(t),ahead=routeAt(Math.min(1,t+.2));
+ proceed.visible=t>=.65;
+ hold.visible=!proceed.visible;
+ const u=routeAt(t),ahead=Math.min(proceed.visible?1:stopU,routeAt(Math.min(1,t+.2)));
  const dest=local.getPointAt(ahead),dir=local.getTangentAt(ahead);
  routeArrow.position.set(dest.x,.28,dest.z);
  routeArrow.rotation.y=Math.atan2(-dir.x,-dir.z);
@@ -446,7 +456,7 @@ for(const [i,person] of people.entries()){
  person.children[0].material=flat(0xf6c9ff);
 }
 for(const bike of bikes)for(const m of bike.children)if(m.isMesh)m.material=flat(0xc7adfc);
-for(let i=0;i<4;i++)strip(plan,local,.145+i*.005,1.1+i*.39,flat(0xffba4a,.067));
+
 // Extend the scan past the visible junction and break up the skyline.
 const city=[],colors=[];
 function dot(x,y,z,brightness){

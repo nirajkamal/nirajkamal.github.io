@@ -442,3 +442,43 @@ footer.studio nav[aria-label=Contact] {gap:12px}
  .proofs .studies .study .rail :is(a,button){font-size:12px;letter-spacing:-.025em}
 }
 @media(prefers-reduced-motion:reduce){.proofs .studies>.study{transition:none}}
+
+.page-writing .studio>.section{margin-bottom:24px}
+.page-writing [data-demo=gpu-matmul]{padding:clamp(20px,4vw,56px);color:#fff9e9;background:radial-gradient(#464350 0.7px,transparent .9px) 0 0/17px 17px,#24232c;grid-template-columns:39% 57%;border:0;gap:4%;margin-bottom:46px}
+.page-writing [data-demo=gpu-matmul] :is(h3 a,.copy p,.eyebrow){color:inherit}
+.page-writing [data-demo=gpu-matmul] h3{font-size:clamp(30px,3.6vw,58px);line-height:1.04}
+.page-writing [data-demo=gpu-matmul] .copy .eyebrow{color:#f9b794}
+.page-writing [data-demo=gpu-matmul] .instrument{background:none;padding:0}
+.page-writing [data-demo=gpu-matmul] .controls{margin-top:12px}
+.reuse{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 12px;margin-top:24px;font-size:14px;max-width:330px;color:#e6dce9}
+.reuse b{font:600 25px monospace;color:#ffdca0}
+.reuse span{grid-column:1/-1;background:#494750}
+.reuse i{display:block;height:5px;background:#ffdca0;transition:width .22s}
+.page-writing [data-demo=cv-basics] .instrument{background:#fffef9;box-shadow:0 3px 4px #2319160d,0 10px 26px #23191614;padding:12px 12px 16px;border-radius:0;transform:rotate(1deg)}
+.page-writing [data-demo=cv-basics] .display canvas{display:block;width:100%;height:auto}
+.page-writing [data-demo=cv-basics] .controls{gap:6px}
+.page-writing [data-demo=transformers] .instrument{background:#efe9f4;border-radius:0}
+.page-writing [data-demo=shape-grammars]{display:grid;grid-template-columns:52% 42%;padding:36px 4%;gap:6%;margin-block:34px;background:#f7e5d2;border:0}
+.page-writing [data-demo=shape-grammars] .instrument{background:none;padding:0}
+.page-writing [data-demo=shape-grammars] input{accent-color:#ac4826}
+.page-writing [data-demo=shape-grammars] h3{font:400 clamp(32px,4vw,56px)/1.03 Georgia,serif;letter-spacing:-.045em;color:#763525}
+.page-writing .instrument output{font-size:15px;line-height:1.45}
+.page-writing [data-demo=pytorch-course] .instrument{border-radius:0;background:radial-gradient(#cfc4d1 .75px,transparent .8px) 0 0/13px 13px,#f4f2f5}
+@media(prefers-reduced-motion:no-preference){
+ .pulse{animation:send 1.6s ease-out both}
+ @keyframes send{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}
+}
+@media(max-width:820px){
+ .page-writing [data-demo=gpu-matmul],.page-writing [data-demo=shape-grammars]{grid-template-columns:minmax(0,1fr);padding:22px 16px;gap:18px;margin-bottom:20px}
+ .page-writing [data-demo=shape-grammars] .instrument{grid-area:auto}
+ .page-writing [data-demo=gpu-matmul] .controls{gap:5px}
+ .page-writing [data-demo=gpu-matmul] .controls button{padding-inline:9px}
+ .page-writing .twins{grid-template-columns:minmax(0,1fr)}
+ .page-writing .twins .lab{grid-template-columns:minmax(0,1fr)}
+ .reuse{margin-top:10px}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .intro .held{rotate:1.2deg;scale:1.018}
+ .intro .movable:not(.held){transition:transform .24s,rotate .26s,scale .24s,filter .28s,top .24s,left .24s}
+}
