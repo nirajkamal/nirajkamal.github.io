@@ -26,24 +26,19 @@ function init() {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;   // the paper blocks the lamp: no light through the sheet
     host.appendChild(renderer.domElement);
     scene = new THREE.Scene();
     camera = new THREE.PerspectiveCamera(35, 1, 0.05, 50);
     // dim room light, so the side facing the lamp is the bright one
     scene.add(new THREE.HemisphereLight(0xffffff, 0xd9d6cf, 0.35));
-    const key = new THREE.DirectionalLight(0xffffff, 0.35); key.position.set(2, 3, 1.5); key.castShadow = true;
-    key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0015; key.shadow.normalBias = 0.01;
-    Object.assign(key.shadow.camera, { left: -1.5, right: 1.5, top: 1.5, bottom: -1.5, near: 0.1, far: 10 }); scene.add(key);
-    lamp = new THREE.PointLight(0xffe2b0, 3, 0, 2); lamp.castShadow = true;
-    lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.bias = -0.002; lamp.shadow.normalBias = 0.012; lamp.shadow.camera.near = 0.01; lamp.shadow.camera.far = 6;
-    scene.add(lamp);
+    const key = new THREE.DirectionalLight(0xffffff, 0.35); key.position.set(2, 3, 1.5); scene.add(key);
+    lamp = new THREE.PointLight(0xffe2b0, 3, 0, 2); scene.add(lamp);
     bulb = new THREE.Mesh(new THREE.SphereGeometry(0.035, 20, 12), new THREE.MeshBasicMaterial({ color: 0xffd27a }));
     scene.add(bulb);
     const mat = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, flatShading: true, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
-    mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat); mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh);
-    // paper is translucent: light reaching one side shows the same on the other (H147, H148); a second layer
-    // of paper in between still blocks it through the shadow map. A proxy, not a model of paper.
+    mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat); scene.add(mesh);
+    // paper is translucent: light reaching one side shows the same on the other (H147, H148). No shadows:
+    // a proxy for how the lamp glows, not a model of paper.
     const glow = { value: 1 };                            // both sides glow the same (H148)
     mat.onBeforeCompile = sh => {
       sh.uniforms.uGlow = glow;
