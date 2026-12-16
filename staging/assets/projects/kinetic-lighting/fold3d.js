@@ -1,6 +1,6 @@
 // 3D view of the lamp cover's fold pattern: folds the current pattern with the bar-and-hinge solver in
 // foldcore.js (the method of Origami Simulator, origamisimulator.org) and draws it with three.js.
-// Controls: fold percent, paper colour, transparency, smoothness (matte to glossy), and a lamp on the
+// Controls: fold percent, paper colour, smoothness (matte to glossy), and a lamp on the
 // centre axis with its distance from the centre.
 import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
 import { buildPattern, Folder } from './foldcore.js';
@@ -15,7 +15,7 @@ function init() {
   const nIn = $('tess-n'), aIn = $('tess-a');
   const host = $('tess-3d'), panel = $('tess-3d-ctl');
   const modeBtns = [...fig.querySelectorAll('.tess-mode button')];
-  const pc = $('t3-fold'), pco = $('t3-fold-o'), col = $('t3-col'), op = $('t3-op'), opo = $('t3-op-o');
+  const pc = $('t3-fold'), pco = $('t3-fold-o'), col = $('t3-col');
   const sm = $('t3-sm'), smo = $('t3-sm-o'), ld = $('t3-light'), ldo = $('t3-light-o'), sr = $('t3-read');
 
   let renderer = null, scene, camera, mesh, lines, bulb, lamp, folder = null, pat = null, raf = 0, idle = 0, shown = 0;
@@ -40,11 +40,11 @@ function init() {
     scene.add(lamp);
     bulb = new THREE.Mesh(new THREE.SphereGeometry(0.035, 20, 12), new THREE.MeshBasicMaterial({ color: 0xffd27a }));
     scene.add(bulb);
-    const mat = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, flatShading: true, metalness: 0, transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    const mat = new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, flatShading: true, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
     mesh = new THREE.Mesh(new THREE.BufferGeometry(), mat); mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh);
-    // paper is translucent: light reaching one side also shows on the other (H147). The far side gets a share
-    // of the diffuse light; a second layer of paper in between still blocks it through the shadow map.
-    const glow = { value: 0.7 };
+    // paper is translucent: light reaching one side shows the same on the other (H147, H148); a second layer
+    // of paper in between still blocks it through the shadow map. A proxy, not a model of paper.
+    const glow = { value: 1 };                            // both sides glow the same (H148)
     mat.onBeforeCompile = sh => {
       sh.uniforms.uGlow = glow;
       const chunk = THREE.ShaderChunk.lights_physical_pars_fragment.replace(
@@ -87,11 +87,9 @@ function init() {
   function material() {
     const m = mesh.material;
     m.color.set(col.value);
-    m.opacity = 1 - Number(op.value) / 100;
-    m.depthWrite = m.opacity > 0.98;
     m.roughness = 1 - Number(sm.value) / 100 * 0.85;          // 0 % smooth = fully matte
     m.needsUpdate = true;
-    opo.textContent = op.value + '%'; smo.textContent = Number(sm.value) === 0 ? 'matte' : sm.value + '%';
+    smo.textContent = Number(sm.value) === 0 ? 'matte' : sm.value + '%';
     wake();
   }
 
@@ -165,7 +163,7 @@ function init() {
 
   modeBtns.forEach(b => b.addEventListener('click', () => mode(b.dataset.mode)));
   pc.addEventListener('input', () => { goal = Number(pc.value) / 100; pco.textContent = pc.value + '%'; wake(); });
-  [col, op, sm].forEach(i => i.addEventListener('input', () => renderer && material()));
+  [col, sm].forEach(i => i.addEventListener('input', () => renderer && material()));
   ld.addEventListener('input', () => { if (renderer) { sync(); wake(); } });
   const repattern = () => { if (!host.hidden) rebuild(); };
   nIn.addEventListener('input', repattern); aIn.addEventListener('input', repattern);
