@@ -22,42 +22,7 @@
     .sec h2 { padding-inline: var(--cell); font-size: var(--t-section); letter-spacing: -0.025em; }
     .sec .intro { padding-inline: var(--cell); margin-top: var(--s3); max-width: 60ch; color: var(--ink-2); }
 
-    /* one street scene; each of the five steps adds a layer to it. Marks follow assets/figure.css:
-       filled shapes carry the weight, hairlines guide, labels sit at the thing they name. */
-    .stage { margin: var(--s6) 0 0; }
-    .stage-pic { position: relative; }
-    #scene3d { display: none; aspect-ratio: 16 / 9; }
-    #scene3d canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
-    #scene3d canvas:active { cursor: grabbing; }
-    .stage.is-3d #scene3d { display: block; }
-    .stage.is-3d #scene { display: none; }
-    .turn { display: none; position: absolute; right: var(--s3); top: var(--s3); align-items: center; gap: var(--s3); font-family: var(--mono); font-size: var(--t-small); color: var(--f-muted); }
-    .stage.is-3d .turn { display: flex; }
-    .turn button { min-height: 32px; padding: 0 var(--s3); border: 0; border-radius: 999px; background: var(--f-pill); color: var(--f-ink); font: inherit; cursor: pointer; }
-    @media (pointer: coarse) { .turn button { min-height: 44px; } } /* a full tap target on touch screens */
-    #scene { display: block; width: 100%; height: auto; }
-    #scene .ground { fill: var(--f-card); }
-    #scene .road { fill: #fff; }
-    #scene .faint { stroke-opacity: 0.35; }
-    #scene .blocked rect { fill: var(--f-box); }
-    #scene .pin { fill: var(--f-cream); }
-    #scene .route { fill: var(--f-g4); fill-opacity: 0.55; }
-    #scene .cone { fill: var(--f-g1); fill-opacity: 0.3; }
-    #scene .seen rect { fill: var(--f-g2); fill-opacity: 0.55; }
-    #scene .will { fill: none; stroke: var(--f-g2); stroke-width: 12; stroke-linecap: round; stroke-opacity: 0.6; }
-    #scene .will.strong { stroke: var(--f-s2); stroke-opacity: 0.75; }
-    #scene .plan { fill: none; stroke: var(--f-red); stroke-width: 7; stroke-linecap: round; }
-    #scene .stop { fill: var(--f-ink); }
-    #scene .tick circle { fill: var(--f-ink); }
-    #scene .ego { fill: var(--f-red); }
-    #scene .other { fill: var(--f-blue); }
-    #scene .layer { opacity: 0; transition: opacity 240ms ease-out; }
-    #stage[data-step="1"] .l-per,
-    #stage[data-step="2"] .l-per, #stage[data-step="2"] .l-loc,
-    #stage[data-step="3"] .l-per, #stage[data-step="3"] .l-loc, #stage[data-step="3"] .l-pred,
-    #stage[data-step="4"] .l-loc, #stage[data-step="4"] .l-pred, #stage[data-step="4"] .l-mission, #stage[data-step="4"] .l-plan,
-    #stage[data-step="5"] .l-loc, #stage[data-step="5"] .l-pred, #stage[data-step="5"] .l-plan, #stage[data-step="5"] .l-ctrl { opacity: 1; }
-
+    .stage { margin: var(--s5) 0 0; }
     .step-note { display: grid; grid-template-columns: 1fr 2fr; gap: var(--s5); padding: var(--s5) var(--s4); border-top: 1px solid var(--f-panel-line); background: var(--f-panel); min-height: 8.5rem; }
     .step-note h3 { font-size: var(--t-h2); line-height: 1.15; }
     .step-note p { color: var(--ink-2); max-width: 58ch; }
@@ -122,7 +87,6 @@
     .sources li { padding-block: var(--s2); border-top: 1px solid var(--line); break-inside: avoid; }
     .sec .draft-note { margin: var(--s4) var(--cell) 0; max-width: 70ch; }
 
-    @media (prefers-reduced-motion: reduce) { #scene .layer { transition: none; } }
 
     @media (max-width: 860px) {
       .head, .sec h2, .sec .intro, .film-note { padding-inline: 0; }
@@ -200,13 +164,11 @@
     <section class="sec" aria-labelledby="five-h">
       <div class="wrap">
         <h2 id="five-h">Five steps</h2>
-        <p class="prose">Most self-driving cars use a modular design, in which separate systems answer five questions in order. Perception asks what is around the car. Localization asks where the car is. Prediction asks what everyone else will do. Planning decides what the car should do, and control makes the car do it.</p>
-        <p class="prose">The model below is the road junction from my planning slides. Step through the five tabs to see each layer, and drag the model to turn it.</p>
+        <p class="prose">In a modular system, five stages turn sensor readings into steering, throttle and braking. Select a stage to see what it contributes.</p>
         <div class="slides one">
           <figure class="slide"><a href="../assets/talks/driving/slides/s15.jpg"><img src="../assets/talks/driving/slides/s15.jpg" width="1260" height="680" loading="lazy" alt="Slide 15 of the lecture: Perception, localization and scene representation, prediction, planning and decision making, control"></a><figcaption>Perception, localization and scene representation, prediction, planning and decision making, control. <span>Source: after Prof. Arjun Jain</span></figcaption></figure>
         </div>
         <figure class="stage fig-panel" id="stage" data-step="1">
-          <div class="stage-pic"><div id="scene3d" aria-hidden="true"></div><img id="scene" src="../assets/talks/driving/plan-4-optimised.jpg" width="960" height="540" alt="A road junction seen from above on a grid. Cells off the road are filled rose. A light blue corridor follows the road, and coloured paths show where the red car and three blue cars will go."><p class="turn">Drag to turn<button type="button" id="scene-reset">Reset view</button></p></div>
           <div class="fig-pills" role="tablist" aria-label="The five steps">
             <button type="button" role="tab" id="st1" aria-controls="step-note" aria-selected="true" data-step="1"><b>1</b>Perception</button>
             <button type="button" role="tab" id="st2" aria-controls="step-note" aria-selected="false" tabindex="-1" data-step="2"><b>2</b>Localization</button>
@@ -215,10 +177,9 @@
             <button type="button" role="tab" id="st5" aria-controls="step-note" aria-selected="false" tabindex="-1" data-step="5"><b>5</b>Control</button>
           </div>
           <div class="step-note" id="step-note" role="tabpanel" aria-live="polite" aria-labelledby="st1">
-            <h3 id="step-q">What is around me?</h3>
-            <p id="step-p">Cameras, radar and lidar each see part of the scene. Cameras are weaker at judging distance ahead, radar at judging position sideways. Fusing them gives one set of objects.</p>
+            <h3 id="step-q">Objects around the car</h3>
+            <p id="step-p">Cameras capture visual detail. Radar measures distance and relative speed. Lidar maps surfaces in 3D. Perception combines those readings into a single view of the objects around the car.</p>
           </div>
-          <figcaption class="fig-legend"><span><i style="background:var(--f-red)"></i>the self-driving car</span><span><i style="background:var(--f-blue)"></i>other cars</span><span><i style="background:#9a6987"></i>occupied, not drivable</span><span><i style="background:#a1cfdf"></i>mission corridor</span><span><i style="background:linear-gradient(90deg,#7fd4f6,#3f6fe0,#7a3fe0,#b0186a);width:44px"></i>trajectory, now to later</span></figcaption>
         </figure>
       </div>
     </section>
@@ -408,11 +369,10 @@
   </footer>
 </div>
 
-<script type="module" src="../assets/talks/driving/scene3d.js"></script>
 <script>
 (function () {
   'use strict';
-  var steps = [["What is around me?", "Cameras, radar and lidar each see part of the scene. Cameras are weaker at judging distance ahead, radar at judging position sideways. Fusing them gives one set of objects."], ["Where am I, and where can I not go?", "The car places itself on a map and turns the scene into an occupancy grid. The rose cells are occupied: it cannot drive there."], ["What will the others do?", "Each of the other cars gets a predicted trajectory, coloured from now, in light blue, to later, in purple."], ["Where should I drive?", "Inside the drivable cells, the mission plan narrows down where to drive: the light blue corridor. Then the car plans its own path around where the others will be."], ["How do I do it?", "Steering, throttle and brake follow the planned path, corrected many times a second."]];
+  var steps = [["Objects around the car", "Cameras capture visual detail. Radar measures distance and relative speed. Lidar maps surfaces in 3D. Perception combines those readings into a single view of the objects around the car."], ["The car’s position on the road", "Localization places the car on a map. An occupancy grid marks the space taken up by obstacles."], ["Other road users’ paths", "Prediction estimates where each nearby vehicle, cyclist or pedestrian may be over the next few seconds."], ["The car’s path and speed", "The mission plan picks the road. The local planner chooses a path and speed that account for obstacles and the predicted movement of other road users."], ["Steering, throttle and braking", "The controller compares the car’s motion with the planned trajectory and adjusts steering, throttle and braking to keep it on course."]];
   var stage = document.getElementById('stage');
   var tabs = Array.prototype.slice.call(stage.querySelectorAll('[role="tab"]'));
   var note = document.getElementById('step-note');

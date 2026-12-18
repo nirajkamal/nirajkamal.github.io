@@ -62,19 +62,19 @@
     .cam-pic { background: var(--f-card); }
     #frame { display: block; width: 100%; height: auto; touch-action: none; }
     #frame .floor { fill: var(--f-card); }
-    #frame .zone { fill: var(--f-g2); transition: fill 160ms ease-out; }
-    #frame .zone.on { fill: var(--f-s4); }
-    #frame .zone.unsent { fill: var(--f-pill); }
+    #frame .zone { fill: var(--f-g2); fill-opacity: .33; stroke: #e8f3ff; stroke-width: 2; transition: fill 160ms ease-out; }
+    #frame .zone.on { fill: var(--f-s4); stroke: #d6ff8f; stroke-width: 3; }
+    #frame .zone.unsent { fill: var(--f-pill); stroke-dasharray: 5 3; }
     #frame .zone.unsent.on { fill: var(--f-hair); }
-    #frame .tag circle { fill: var(--f-badge); }
-    #frame .tag text { font-family: var(--sans, system-ui, sans-serif); font-size: 9px; font-weight: 700; fill: #fff; text-anchor: middle; }
-    #frame .lbl { font-size: 9px; }
+    #frame .tag circle { fill: #202426; stroke: #fff; stroke-width: 1.5; }
+    #frame .tag text { font-family: var(--sans, system-ui, sans-serif); font-size: 17px; font-weight: 700; fill: #fff; text-anchor: middle; }
+    #frame .lbl { font: 17px var(--mono); fill: white; }
     #person { cursor: grab; outline: none; }
     #person:active { cursor: grabbing; }
-    #person rect { fill: var(--f-s1); fill-opacity: 0.72; }
+    #person rect { fill: #e63322; fill-opacity: .32; stroke: #ff5745; stroke-width: 4; }
     #person .ring { fill: none; stroke: none; }
     #person:focus-visible .ring { stroke: var(--f-sel); stroke-width: 2; }
-    #person text { font-family: var(--mono); font-size: 9px; fill: #fff; text-anchor: middle; pointer-events: none; }
+    #person text { stroke: #792317; stroke-width: 5; paint-order: stroke; font-family: var(--mono); font-size: 17px; fill: #fff; text-anchor: middle; pointer-events: none; }
     .out { margin: 0; padding: var(--s4); border-left: 1px solid var(--f-panel-line); background: var(--f-panel); font-family: var(--mono); font-size: var(--t-small); color: var(--f-muted); }
     .out h3 { margin: 0 0 var(--s3); font-family: var(--sans, system-ui, sans-serif); font-size: var(--t-meta); font-weight: 600; color: var(--f-ink); }
     .out ol { margin: 0; padding: 0; list-style: none; }
@@ -258,24 +258,27 @@
         </div>
         <p class="prose">My part was the code that finds people in the camera image, and the wifi module that switches the lights. It works in four steps.</p>
         <p class="prose">First, someone marks each table once as a rectangle on a camera image. Second, a detector finds the people in every frame and puts a box around each. Third, the code checks every table against every person: if the two rectangles overlap, the table counts one more person. Fourth, a small board on the wifi network asks a computer for the counts about every two seconds, and sets one output pin for each table.</p>
-        <p class="prose">Choose a position to see which lamps turn on. The 3D desks illustrate the outputs. The camera diagram below uses the eight original zone rectangles. Drag the person box or move it with the arrow keys.</p>
+        <p class="prose">Choose a position or drag the red box on the lab photograph. You can also move it with the arrow keys. Only the box you move controls the lamps on the model desks.</p>
 
         <figure class="stage fig-panel" id="stage">
           <div class="fig-pills" role="group" aria-label="Position of the person">
             <button type="button" aria-pressed="false" data-x="25" data-y="375"><b>1</b>Nobody at a table</button>
-            <button type="button" aria-pressed="true" data-x="415" data-y="165"><b>2</b>At zone 0</button>
+            <button type="button" aria-pressed="true" data-x="448" data-y="165"><b>2</b>At zone 0</button>
             <button type="button" aria-pressed="false" data-x="88" data-y="165"><b>3</b>Between zones 1 and 2</button>
             <button type="button" aria-pressed="false" data-x="440" data-y="60"><b>4</b>At zone 7</button>
           </div><div class="library-view"><div id="room" hidden aria-hidden="true"></div><div><h3 id="result">Lights off</h3><p>Each desk represents a camera zone. A yellow number means the detector saw someone there. Only desks 0–5 have a lamp connected to the board.</p><p>Try zones 1 and 2. One person can switch on two lamps if their box overlaps both zones.</p></div></div><script type="module" src="../library.js"></script><div class="cam">
             <div class="cam-pic">
-              <svg id="frame" viewBox="0 0 640 516" role="group" aria-label="The camera frame with eight tagged zones and one movable person box">
+              <svg id="frame" viewBox="0 0 640 516" role="group" aria-label="Lab camera photograph with eight table zones and one movable person box">
                 <rect class="floor" x="0" y="0" width="640" height="516"/>
+                <svg width="640" height="516" viewBox="24 76 1116 896" preserveAspectRatio="none" aria-hidden="true" pointer-events="none">
+                  <image href="../../assets/explainers/campus-sustainability/detection-screen.jpg" width="1210" height="1000"/>
+                </svg>
                 <g id="zones"></g>
-                <text class="lbl" x="8" y="16">frame 640 x 516 px</text>
+                <g aria-hidden="true" pointer-events="none"><rect x="12" y="12" width="196" height="33" rx="4" fill="#171a1ddd"/><text class="lbl" x="24" y="35">LAB  /  640 × 516</text></g>
                 <g id="person" tabindex="0" role="slider" aria-roledescription="movable box" aria-valuenow="0" aria-label="Person box. Arrow keys move it" aria-valuetext="" aria-describedby="note-p">
                   <rect x="0" y="0" width="70" height="130"/>
                   <rect class="ring" x="-3" y="-3" width="76" height="136"/>
-                  <text x="35" y="68">person</text>
+                  <text x="35" y="116">person</text>
                 </g>
               </svg>
             </div>
@@ -415,7 +418,7 @@ if (xdi &lt;= (abs(result[v]['bottomright']['x'] - result[v]['topleft']['x'])
   var person = document.getElementById('person');
   var rows = document.getElementById('rows');
   var pills = Array.prototype.slice.call(document.querySelectorAll('#stage .fig-pills button'));
-  var px = 415, py = 165;
+  var px = 448, py = 165;
 
   function el(name, attrs, text) {
     var e = document.createElementNS(NS, name);
@@ -430,8 +433,8 @@ if (xdi &lt;= (abs(result[v]['bottomright']['x'] - result[v]['topleft']['x'])
   });
   ZONES.forEach(function (z) {
     var g = el('g', { 'class': 'tag', 'aria-hidden': 'true' });
-    g.appendChild(el('circle', { cx: z[1] + 3, cy: z[2] - 3, r: 7.5 }));
-    g.appendChild(el('text', { x: z[1] + 3, y: z[2] + 0.2 }, String(z[0])));
+    g.appendChild(el('circle', { cx: z[1] + 10, cy: z[2] - 5, r: 13 }));
+    g.appendChild(el('text', { x: z[1] + 10, y: z[2] + 1 }, String(z[0])));
     zg.appendChild(g);
   });
   var lis = ZONES.map(function (z, i) {
