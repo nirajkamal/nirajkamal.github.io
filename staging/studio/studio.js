@@ -295,7 +295,7 @@ if(edges){
   tokens.onclick=e=>{token=Math.max(0,Math.min(4,Math.floor(e.offsetX/tokens.clientWidth*5)));arcs()};
   tile.onclick=inscribe.onclick;
   square();arcs();
-  photo.src=new URL('../research/humanscapes/building.jpg',new URL('../',document.querySelector('.pair img').src)).href;
+  photo.src=canvas.dataset.photo;
 }
 // Alternate cover for staging comparisons. Keep the original links and controls.
 if(drawing && new URLSearchParams(location.search).get('view')==='plates'){

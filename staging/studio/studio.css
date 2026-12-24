@@ -482,3 +482,16 @@ footer.studio nav[aria-label=Contact] {gap:12px}
  .intro .held{rotate:1.2deg;scale:1.018}
  .intro .movable:not(.held){transition:transform .24s,rotate .26s,scale .24s,filter .28s,top .24s,left .24s}
 }
+
+/* Three stills from the walking test. A tap opens the project directly. */
+.walk-film { display:grid; aspect-ratio:1.75; margin-bottom:10px; overflow:hidden }
+.pair .walk-film img { grid-area:1/1; height:100%; margin:0; min-height:0 }
+.walk-film img + img { opacity:0 }
+@media (prefers-reduced-motion:no-preference) {
+ .walker:is(:hover,:focus-visible) img:nth-child(2) { animation:walk-frame .42s .28s steps(1) both }
+ .walker:is(:hover,:focus-visible) img:nth-child(3) { animation:walk-frame .42s .7s steps(1) both }
+ @keyframes walk-frame { from { opacity:0 } to { opacity:1 } }
+}
+.print .photo-credit { display:flex; align-items:center; gap:5px; min-height:34px; border-top:1px solid #deded9; font-size:clamp(11px,1vw,13px); color:#545653; letter-spacing:-.015em }
+.study:not(.loose):is([data-depth="1"],[data-depth="2"]) .photo-credit { visibility:hidden }
+.print .photo-credit svg:last-child{margin-left:auto}
