@@ -230,5 +230,45 @@ window.SITE_SEARCH = [
 "t": "Resume",
 "d": "Education, experience and skills.",
 "w": "Resume One page as a PDF. The main dates are listed below, and the full document is embedded at the end of this page. Download resume (PDF) Timeline Study and work, newest first Oct 2026 to now ML research engineer Samsung Research America, Advanced Intelligence Lab, Mountain View. Proactive agents. Jan to May 2026 Machine learning intern Mercedes-Benz Research and Development, San Jose. Autonomous driving. Aug 2024 to Aug 2026 MS Computer Science Georgia Institute of Technology, computational perception and robotics. Head TA for CS 6492, TA for CS 7650 (NLP), graduate research assistant in the Shape Computation Lab. May to Aug 2025 Open source AI research intern IBM Research, Raleigh. Lessons and labs for the PyTorch Associate certification course by IBM and the PyTorch Foundation; second place in the PyTorch Docathon 2025. Dec 2022 to Jul 2024 Software development engineer Mercedes-Benz Research and Development, Bangalore. Autonomous driving; Bronze Star award. May to Oct 2022 Product manager and data scientist Snaptrude, Bangalore. Building energy prediction. Jul 2021 to May 2022 Product analyst UniAcco, Mumbai. 2020 DAAD research exchange TU Dresden. 2016 to 2021 Bachelor of Architecture and Planning IIT Roorkee. Gold medal in the computer vision track of the Inter IIT Tech Meet; Heritage Award three years running. Talks Three, newest first Aug 2025 PyTorch and foundation models Lightning talk at Georgia Tech Dev-Day, hosted by IBM in the Klaus research wing. Mar 2025 Aut"
+},
+{
+"u": "projects/bamboo-house.html",
+"k": "Project",
+"g": "Work",
+"t": "Bamboo house, Shrishti",
+"d": "A house for 20 disabled people. Eighteen students designed it in three days, and the structure was complete on the twentieth.",
+"w": "From paper to frame Design and build workshop Shrishti village, Auroville 2019 6 students from IIT Roorkee, 12 from the University of Lausanne"
+},
+{
+"u": "projects/chemnitz-mobility.html",
+"k": "Project",
+"g": "Work",
+"t": "Bicycle routes for Chemnitz",
+"d": "A data study of the city to find good bicycle routes, which citizens then voted on. I worked on the early analysis in Grasshopper, mainly the bike scores.",
+"w": "Reading the city Scoring each building Routes for the vote Urban study, Laboratory of Knowledge Architecture, TU Dresden Chemnitz, Saxony 2020 Sebastian Wiesenhütter, Anja Jannack and Jörg Rainer Noennig"
+},
+{
+"u": "projects/low-cost-housing.html",
+"k": "Project",
+"g": "Work",
+"t": "Low-cost sustainable housing",
+"d": "Homes for families living in huts around a waste dump in Khanjarpur, with a treatment system that turns their sewage into a pond.",
+"w": "The site A block that can grow Cleaning the water Shared places Individual studio project, Sustainable Architecture Khanjarpur, Roorkee 2020, proposal Dr. Avlokita Agarwal"
+},
+{
+"u": "projects/office-structure.html",
+"k": "Project",
+"g": "Work",
+"t": "Structure for an office with few columns",
+"d": "Circular office floors above a car park. The task was to use as few columns as possible near the centre, so cars and people can move.",
+"w": "One core instead of many columns How the parts work Structural concept IIT Roorkee"
+},
+{
+"u": "projects/solani-waterfront.html",
+"k": "Project",
+"g": "Work",
+"t": "Solani waterfront",
+"d": "A plan for the canal front at the Solani Aqueduct in Roorkee: a lower promenade at the water, and parks, play and food above it.",
+"w": "The place today Planning by the hour The plan Sketches Along the water Studio project, Urban Design and Placemaking Solani Aqueduct waterfront, Roorkee 20,099.90 sq m, 470 m long 2021, proposal Keerthana and Mansi Gupta Dr. Smriti Saraswat"
 }
 ];
