@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume · Niraj Kamal Karunanidhi</title>
+  <meta name="description" content="Resume of Niraj Kamal Karunanidhi as a one-page PDF, with a short timeline of study, work and talks.">
+  <link rel="stylesheet" href="assets/system.css">
+  <style>
+    .page-head { padding-block: var(--s8) var(--s7); }
+    .page-head .lead { margin-top: var(--s5); max-width: 46ch; }
+    .page-head .btn { margin-top: var(--s6); }
+
+    /* band name set as a real h2: undo the heading metrics for its second line */
+    h2.band-name { line-height: 1.4; letter-spacing: 0; font-variation-settings: 'wdth' 100; text-wrap: pretty; }
+    h2.band-name b { margin-bottom: var(--s1); }
+
+    /* timeline: the shared .entry row, period in the first column */
+    .timeline .entry:first-child > * { padding-top: 0; }
+    .timeline .entry:last-child > * { padding-bottom: 0; }
+    .timeline .period { color: var(--ink-2); font-size: var(--t-small); padding-top: 0.3em; }
+    .timeline .entry-body p { margin-top: var(--s2); color: var(--ink-2); max-width: 56ch; }
+    .timeline .entry-body .draft-note { margin-top: var(--s4); }
+    .timeline + .draft-note { margin: var(--s6) var(--cell) 0; }
+
+    .pdf {
+      display: block;
+      width: 100%;
+      aspect-ratio: 612 / 830;
+      min-height: 480px;
+      max-height: 1240px;
+      border: 0;
+      background: var(--paper-2);
+    }
+    .pdf-fallback { padding: var(--s6) var(--s5); }
+
+    @media (max-width: 860px) {
+      .timeline .entry-head { padding-block: var(--s4) var(--s1); }
+      .timeline .entry-body { padding-bottom: var(--s4); }
+      .timeline .period { padding-top: 0; }
+      .pdf { aspect-ratio: auto; height: 72vh; }
+    }
+
+    /* Small screens: the full name does not fit beside four links. */
+    @media (max-width: 560px) {
+      .nav-id span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    }
+  </style>
+<style>@font-face{font-family:Ticket;src:url(assets/studio/ibm-plex-mono-latin-400-normal.woff2)}
+@font-face{font-family:Ticket;src:url(assets/studio/ibm-plex-mono-latin-600-normal.woff2);font-weight:600}
+[aria-labelledby=b-timeline]{display:block}
+#b-timeline{display:none}
+[aria-labelledby=b-timeline] .flush{width:100%;max-width:none;grid-column:1/-1}
+.wallet{max-width:912px;margin:auto;padding:0 10px 22px}
+.wallet-tools,.ribbon,.boarding{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wallet-tools{margin-bottom:18px;font-weight:600;font-size:20px}
+.wallet-tools button{font:500 15px var(--font);background:transparent;color:inherit;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
+.journeys{list-style:none;padding:0;margin:0;position:relative;isolation:isolate}
+.flight{--lean:-.6deg;--cut:72%;color:var(--ink-print,#202221);display:grid;grid-template-columns:var(--cut) auto;position:relative;font:400 14px/1.35 Ticket,monospace;border-radius:14px;box-shadow:0 1px 2px #291e1922,0 5px 15px #372d252e;cursor:pointer;margin:0 0 20px}
+.flight:nth-child(3n+2){--lean:.8deg}
+.flight:nth-child(3n){--lean:-1.1deg}
+.flight:nth-child(4n){--lean:.35deg}
+.ready:not(.flat) .flight{position:absolute;inset:0 0 auto;transform:translateY(var(--y)) rotate(var(--lean));margin:0}
+.ready:not(.flat) .front{transform:translateY(var(--y));box-shadow:0 2px 2px #291e1922,0 8px 20px #3127232e}
+.flight:focus-within{outline:2px solid #bd5b24;outline-offset:3px}
+.flight .paper,.flight .coupon{overflow:hidden;background:linear-gradient(109deg,#fffef9,#f7f5ed 69%,#fffef7);border-radius:14px 0 0 14px;mask:radial-gradient(circle at 100% 0,transparent 8px,black 9px) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 8px,black 9px) bottom/100% 51% no-repeat}
+.flight .coupon{border-radius:0 14px 14px 0;display:flex;flex-direction:column;mask:radial-gradient(circle at 0 0,transparent 8px,black 9px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 8px,black 9px) bottom/100% 51% no-repeat}
+.flight:after{content:"";position:absolute;left:var(--cut);top:10px;bottom:10px;width:1.5px;background:repeating-linear-gradient(#343441 0 5px,transparent 5px 10px)}
+.ribbon{flex-shrink:0;height:40px;background:var(--stripe);color:var(--letter,white);text-transform:uppercase;letter-spacing:.08em;padding:0 22px;font-size:13px}
+.ribbon svg{width:21px;fill:currentColor;transform:rotate(90deg)}
+.ribbon b{font-size:17px;font-weight:600}
+.flight h3{padding:12px 22px;margin:0;line-height:1}
+.flight h3 button{font:600 clamp(20px,2.08vw,28px)/1.08 Ticket,monospace;text-transform:uppercase;letter-spacing:-.055em;cursor:pointer;border:none;background:none;padding:0;text-align:left;color:inherit}
+.manifest{padding:4px 22px 19px}
+.manifest dl{display:flex;gap:8px;margin:0}
+.manifest dl div{border:1px solid #4a4a52;padding:5px 10px;flex:1}
+.manifest dt{font-size:11px;text-transform:uppercase;letter-spacing:.09em}
+.manifest dd{font-weight:600;text-transform:uppercase;font-size:16px;margin:0}
+.manifest p{font:400 14px/1.45 Ticket,monospace;margin:14px 0 18px;color:inherit}
+.boarding{font-size:12px;text-transform:uppercase}
+.barcode{width:39%;height:40px}
+.souvenir{padding:15px 19px 19px;display:flex;flex:1;flex-direction:column;justify-content:space-between;text-transform:uppercase;font-size:18px}
+.souvenir svg{width:100%;height:105px;stroke:var(--line-art,var(--stripe));stroke-width:1.15;fill:none}
+.souvenir canvas{width:100%}
+@media(prefers-reduced-motion:no-preference){.ready:not(.flat) .flight{transition:transform .32s cubic-bezier(.23,.82,.28,1)}}
+@media(max-width:740px){
+ .wallet{max-width:460px;padding:0 3px}
+ .wallet-tools{font-size:17px}
+ .flight{display:block;--lean:-.45deg}
+ .flight .paper,.flight .coupon{border-radius:13px 13px 0 0;mask:radial-gradient(circle at 0 100%,transparent 8px,#000 9px) left/51% 100% no-repeat,radial-gradient(circle at 100% 100%,transparent 8px,#000 9px) right/51% 100% no-repeat}
+ .flight .coupon{border-radius:0 0 13px 13px;mask:radial-gradient(circle at 0 0,transparent 8px,#000 9px) left/51% 100% no-repeat,radial-gradient(circle at 100% 0,transparent 8px,#000 9px) right/51% 100% no-repeat}
+ .flight:after,.coupon .ribbon,.boarding{display:none}
+ .ribbon{height:37px;padding:0 13px;font-size:11px;letter-spacing:.015em}
+ .ribbon b{font-size:13px}
+ .flight h3{padding:11px 14px}
+ .flight h3 button{font-size:clamp(16px,4.7vw,21px)}
+ .manifest{padding:0 14px 1px}
+ .manifest dd{font-size:14px}
+ .manifest p{font-size:13px}
+ .souvenir{margin:0 12px;padding:10px 2px;display:grid;grid-template-columns:34% 58%;align-items:center;border-top:2px dashed #878478}
+ .souvenir strong{display:none}
+ .souvenir svg{height:62px}
+}
+@media print{.ready.journeys{height:auto!important}.ready:not(.flat) .flight{position:relative;transform:none;break-inside:avoid;margin-bottom:18px}.wallet-tools button{display:none}}
+
+.ready:not(.flat) .flight:not(.front) .manifest,.ready:not(.flat) .flight:not(.front) .souvenir svg,.ready:not(.flat) .flight:not(.front) .souvenir canvas{visibility:hidden}
+/* Hidden paper must not protrude below shorter tickets at the foot of the stack. */
+@media screen{
+ .ready:not(.flat) .flight:not(.front){height:calc(var(--edge) + 18px);overflow:hidden}
+ .ready:not(.flat) .flight:last-child:not(.front){height:var(--edge)}
+ .ready:not(.flat) .flight:not(.front) .souvenir{border-color:transparent}
+}
+.flight:not(.front) h3 button{font-size:clamp(19px,1.8vw,25px)}
+.ready:not(.flat) .flight:not(.front) .souvenir strong{font-size:14px}
+@media(max-width:740px){.flight:not(.front) h3 button{font-size:clamp(16px,4.7vw,21px)}}
+
+main:has(.wallet) .page-head{max-width:912px;margin-inline:auto;padding:36px 10px 28px;display:block}
+main:has(.wallet) .page-head .c3{width:auto;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 20px}
+main:has(.wallet) .page-head h1{font-size:clamp(36px,4vw,62px)}
+main:has(.wallet) .page-head .lead{font-size:18px;line-height:1.4;margin:0;grid-area:2/1;max-width:48ch}
+main:has(.wallet) .page-head .btn{margin:0;grid-area:1/2/3/3;background:#282929;border-color:#282929}
+main [aria-labelledby=b-timeline]{padding-block:28px}
+@media(max-width:740px){
+ main:has(.wallet) .page-head{padding:26px 3px 20px;max-width:460px}
+ main:has(.wallet) .page-head .lead{grid-column:1/-1;font-size:16px}
+ main:has(.wallet) .page-head .btn{grid-row:1;background:none;color:#282929;text-decoration:underline;text-underline-offset:4px;font-size:14px;padding:0;border:none}
+ main [aria-labelledby=b-timeline]{padding-top:14px}
+}
+@media print{.ready:not(.flat) .flight:not(.front) *{visibility:visible!important}.journeys.ready .flight{height:auto!important;overflow:visible!important}}
+
+/* A color belongs to the issuer, even when the timeline is reordered. */
+.flight[data-issuer="Samsung"]{--stripe:#153eaa}
+.flight[data-issuer="Mercedes-Benz"]{--stripe:#292b2c}
+.flight[data-issuer="Georgia Tech"]{--stripe:#efc653;--letter:#18262e;--line-art:#715313}
+.flight[data-issuer="IBM"]{--stripe:#135782}
+.flight[data-issuer="Snaptrude"]{--stripe:#12614c}
+.flight[data-issuer="UniAcco"]{--stripe:#ba382b}
+.flight[data-issuer="TU Dresden"]{--stripe:#173a59}
+.flight[data-issuer="IIT Roorkee"]{--stripe:#883948}
+.flight .ribbon b{display:flex;align-items:center;gap:9px;white-space:nowrap;font:600 16px/1 var(--font);text-transform:none;letter-spacing:-.015em}
+.ribbon b img{height:22px;width:auto;max-width:130px;object-fit:contain;filter:brightness(0) invert(1)}
+[data-issuer="Samsung"] .ribbon img{height:24px}
+[data-issuer="Georgia Tech"] .ribbon img{height:39px;filter:brightness(.27)}
+[data-issuer="TU Dresden"] .ribbon img{height:37px}
+[data-issuer="UniAcco"] .ribbon img{height:21px}
+[data-issuer="Mercedes-Benz"] .ribbon img,[data-issuer="IIT Roorkee"] .ribbon img{height:27px;filter:none}
+@media(max-width:740px){
+ .flight .ribbon b{font-size:13px;gap:6px}
+ .flight .ribbon img{max-width:99px;height:18px}
+ .flight[data-issuer="Georgia Tech"] .ribbon img{height:30px}
+ .flight[data-issuer="TU Dresden"] .ribbon img{height:33px}
+ .flight:is([data-issuer="Mercedes-Benz"],[data-issuer="IIT Roorkee"]) .ribbon img{height:24px}
+}
+
+[data-issuer="Mercedes-Benz"] .ribbon img{filter:invert(1) contrast(1.6) brightness(1.7);mix-blend-mode:screen}
+</style><link rel="stylesheet" href="assets/studio/end.css">  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Resume · Niraj Kamal Karunanidhi">
+  <link rel="canonical" href="https://nirajkamal.github.io/resume.html">
+  <meta property="og:url" content="https://nirajkamal.github.io/resume.html">
+  <meta property="og:image" content="https://nirajkamal.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:description" content="Resume of Niraj Kamal Karunanidhi as a one-page PDF, with a short timeline of study, work and talks.">
+</head>
+<body id="top">
+<div class="page">
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-id" href="index.html" aria-label="Niraj Kamal Karunanidhi, home">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>
+        <span>Niraj Kamal Karunanidhi</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="work.html">Work</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="resume.html" aria-current="page">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="row page-head">
+        <div class="c3">
+          <h1>Resume</h1>
+          <p class="lead">From architecture at IIT Roorkee to machine learning in Mountain View.</p>
+          <a class="btn btn--solid" href="assets/resume/Niraj_Kamal_Resume.pdf" download>Download PDF</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Study and work -->
+    <div class="wrap">
+      <section class="band row" aria-labelledby="b-timeline">
+        <h2 class="band-name" id="b-timeline"><b>Timeline</b> Work and education</h2>
+        <div class="c3 flush">
+          <div class="wallet"><div class="wallet-tools"><span>Work and education</span><button type="button" class="flat-list">List view</button></div>
+    <ol class="journeys"><li class="flight" data-issuer="Samsung">
+        <div class="paper">
+          <div class="ribbon"><b><img src="assets/studio/samsung.svg" alt="Samsung"></b><span>Mountain View</span></div>
+          <h3><button type="button" aria-controls="journey-1" aria-label="ML research engineer, Mountain View, Oct 2026 now">ML research engineer</button></h3>
+          <div id="journey-1" class="manifest"><dl><div><dt>From</dt><dd>Oct 2026</dd></div><div><dt>Until</dt><dd>Present</dd></div></dl><p>Samsung Research America, Advanced Intelligence Lab, Mountain View. Proactive agents.</p>
+          <div class="boarding"><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas><span>Karunanidhi / Niraj Kamal</span></div></div>
+        </div>
+        <div class="coupon" aria-hidden="true">
+          <div class="ribbon">01 / 09 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 2Q12 0 13 2L14 9 22 14V16L14 13 13 19 16 21V23L12 22 8 23V21L11 19 10 13 2 16V14L10 9Z"></path></svg></div>
+          <div class="souvenir"><strong>Mountain View</strong><svg aria-hidden="true" class="place-art" viewBox="0 0 100 62"><path d="M3 48L28 16 38 28 52 8 89 48M18 48L39 27M21 25L29 29 33 23M41 24L52 19 61 24 66 23M44 48L69 30 96 48M7 53H93M20 58H78"></path></svg><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas></div>
+        </div></li><li class="flight" data-issuer="Mercedes-Benz">
+        <div class="paper">
+          <div class="ribbon"><b><img src="assets/studio/Mercedes_logo.png" alt="">Mercedes-Benz</b><span>San Jose</span></div>
+          <h3><button type="button" aria-controls="journey-2" aria-label="Machine learning intern, San Jose, Jan 2026 May 2026">Machine learning intern</button></h3>
+          <div id="journey-2" class="manifest"><dl><div><dt>From</dt><dd>Jan 2026</dd></div><div><dt>Until</dt><dd>May 2026</dd></div></dl><p>Mercedes-Benz Research and Development, San Jose. Autonomous driving.</p>
+          <div class="boarding"><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas><span>Karunanidhi / Niraj Kamal</span></div></div>
+        </div>
+        <div class="coupon" aria-hidden="true">
+          <div class="ribbon">02 / 09 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 2Q12 0 13 2L14 9 22 14V16L14 13 13 19 16 21V23L12 22 8 23V21L11 19 10 13 2 16V14L10 9Z"></path></svg></div>
+          <div class="souvenir"><strong>San Jose</strong><svg aria-hidden="true" class="place-art" viewBox="0 0 100 62"><path d="M4 48H96M9 48V35H26V48M29 48V24H44V48M33 24V19H40V24M48 48V31H65V48M74 48Q82 32 76 14M76 14Q64 4 59 21Q65 14 76 14Q83 1 94 16Q84 11 76 14Q91 16 90 28M76 14Q73 28 66 26M4 29L21 20 27 23M19 54H86"></path></svg><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas></div>
+        </div></li><li class="flight" data-issuer="Georgia Tech">
+        <div class="paper">
+          <div class="ribbon"><b><img src="assets/studio/georgia_tech_logo.png" alt="Georgia Tech"></b><span>Graduate study</span></div>
+          <h3><button type="button" aria-controls="journey-3" aria-label="MS Computer Science, Georgia Tech, Aug 2024 Aug 2026">MS Computer Science</button></h3>
+          <div id="journey-3" class="manifest"><dl><div><dt>From</dt><dd>Aug 2024</dd></div><div><dt>Until</dt><dd>Aug 2026</dd></div></dl><p>Georgia Institute of Technology, computational perception and robotics. Head TA for CS 6492, TA for CS 7650 (NLP), graduate research assistant in the Shape Computation Lab.</p>
+          <div class="boarding"><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas><span>Karunanidhi / Niraj Kamal</span></div></div>
+        </div>
+        <div class="coupon" aria-hidden="true">
+          <div class="ribbon">03 / 09 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 2Q12 0 13 2L14 9 22 14V16L14 13 13 19 16 21V23L12 22 8 23V21L11 19 10 13 2 16V14L10 9Z"></path></svg></div>
+          <div class="souvenir"><strong>MSCS</strong><svg aria-hidden="true" class="place-art" viewBox="0 0 100 62"><path d="M5 50H95M9 50V36L35 29V50M65 50V29L91 36V50M39 50V21H61V50M35 21L50 4 65 21ZM47 50V40Q50 35 53 40V50M54 29A4 4 0 1 1 46 29A4 4 0 1 1 54 29M50 27V29L52 30M17 39V46M25 37V46M75 37V46M83 39V46M17 55H83"></path></svg><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas></div>
+        </div></li><li class="flight" data-issuer="IBM">
+        <div class="paper">
+          <div class="ribbon"><b><img src="assets/studio/ibm_logo.svg" alt="IBM"></b><span>Raleigh</span></div>
+          <h3><button type="button" aria-controls="journey-4" aria-label="Open source AI research intern, Raleigh, May 2025 Aug 2025">Open source AI research intern</button></h3>
+          <div id="journey-4" class="manifest"><dl><div><dt>From</dt><dd>May 2025</dd></div><div><dt>Until</dt><dd>Aug 2025</dd></div></dl><p>IBM Research, Raleigh. Lessons and labs for the PyTorch Associate certification course by IBM and the PyTorch Foundation; second place in the PyTorch Docathon 2025.</p>
+          <div class="boarding"><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas><span>Karunanidhi / Niraj Kamal</span></div></div>
+        </div>
+        <div class="coupon" aria-hidden="true">
+          <div class="ribbon">04 / 09 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 2Q12 0 13 2L14 9 22 14V16L14 13 13 19 16 21V23L12 22 8 23V21L11 19 10 13 2 16V14L10 9Z"></path></svg></div>
+          <div class="souvenir"><strong>Raleigh</strong><svg aria-hidden="true" class="place-art" viewBox="0 0 100 62"><path d="M5 50H95M18 49V27M11 34Q0 29 9 22Q6 10 18 10Q31 9 28 23Q37 35 19 34M33 49V30H72V49M30 30L52 20 75 30ZM42 24Q42 11 52 11Q62 11 62 24M52 11V6M39 34V46M48 34V46M57 34V46M66 34V46M83 49V25M76 36L83 14 92 36ZM23 55H78"></path></svg><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas></div>
+        </div></li><li class="flight" data-issuer="Mercedes-Benz">
+        <div class="paper">
+          <div class="ribbon"><b><img src="assets/studio/Mercedes_logo.png" alt="">Mercedes-Benz</b><span>Bangalore</span></div>
+          <h3><button type="button" aria-controls="journey-5" aria-label="Software development engineer, Bangalore, Dec 2022 Jul 2024">Software development engineer</button></h3>
+          <div id="journey-5" class="manifest"><dl><div><dt>From</dt><dd>Dec 2022</dd></div><div><dt>Until</dt><dd>Jul 2024</dd></div></dl><p>Mercedes-Benz Research and Development, Bangalore. Autonomous driving; Bronze Star award.</p>
+          <div class="boarding"><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas><span>Karunanidhi / Niraj Kamal</span></div></div>
+        </div>
+        <div class="coupon" aria-hidden="true">
+          <div class="ribbon">05 / 09 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 2Q12 0 13 2L14 9 22 14V16L14 13 13 19 16 21V23L12 22 8 23V21L11 19 10 13 2 16V14L10 9Z"></path></svg></div>
+          <div class="souvenir"><strong>Bangalore</strong><svg aria-hidden="true" class="place-art" viewBox="0 0 100 62"><path d="M4 51H96M14 51V32H86V51M24 32L50 14 76 32ZM14 32V20M86 32V20M40 20Q36 12 50 6Q64 12 60 20M50 6V2M24 36V47M34 36V47M44 36V47M56 36V47M66 36V47M76 36V47M6 26L14 16 22 26ZM78 26L86 16 94 26ZM12 56H88"></path></svg><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas></div>
+        </div></li><li class="flight" data-issuer="Snaptrude">
+        <div class="paper">
+          <div class="ribbon"><b><img src="assets/studio/snaptrude.svg" alt="Snaptrude"></b><span>Bangalore</span></div>
+          <h3><button type="button" aria-controls="journey-6" aria-label="Product manager and data scientist, Bangalore, May 2022 Oct 2022">Product manager and data scientist</button></h3>
+          <div id="journey-6" class="manifest"><dl><div><dt>From</dt><dd>May 2022</dd></div><div><dt>Until</dt><dd>Oct 2022</dd></div></dl><p>Snaptrude, Bangalore. Building energy prediction.</p>
+          <div class="boarding"><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas><span>Karunanidhi / Niraj Kamal</span></div></div>
+        </div>
+        <div class="coupon" aria-hidden="true">
+          <div class="ribbon">06 / 09 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 2Q12 0 13 2L14 9 22 14V16L14 13 13 19 16 21V23L12 22 8 23V21L11 19 10 13 2 16V14L10 9Z"></path></svg></div>
+          <div class="souvenir"><strong>Bangalore</strong><svg aria-hidden="true" class="place-art" viewBox="0 0 100 62"><path d="M4 51H96M14 51V32H86V51M24 32L50 14 76 32ZM14 32V20M86 32V20M40 20Q36 12 50 6Q64 12 60 20M50 6V2M24 36V47M34 36V47M44 36V47M56 36V47M66 36V47M76 36V47M6 26L14 16 22 26ZM78 26L86 16 94 26ZM12 56H88"></path></svg><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas></div>
+        </div></li><li class="flight" data-issuer="UniAcco">
+        <div class="paper">
+          <div class="ribbon"><b><img src="assets/studio/uniacco.svg" alt="">UniAcco</b><span>Mumbai</span></div>
+          <h3><button type="button" aria-controls="journey-7" aria-label="Product analyst, Mumbai, Jul 2021 May 2022">Product analyst</button></h3>
+          <div id="journey-7" class="manifest"><dl><div><dt>From</dt><dd>Jul 2021</dd></div><div><dt>Until</dt><dd>May 2022</dd></div></dl><p>UniAcco, Mumbai.</p>
+          <div class="boarding"><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas><span>Karunanidhi / Niraj Kamal</span></div></div>
+        </div>
+        <div class="coupon" aria-hidden="true">
+          <div class="ribbon">07 / 09 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 2Q12 0 13 2L14 9 22 14V16L14 13 13 19 16 21V23L12 22 8 23V21L11 19 10 13 2 16V14L10 9Z"></path></svg></div>
+          <div class="souvenir"><strong>Mumbai</strong><svg aria-hidden="true" class="place-art" viewBox="0 0 100 62"><path d="M7 50H93M16 50V20H29V50M71 50V20H84V50M29 50V15H71V50M38 50V37Q38 29 50 24Q62 29 62 37V50M13 20L22 11 32 20M68 20L78 11 87 20M28 15H72M40 15Q40 5 50 5Q60 5 60 15M5 56Q15 51 25 56T45 56T65 56T85 56"></path></svg><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas></div>
+        </div></li><li class="flight" data-issuer="TU Dresden">
+        <div class="paper">
+          <div class="ribbon"><b><img src="assets/studio/tu_dresden_logo.png" alt="TU Dresden"></b><span>Dresden</span></div>
+          <h3><button type="button" aria-controls="journey-8" aria-label="DAAD research exchange, Dresden, 2020 ">DAAD research exchange</button></h3>
+          <div id="journey-8" class="manifest"><dl><div><dt>Year</dt><dd>2020</dd></div></dl><p>TU Dresden.</p>
+          <div class="boarding"><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas><span>Karunanidhi / Niraj Kamal</span></div></div>
+        </div>
+        <div class="coupon" aria-hidden="true">
+          <div class="ribbon">08 / 09 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 2Q12 0 13 2L14 9 22 14V16L14 13 13 19 16 21V23L12 22 8 23V21L11 19 10 13 2 16V14L10 9Z"></path></svg></div>
+          <div class="souvenir"><strong>Dresden</strong><svg aria-hidden="true" class="place-art" viewBox="0 0 100 62"><path d="M4 46H96M10 46V31H27V46M30 46V30H69V46M37 30Q33 21 45 13V9H55V13Q67 21 63 30M50 9V3M44 46V40A6 6 0 0 1 56 40V46M73 46V23L79 8 85 23V46M5 55Q18 42 31 55Q44 42 57 55Q70 42 83 55H95"></path></svg><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas></div>
+        </div></li><li class="flight" data-issuer="IIT Roorkee">
+        <div class="paper">
+          <div class="ribbon"><b><img src="assets/studio/iit_roorkee_logo.png" alt="">IIT Roorkee</b><span>Roorkee</span></div>
+          <h3><button type="button" aria-controls="journey-9" aria-label="Bachelor of Architecture and Planning, Roorkee, 2016 2021">Bachelor of Architecture and Planning</button></h3>
+          <div id="journey-9" class="manifest"><dl><div><dt>From</dt><dd>2016</dd></div><div><dt>Until</dt><dd>2021</dd></div></dl><p>IIT Roorkee. Gold medal in the computer vision track of the Inter IIT Tech Meet; Heritage Award three years running.</p>
+          <div class="boarding"><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas><span>Karunanidhi / Niraj Kamal</span></div></div>
+        </div>
+        <div class="coupon" aria-hidden="true">
+          <div class="ribbon">09 / 09 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 2Q12 0 13 2L14 9 22 14V16L14 13 13 19 16 21V23L12 22 8 23V21L11 19 10 13 2 16V14L10 9Z"></path></svg></div>
+          <div class="souvenir"><strong>Roorkee</strong><svg aria-hidden="true" class="place-art" viewBox="0 0 100 62"><path d="M4 49H96M7 49V28H29M71 28H93V49M23 28L50 15 77 28ZM30 30V47M40 30V47M50 30V47M60 30V47M70 30V47M38 20Q38 5 50 5Q62 5 62 20M50 5V2M14 33V42M21 33V42M79 33V42M86 33V42M14 54H86"></path></svg><canvas class="barcode" width="420" height="76" aria-hidden="true"></canvas></div>
+        </div></li></ol></div><script defer src="assets/studio/wallet.js"></script>
+        </div>
+      </section>
+    </div>
+
+    <!-- Talks -->
+    <div class="wrap">
+      <section class="band row" aria-labelledby="b-talks">
+        <h2 class="band-name" id="b-talks"><b>Talks</b> Selected appearances</h2>
+        <div class="c3 flush">
+          <ol class="entries timeline">
+            <li class="entry">
+              <div class="entry-head"><p class="mono period">Aug 2025</p></div>
+              <div class="entry-body">
+                <h3>PyTorch and foundation models</h3>
+                <p>Lightning talk at Georgia Tech Dev-Day, hosted by IBM in the Klaus research wing.</p>
+              </div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="mono period">Mar 2025</p></div>
+              <div class="entry-body">
+                <h3>Autonomous driving and data science</h3>
+                <p>Tech talk for the Mehta Family School of Data Science at IIT Roorkee.</p>
+              </div>
+            </li>
+            <li class="entry">
+              <div class="entry-head"><p class="mono period">Mar 2024</p></div>
+              <div class="entry-body">
+                <h3>Driving the autonomous future</h3>
+                <p>Keynote at Cognizance, IIT Roorkee, on perception and the problems of deploying autonomous driving on real roads.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </div>
+
+    <!-- The document -->
+    <div class="wrap">
+      <section class="band row" aria-labelledby="b-pdf">
+        <h2 class="band-name" id="b-pdf"><b>Document</b> One page, US letter</h2>
+        <div class="c3">
+          <figure class="figure">
+            <object class="pdf" data="assets/resume/Niraj_Kamal_Resume.pdf#view=FitH" type="application/pdf" aria-label="Resume of Niraj Kamal Karunanidhi, PDF">
+              <p class="pdf-fallback">This browser cannot show the PDF inline. <a href="assets/resume/Niraj_Kamal_Resume.pdf">Open the resume PDF</a> instead.</p>
+            </object>
+            <figcaption>If the page above stays blank, <a href="assets/resume/Niraj_Kamal_Resume.pdf">open the PDF in its own tab</a>.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="desk-end">
+<div class="desk-name"><a href="index.html">Niraj Kamal Karunanidhi</a>
+<p>Software engineer with a background in architecture.</p></div>
+<nav aria-label="Contact"><a href="https://github.com/nirajkamal">GitHub</a><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a><a href="assets/resume/Niraj_Kamal_Resume.pdf">Email in resume</a></nav>
+<a class="tile-link" href="research.html#rotation" aria-label="Explore the two-layer mechanism"><svg aria-hidden="true" viewBox="0 0 275 100"><rect x="8" y="11" width="32" height="32" style="transform:rotate(-3deg)" fill="#909090"/><rect x="53" y="11" width="32" height="32" style="transform:rotate(9deg)" fill="#a2a2a2"/><rect x="98" y="11" width="32" height="32" style="transform:rotate(-15deg)" fill="#b9b9b9"/><rect x="143" y="11" width="32" height="32" style="transform:rotate(21deg)" fill="#cfcfcf"/><rect x="188" y="11" width="32" height="32" style="transform:rotate(-27deg)" fill="#dedede"/><rect x="233" y="11" width="32" height="32" style="transform:rotate(33deg)" fill="#f7f7f7"/><rect x="8" y="56" width="32" height="32" style="transform:rotate(3deg)" fill="#909090"/><rect x="53" y="56" width="32" height="32" style="transform:rotate(-9deg)" fill="#a2a2a2"/><rect x="98" y="56" width="32" height="32" style="transform:rotate(15deg)" fill="#b9b9b9"/><rect x="143" y="56" width="32" height="32" style="transform:rotate(-21deg)" fill="#cfcfcf"/><rect x="188" y="56" width="32" height="32" style="transform:rotate(27deg)" fill="#dedede"/><rect x="233" y="56" width="32" height="32" style="transform:rotate(-33deg)" fill="#f7f7f7"/></svg></a>
+<nav aria-label="Footer"><a href="work.html">Work</a><a href="writing.html">Writing</a><a href="research.html">Research</a><a href="resume.html">Resume</a><a href="work.html?view=objects">Object library</a><a href="dresden.html">TU Dresden projects</a><a href="archive/index.html">Architecture archive</a></nav><a class="to-top" href="#top">Back to top</a>
+</footer>
+</div>
+<script src="assets/search.js" defer></script>
+<script src="assets/mat.js" defer></script>
+<script src="assets/staging-feedback.js" defer></script>
+</body>
+</html>

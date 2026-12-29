@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · Niraj Kamal Karunanidhi</title>
+  <meta name="description" content="Papers, projects and talks by Niraj Kamal Karunanidhi, including a preprint on kirigami derived from auxetic mechanisms.">
+  <link rel="stylesheet" href="assets/system.css">
+  <style>
+    .page-head { padding-block: var(--s8) var(--s6); }
+    .page-head .lead { margin-top: var(--s5); max-width: 40ch; }
+
+    .sec { position: relative; z-index: 1; padding-block: var(--s7); }
+    .sec > .wrap > h2 { padding-inline: var(--cell); font-size: var(--t-section); letter-spacing: -0.025em; }
+
+    /* cards sit on the page edges, as on Home and Work; their words start one cell in */
+    .sheets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--s5);
+      margin-top: var(--s6);
+    }
+
+    .sheets .media { aspect-ratio: 16 / 10; }
+    .sheets .media.fit { background: var(--surface); }
+    .sheets .media.fit img { object-fit: contain; padding: var(--s4); }
+    .sheets .media.sheet-ground { background: #e7e5df; }
+    .sheets .media.sheet-ground img { object-fit: contain; padding: var(--s3); }
+
+    /* every research card carries its type tag top right, as on Work and Home (D58) */
+    .sheet-card { position: relative; }
+
+    .notes {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--s5);
+      margin-top: var(--s6);
+    }
+
+    .notes.three { grid-template-columns: repeat(3, 1fr); }
+    .notes .card-body { display: flex; flex-direction: column; flex: 1; }
+    .notes h3 { font-size: 1.125rem; }
+    .notes .draft-note { margin-top: var(--s4); }
+    .notes .more { margin-top: auto; padding-top: var(--s4); font-weight: 500; }
+    .notes .card:target { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+
+    .jumps { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin-top: var(--s5); padding: 0; list-style: none; font-weight: 500; }
+    .jumps a { display: inline-block; padding-block: 10px; }  /* 44 px to tap */
+
+    /* threads are not publications: plain ruled rows, not paper cards */
+    .threads { margin: var(--s5) var(--cell) 0; padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
+    .threads li { border-bottom: 1px solid var(--line); }
+    .threads li > a, .threads li > div {
+      display: grid;
+      /* name in the first column, words across the next two, the source in the last:
+         every gap straddles a guide line (--guide-gap) */
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--s1) var(--guide-gap);
+      align-items: baseline;
+      padding-block: var(--s4);
+      text-decoration: none;
+    }
+    .threads b { font-weight: 600; font-size: 1.125rem; }
+    .threads li > a:hover b { text-decoration: underline; }
+    .threads span { grid-column: span 2; color: var(--ink-2); }
+    .threads i { font-style: normal; font-size: var(--t-meta); color: var(--ink-2); text-align: right; }
+    .threads .draft-note { margin: 0 0 var(--s4); }
+
+
+    @media (max-width: 860px) {
+      .threads li > a, .threads li > div { grid-template-columns: 1fr; gap: var(--s1); }
+      .threads span { grid-column: auto; }
+      .threads i { text-align: left; }
+      /* three jump links as an even grid, not two and one */
+      .jumps { display: grid; grid-template-columns: repeat(2, max-content); gap: 0 var(--s6); }
+    }
+
+
+    @media (max-width: 1000px) {
+      .notes, .notes.three { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .sheets, .notes, .notes.three { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .nav-id span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+    }
+  </style>
+<style>#threads li>:is(a,div) {display:grid;grid-template-columns:132px minmax(0,1fr) 1.35fr .64fr;align-items:center;gap:20px}
+#threads .plate {width:100%;height:86px;object-fit:cover;border-radius:5px;background:#f4efe7}
+#threads li:last-child .plate {object-fit:contain;background:white}
+#threads li span {grid-column:auto;overflow-wrap:anywhere}
+#talks .plate {display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#f4f2ef}
+#talks .card {overflow:hidden;display:flex;flex-direction:column}
+@media(max-width:900px){
+ #threads li>:is(a,div){grid-template-columns:26% minmax(0,1fr);gap:6px 14px}
+ #threads .plate{grid-row:1/4;height:auto;aspect-ratio:1.12;align-self:start}
+ #threads li i {text-align:left}
+ #threads li b {font-size:16px}
+ #threads li span {font-size:14px}
+}
+#talks .card{position:relative}
+#talks .card-body{position:static}
+#talks .card a:first-of-type::after{position:absolute;content:'';inset:0}
+#talks .card a+a{position:relative;z-index:2}
+#talks .card:has(a):hover,#talks .card:focus-within{box-shadow:0 6px 18px #18152021}
+
+main:has(.mechanism) .page-head{display:grid;grid-template-columns:.91fr 1.09fr;align-items:center;gap:6%;padding-block:56px}
+main:has(.mechanism) .page-head .c3{width:auto;grid-column:auto}
+main:has(.mechanism) .page-head h1{font-size:clamp(42px,5.5vw,80px);letter-spacing:-.055em}
+.mechanism{margin:0;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 15px;padding:20px 24px;background:radial-gradient(#d9d0c5 .75px,transparent .8px) 0 0/16px 16px,#f4f0e8;color:#302b40}
+.mesh-label,.mechanism svg,.mechanism figcaption{grid-column:1/-1}
+.mesh-label{display:flex;align-items:center;justify-content:space-between;font-size:18px}
+.mesh-label output{font:600 15px monospace}
+.mechanism label,.mechanism figcaption{font-size:14px}
+.mechanism svg{width:100%;max-height:300px}
+.mechanism input{accent-color:#514382;height:42px;width:100%;min-width:0;cursor:ew-resize}
+.mechanism figcaption{color:#534c5e;line-height:1.4}
+#papers .sheets{display:grid;grid-template-columns:1.18fr 1fr;gap:40px 26px}
+#papers .sheet-card{border:none;background:none;display:block;position:relative}
+#papers .sheet-card .media{border:0;aspect-ratio:1.7;background:#eee9e1}
+#papers .sheet-card .card-body{padding:16px 0 0}
+#papers h3{font-size:clamp(23px,2.3vw,34px);letter-spacing:-.035em;line-height:1.08}
+#papers .card-meta{font-size:14px}
+#papers #paper .media{background:#292929;padding:10px}
+#papers #paper img{object-fit:contain}
+#papers #auxetic .media{background:white}
+#papers .tag{top:10px;right:10px}
+#talks .notes{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
+#talks .card{background:transparent;border:0}
+#talks #talk-cognizance{grid-row:span 2}
+#talks #talk-cognizance h3{font-size:clamp(24px,2.5vw,37px);line-height:1.1;letter-spacing:-.035em}
+#talks .card-body{padding:16px 0}
+#talks .card:not(#talk-cognizance){display:grid;grid-template-columns:34% 1fr;gap:16px;border-top:1px solid #cfcac1;align-items:start}
+#talks .card:not(#talk-cognizance) .plate{margin-top:18px;object-fit:cover}
+#talks .card:has(a):hover{box-shadow:none}
+#talks .card:has(a):hover h3{text-decoration:underline}
+@media(max-width:780px){
+ main:has(.mechanism) .page-head,#papers .sheets,#talks .notes{grid-template-columns:1fr;gap:24px}
+ main:has(.mechanism) .page-head{padding-block:28px}
+ .mechanism{padding:13px}
+ #talks .card:not(#talk-cognizance){grid-template-columns:1fr}
+ #talks .card:not(#talk-cognizance) .plate{margin-top:0}
+ #talks .card-body{padding:8px 0}
+}
+
+@media(max-width:540px){.page-head:has(.mechanism) .jumps{display:flex;font-size:13px;gap:10px;justify-content:space-between}}
+
+.mechanism{padding:20px 24px;background:radial-gradient(#d2d0cb .6px,transparent .8px) 0 0/17px 17px,#f1efea;color:#262626}
+.assembly,.stages{grid-column:1/-1}
+.assembly{position:relative;aspect-ratio:1.49;touch-action:pan-y pinch-zoom;cursor:grab}
+.assembly:active{cursor:grabbing}
+.assembly img,.assembly canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.stages{display:flex;justify-content:center;gap:3px;margin-bottom:6px}
+.stages button{font:500 14px/1.2 var(--font);padding:8px 13px;border:none;cursor:pointer;color:#414047;background:#ffffff91;min-height:42px;border-radius:5px}
+.stages button[aria-pressed=true]{background:#28282a;color:white}
+.mechanism input{accent-color:#292929}
+.mechanism figcaption{color:#464646}
+.mechanism figcaption a{display:inline-block;text-decoration:underline;text-underline-offset:3px}
+.mechanism:not(.interactive) :is(input,label,.stages){display:none}
+@media(max-width:620px){.mechanism{padding:12px}.stages button{font-size:13px;padding:6px;flex:1}.assembly{aspect-ratio:1.24}}
+
+.mesh-label small{font-size:12px;font-weight:400;margin-left:10px;white-space:nowrap}
+@media(max-width:520px){.mesh-label{font-size:16px}.mesh-label small{font-size:11px}.mechanism{scroll-margin-top:80px}}
+</style><link rel="stylesheet" href="assets/studio/end.css">  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23f4f6f3'/%3E%3Cg fill='none' stroke='%2316211e' stroke-width='1.5'%3E%3Crect x='2.2' y='2.2' width='7.6' height='7.6' transform='rotate(-14 6 6)'/%3E%3Crect x='12.2' y='2.2' width='7.6' height='7.6' transform='rotate(14 16 6)'/%3E%3Crect x='2.2' y='12.2' width='7.6' height='7.6' transform='rotate(14 6 16)'/%3E%3Crect x='12.2' y='12.2' width='7.6' height='7.6' transform='rotate(-14 16 16)'/%3E%3C/g%3E%3C/svg%3E">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Research · Niraj Kamal Karunanidhi">
+  <link rel="canonical" href="https://nirajkamal.github.io/research.html">
+  <meta property="og:url" content="https://nirajkamal.github.io/research.html">
+  <meta property="og:image" content="https://nirajkamal.github.io/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:description" content="Papers, projects and talks by Niraj Kamal Karunanidhi, including a preprint on kirigami derived from auxetic mechanisms.">
+</head>
+<body id="top">
+<div class="page">
+  <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="nav-id" href="index.html" aria-label="Niraj Kamal Karunanidhi, home">
+        <svg viewBox="0 0 22 22" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.2" y="2.2" width="7.6" height="7.6" transform="rotate(-14 6 6)"/><rect x="12.2" y="2.2" width="7.6" height="7.6" transform="rotate(14 16 6)"/><rect x="2.2" y="12.2" width="7.6" height="7.6" transform="rotate(14 6 16)"/><rect x="12.2" y="12.2" width="7.6" height="7.6" transform="rotate(-14 16 16)"/></g></svg>
+        <span>Niraj Kamal Karunanidhi</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="work.html">Work</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="writing.html">Writing</a></li>
+        <li><a href="resume.html">Resume</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="row page-head">
+        <div class="c3">
+          <h1>Research</h1>
+          <p class="lead">My research is on robotics and computational geometry, including kirigami and auxetic mechanisms. My earlier projects cover computational energy optimization for buildings, and city planning.</p>
+          <ul class="jumps" aria-label="On this page"><li><a href="#papers">Papers and projects</a></li><li><a href="#threads">Other projects</a></li><li><a href="#talks">Talks</a></li></ul>
+        </div><figure class="mechanism" id="rotation">
+<div class="mesh-label"><b>Two-layer Kagome mechanism</b><small>Drag to rotate</small></div>
+<div class="assembly" tabindex="0" role="group" aria-label="Three-dimensional diagram of the two layers. Drag sideways or use left and right arrows to rotate.">
+<img alt="Two-layer expansion and contraction, from the published paper" src="assets/research/auxetic/fig10-two-layer-bend.png">
+</div>
+<div class="stages"><button type="button" aria-pressed="true">Layers apart</button><button type="button" aria-pressed="false">Assembled</button><button type="button" aria-pressed="false">Side view</button></div>
+<label for="theta">Flat</label><input id="theta" aria-label="Illustrative bending of the stacked layers" type="range" min="0" max="100" value="72"><label for="theta">Bent</label>
+<figcaption>In this schematic, the top layer expands as the bottom layer contracts. Together they bend. <a href="assets/research/auxetic/fig10-two-layer-bend.png">Figure 10 from the paper</a></figcaption>
+</figure><script type="module" src="assets/studio/rotation.js"></script>
+      </div>
+    </div>
+
+    <section class="sec" id="papers" aria-labelledby="papers-h" style="padding-top: 0">
+      <div class="wrap">
+        <h2 id="papers-h">Papers and projects</h2>
+        <div class="sheets">
+          <a class="card sheet-card" id="paper" href="projects/kirigami.html">
+            <span class="tag">Paper</span>
+            <div class="media fit"><img src="assets/research/kirigami-fig20-prototype.png" width="409" height="312" alt="Four photographs of a folded paper kirigami prototype with servo wires."></div>
+            <div class="card-body">
+              <p class="card-meta">Preprint, arXiv, December 2026</p>
+              <h3>Programmable geometry using kirigami</h3>
+              <p>One actuated hinge carries a flat sheet to a chosen shape.</p>
+            </div>
+          </a>
+          <a class="card sheet-card" id="auxetic" href="projects/auxetic-mechanisms.html">
+            <span class="tag">Paper</span>
+            <div class="media"><img src="assets/dresden/adam-auxetic-tessellation.jpg" width="1216" height="952" loading="lazy" alt="An auxetic tessellation of pink quadrilateral plates opening into a curved outline."></div>
+            <div class="card-body">
+              <p class="card-meta">Journal of Materials Science, 2023</p>
+              <h3>Multi-layered auxetic mechanisms</h3>
+              <p>Stacked layers whose pairing decides scale and curvature.</p>
+            </div>
+          </a>
+          <a class="card sheet-card" id="humanscapes" href="blog/humanscapes.html">
+            <span class="tag">Paper</span>
+            <div class="media"><img src="assets/research/humanscapes/building.jpg" width="1713" height="960" loading="lazy" alt="Three-storey apartment buildings in brick and concrete with vaulted roofs, seen across a lawn."></div>
+            <div class="card-body">
+              <p class="card-meta">PLEA 2022, Santiago</p>
+              <h3>Humanscapes Habitat</h3>
+              <p>Thirteen months of measurements in occupied apartments in Auroville.</p>
+            </div>
+          </a>
+          <a class="card sheet-card" id="destech" href="projects/destech.html">
+            <span class="tag">Project</span>
+            <div class="media sheet-ground"><img src="assets/research/destech/city-model.jpg" width="1800" height="1329" loading="lazy" alt="Isometric drawing of a city block with an elevated train, a hospital, factories, a stacked farm and houses."></div>
+            <div class="card-body">
+              <p class="card-meta">DesTech Challenge 2017</p>
+              <h3>DESTECH: smart city solutions</h3>
+              <p>Services for a city that plans with its own data.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="threads" aria-labelledby="threads-h">
+      <div class="wrap">
+        <h2 id="threads-h">Other projects</h2>
+        <ul class="threads merged-rows">
+          <li><a href="blog/campus-sustainability.html"><img class="plate" src="assets/projects/campus-sustainability/lab-test-bench.jpg" alt="Occupancy sensor test bench"><b>Campus Sustainability Challenge</b><span>Low-cost occupancy sensing for washrooms, hostel rooms and the library.</span><i>Inter IIT Tech Meet, 2018</i></a></li>
+          <li><a href="projects/origami-robot.html"><img class="plate" src="assets/projects/origami-robot/lead-three-robots.jpg" alt="Three folded walking robots"><b>Origami robot</b><span>Folded mechanisms that walk and change shape.</span><i>From 2016</i></a></li>
+          <li><a href="blog/shape-grammars.html"><svg aria-label="A rule that puts a turned square inside a square, and the nest of squares made by applying it six times." class="plate" role="img" viewBox="0 0 480 300"><text fill="#222222" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" text-anchor="start" x="36" y="72">rule</text><polygon fill="#d9d9d5" points="36.0,98.0 92.0,98.0 92.0,154.0 36.0,154.0"></polygon><path d="M100 126 H126 M120 121 L126 126 L120 131" fill="none" stroke="#666666" stroke-width="0.9"></path><polygon fill="#d9d9d5" points="134.0,98.0 190.0,98.0 190.0,154.0 134.0,154.0"></polygon><polygon fill="#a8b4f0" points="148.2,98.9 189.1,112.2 175.8,153.1 134.9,139.8"></polygon><text fill="#6b6b6b" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" text-anchor="start" x="36" y="196">match a square,</text><text fill="#6b6b6b" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" text-anchor="start" x="36" y="214">add one inside it</text><text fill="#222222" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="13" text-anchor="start" x="262" y="44">applied six times</text><polygon fill="#d9d9d5" points="252.0,62.0 460.0,62.0 460.0,270.0 252.0,270.0"></polygon><polygon fill="#f3f3f0" points="303.0,62.0 460.0,113.0 409.0,270.0 252.0,219.0"></polygon><polygon fill="#d9d9d5" points="341.5,74.5 447.5,151.5 370.5,257.5 264.5,180.5"></polygon><polygon fill="#f3f3f0" points="367.5,93.4 428.6,177.5 344.5,238.6 283.4,154.5"></polygon><polygon fill="#d9d9d5" points="382.5,114.0 408.0,192.5 329.5,218.0 304.0,139.5"></polygon><polygon fill="#a8b4f0" points="388.7,133.3 388.7,198.7 323.3,198.7 323.3,133.3"></polygon><polygon fill="#2f6fd0" points="388.7,149.3 372.7,198.7 323.3,182.7 339.3,133.3"></polygon></svg><b>Shape grammars and the Shape Machine</b><span>Rules that rewrite drawings, and the machine that applies them.</span><i>Georgia Tech</i></a></li>
+          <li><a href="dresden.html"><img class="plate" src="assets/dresden/adam-prototypes-home-office.jpg" alt="Paper prototypes from Dresden"><b>Research exchange at TU Dresden</b><span>Where the work on programmable materials started.</span><i>DAAD, 2020</i></a></li>
+          <li><div><img class="plate" src="assets/research/kirigami-fig06-program.png" alt="Programmed kirigami pattern"><b>Kirigami and auxetic simulators</b><span>Public forks: <a href="https://github.com/nirajkamal/OrigamiSimulator">OrigamiSimulator</a> and <a href="https://github.com/nirajkamal/bistable-auxetic-surface-structures">bistable-auxetic-surface-structures</a>.</span><i>Code</i></div>
+
+</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="talks" aria-labelledby="talks-h">
+      <div class="wrap">
+        <h2 id="talks-h">Talks</h2>
+        <div class="notes three">
+          <div class="card" id="talk-cognizance"><img class="plate" src="assets/talks/driving/slides/s01.jpg" alt="Driving the Autonomous Future title slide">
+            <div class="card-body">
+              <p class="card-meta">Keynote, Cognizance, IIT Roorkee, March 2024</p>
+              <h3>Driving the autonomous future</h3>
+              <p>Advances in autonomous driving, perception and the problems of real-world deployment.</p>
+              <p class="more"><a href="blog/driving-talk.html">Read the explainer and watch the recording</a></p>
+
+            </div>
+          </div>
+          <div class="card" id="talk-data-science"><img class="plate" src="assets/studio/junction.webp" alt="Illustration of a motion planner at a junction">
+            <div class="card-body">
+              <p class="card-meta">Tech talk, IIT Roorkee, March 2025</p>
+              <h3>Autonomous driving and data science</h3>
+              <p>For the Mehta Family School of Data Science.</p>
+            </div>
+          </div>
+          <div class="card" id="talk-dev-day"><svg class="plate" viewBox="0 0 480 270" role="img" aria-label="Layers of a neural network"><rect width="480" height="270" fill="#27242c"/><path d="M58 75L176 45" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 75L176 105" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 75L176 165" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 75L176 225" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 135L176 45" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 135L176 105" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 135L176 165" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 135L176 225" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 195L176 45" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 195L176 105" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 195L176 165" stroke="#b2a1d4" stroke-width="1.5"/><path d="M58 195L176 225" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 45L296 75" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 45L296 135" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 45L296 195" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 105L296 75" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 105L296 135" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 105L296 195" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 165L296 75" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 165L296 135" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 165L296 195" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 225L296 75" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 225L296 135" stroke="#b2a1d4" stroke-width="1.5"/><path d="M176 225L296 195" stroke="#b2a1d4" stroke-width="1.5"/><path d="M296 75L415 135" stroke="#b2a1d4" stroke-width="1.5"/><path d="M296 135L415 135" stroke="#b2a1d4" stroke-width="1.5"/><path d="M296 195L415 135" stroke="#b2a1d4" stroke-width="1.5"/><circle cx="58" cy="75" r="12" fill="#efad84"/><circle cx="58" cy="135" r="12" fill="#efad84"/><circle cx="58" cy="195" r="12" fill="#efad84"/><circle cx="176" cy="45" r="12" fill="#c4b3e8"/><circle cx="176" cy="105" r="12" fill="#c4b3e8"/><circle cx="176" cy="165" r="12" fill="#c4b3e8"/><circle cx="176" cy="225" r="12" fill="#c4b3e8"/><circle cx="296" cy="75" r="12" fill="#c4b3e8"/><circle cx="296" cy="135" r="12" fill="#c4b3e8"/><circle cx="296" cy="195" r="12" fill="#c4b3e8"/><circle cx="415" cy="135" r="12" fill="#fff0ba"/></svg>
+            <div class="card-body">
+              <p class="card-meta">Lightning talk, Georgia Tech Dev-Day, August 2025</p>
+              <h3>PyTorch and foundation models</h3>
+              <p>Hosted by IBM in the Klaus research wing. <a href="https://github.com/gt-ospo/ibm-dev-day-workshop-2025/blob/2ddaa566a9a1fbfe9b1fe532d7da650f67718763/Dev%20Day%20Workshop/Lightning%20Talks/Niraj%20Kamal%20-%20Pytorch%20Foundation%20-%20GT%20DevDay%20-%202025-08-21.pdf">Slides</a> and the <a href="https://ospo.cc.gatech.edu/ibm-dev-day-workshop-2025/">event page</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="desk-end">
+<div class="desk-name"><a href="index.html">Niraj Kamal Karunanidhi</a>
+<p>Software engineer with a background in architecture.</p></div>
+<nav aria-label="Contact"><a href="https://github.com/nirajkamal">GitHub</a><a href="https://www.linkedin.com/in/niraj-kamal-k-31687212a">LinkedIn</a><a href="assets/resume/Niraj_Kamal_Resume.pdf">Email in resume</a></nav>
+<a class="tile-link" href="research.html#rotation" aria-label="Explore the two-layer mechanism"><svg aria-hidden="true" viewBox="0 0 275 100"><rect x="8" y="11" width="32" height="32" style="transform:rotate(-3deg)" fill="#909090"/><rect x="53" y="11" width="32" height="32" style="transform:rotate(9deg)" fill="#a2a2a2"/><rect x="98" y="11" width="32" height="32" style="transform:rotate(-15deg)" fill="#b9b9b9"/><rect x="143" y="11" width="32" height="32" style="transform:rotate(21deg)" fill="#cfcfcf"/><rect x="188" y="11" width="32" height="32" style="transform:rotate(-27deg)" fill="#dedede"/><rect x="233" y="11" width="32" height="32" style="transform:rotate(33deg)" fill="#f7f7f7"/><rect x="8" y="56" width="32" height="32" style="transform:rotate(3deg)" fill="#909090"/><rect x="53" y="56" width="32" height="32" style="transform:rotate(-9deg)" fill="#a2a2a2"/><rect x="98" y="56" width="32" height="32" style="transform:rotate(15deg)" fill="#b9b9b9"/><rect x="143" y="56" width="32" height="32" style="transform:rotate(-21deg)" fill="#cfcfcf"/><rect x="188" y="56" width="32" height="32" style="transform:rotate(27deg)" fill="#dedede"/><rect x="233" y="56" width="32" height="32" style="transform:rotate(-33deg)" fill="#f7f7f7"/></svg></a>
+<nav aria-label="Footer"><a href="work.html">Work</a><a href="writing.html">Writing</a><a href="research.html">Research</a><a href="resume.html">Resume</a><a href="work.html?view=objects">Object library</a><a href="dresden.html">TU Dresden projects</a><a href="archive/index.html">Architecture archive</a></nav><a class="to-top" href="#top">Back to top</a>
+</footer>
+</div>
+<script src="assets/search.js" defer></script>
+<script src="assets/mat.js" defer></script>
+<script src="assets/staging-feedback.js" defer></script>
+</body>
+</html>

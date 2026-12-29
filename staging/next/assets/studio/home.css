@@ -1,0 +1,37 @@
+/* Home sections below the opening screen (D109): picture first, title, one line. */
+.page-index .section { margin-top: 28px }
+.page-index .section + .lab { border-top: 0; padding-top: 8px }
+.works { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 36px 20px; padding-bottom: 44px }
+.works > a { grid-column: span 2; display: flex; flex-direction: column; font-size: 15px; line-height: 1.45; color: #535b64 }
+.works > a.big { grid-column: span 3 }
+.works .pic { display: grid; aspect-ratio: 1.6; margin-bottom: 12px; overflow: hidden; background: #eeeee9 }
+.works .pic > :is(img, svg) { grid-area: 1/1; width: 100%; height: 100%; min-height: 0; object-fit: cover }
+.works .pic.whole > :is(img, svg) { object-fit: contain; padding: 14px }
+.works .pic .walk-film { margin: 0; aspect-ratio: auto; height: 100%; min-height: 0 }
+.works .walk-film img { grid-area: 1/1; width: 100%; height: 100%; min-height: 0; object-fit: cover }
+.works small { font-size: 14px; color: #5b6065 }
+.works strong { display: block; margin: 3px 0 4px; font-size: 19px; line-height: 1.2; letter-spacing: -.025em; font-weight: 600; color: #1d2328 }
+.works .big strong { font-size: 24px }
+.works > a:hover { text-decoration: none }
+.works > a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px }
+.talks { display: grid; grid-template-columns: 1.35fr 1fr; gap: 0 4%; align-items: start; padding-bottom: 44px }
+.talks .works { display: block; padding: 0 }
+.talks .works .pic { aspect-ratio: 16/9 }
+.talks ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid #ccd0d3 }
+.talks li a { display: block; padding: 20px 0; border-bottom: 1px solid #ccd0d3; font-size: 15px; line-height: 1.45; color: #535b64 }
+.talks li strong { display: block; margin: 3px 0 4px; font-size: 19px; letter-spacing: -.025em; color: #1d2328 }
+.page-index .software { margin-top: 0; border-bottom: 1px solid #c6cbd0 }
+/* the shape grammar demo as one of a pair, not a full-width row */
+.page-index .twins [data-demo=shape-grammars] { grid-template-columns: 1fr }
+.page-index .twins [data-demo=shape-grammars] .instrument { grid-area: auto }
+.page-index .twins .instrument { min-height: 330px; display: grid; align-content: space-between }
+.page-index .twins .display canvas { display: block; width: 100%; height: auto }
+@media (max-width: 780px) {
+  .works { grid-template-columns: 1fr 1fr; gap: 26px 12px; padding-bottom: 30px }
+  .works > a { grid-column: span 1; font-size: 14px }
+  .works > a.big { grid-column: 1/-1 }
+  .works strong { font-size: 17px }
+  .works .big strong { font-size: 21px }
+  .talks { grid-template-columns: 1fr; gap: 22px }
+  .page-index .twins .instrument { min-height: 0 }
+}
