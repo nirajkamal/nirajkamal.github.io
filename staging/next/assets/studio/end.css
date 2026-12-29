@@ -28,3 +28,23 @@ body .nav a[aria-current="page"]{border-color:var(--servo)}
  .tile-link{grid-column:2;grid-row:2}
 }
 @media(prefers-reduced-motion:reduce){.tile-link rect{transition:none}}
+/* Every control reads as a button (D111): one pill, filled when chosen */
+.studio .filters button[data-scope], .studio #lucky, .studio .flat-list, .studio .planner .explode, .studio .planner .view-width, .studio .print .rail button,
+.studio .controls button, .studio .switch button { border: 1px solid #b4b9c0; border-radius: 24px; background: #fff; font-weight: 500; text-decoration: none; white-space: nowrap }
+.studio .filters button[data-scope], .studio #lucky, .studio .flat-list { padding: 0 16px; min-height: 40px; font-size: 15px; color: #292929 }
+.studio .planner .explode, .studio .planner .view-width { padding: 0 13px; min-height: 36px; font-size: 14px; color: #292929 }
+.studio .print .rail button { padding: 0 11px; min-height: 32px; font-size: 13px; color: #292929 }
+.studio :is(.filters button[data-scope], #lucky, .flat-list, .planner .explode, .planner .view-width, .print .rail button):hover { border-color: #292929; background: #f1f1ee; text-decoration: none }
+.studio .filters button[data-scope][aria-pressed=true], .studio .planner .explode[aria-pressed=true], .studio .planner .view-width[aria-pressed=true] { background: #292929; border-color: #292929; color: #fff; text-decoration: none }
+.studio .filters { padding: 12px 0 }
+.studio .filters > div { gap: 8px }
+.studio [data-demo=gpu-matmul] .controls button { background: #ffffff14; border-color: #ffffff70 }
+@media (max-width: 650px) {
+  .studio .filters > div { display: flex; flex-wrap: wrap }
+  .studio .filters button[data-scope], .studio #lucky { min-height: 44px; padding: 0 13px; font-size: 14px }
+  .studio .print .rail button { min-height: 44px }
+}
+.flat-list.flat-list, .stages.stages button { border: 1px solid #b4b9c0; border-radius: 24px; background: #fff; color: #292929; font-weight: 500; text-decoration: none; padding: 0 16px; min-height: 40px }
+.flat-list.flat-list:hover, .stages.stages button:hover { border-color: #292929; background: #f1f1ee }
+.flat-list.flat-list[aria-pressed=true], .stages.stages button[aria-pressed=true] { background: #292929; border-color: #292929; color: #fff }
+@media (max-width: 650px) { .flat-list.flat-list, .stages.stages button { min-height: 44px } .stages.stages button { padding: 0 12px } }
