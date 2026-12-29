@@ -20,16 +20,19 @@
 .talks ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid #ccd0d3 }
 .talks li a { display: block; padding: 20px 0; border-bottom: 1px solid #ccd0d3; font-size: 15px; line-height: 1.45; color: #535b64 }
 .talks li strong { display: block; margin: 3px 0 4px; font-size: 19px; letter-spacing: -.025em; color: #1d2328 }
-.page-index .software { margin-top: 0; border-bottom: 1px solid #c6cbd0 }
+.page-index .software { margin-top: 0 }
 /* the shape grammar demo as one of a pair, not a full-width row */
 .page-index .twins [data-demo=shape-grammars] { grid-template-columns: 1fr }
 .page-index .twins [data-demo=shape-grammars] .instrument { grid-area: auto }
 .page-index .twins .instrument { min-height: 330px; display: grid; align-content: space-between }
 .page-index .twins .display canvas { display: block; width: 100%; height: auto }
 @media (max-width: 780px) {
-  .works { grid-template-columns: 1fr 1fr; gap: 26px 12px; padding-bottom: 30px }
-  .works > a { grid-column: span 1; font-size: 14px }
-  .works > a.big { grid-column: 1/-1 }
+  .works { grid-template-columns: 1fr; gap: 24px; padding-bottom: 30px }
+  .works > a, .works > a.big { grid-column: auto; font-size: 14px }
+  /* the smaller cards become rows: picture left, words right */
+  .works > a:not(.big) { display: grid; grid-template-columns: 38% 1fr; column-gap: 14px; align-content: start }
+  .works > a:not(.big) .pic { grid-row: 1/5; margin: 0; aspect-ratio: 1.3 }
+  .works > a:not(.big) .pic.whole > :is(img, svg) { padding: 6px }
   .works strong { font-size: 17px }
   .works .big strong { font-size: 21px }
   .talks { grid-template-columns: 1fr; gap: 22px }
