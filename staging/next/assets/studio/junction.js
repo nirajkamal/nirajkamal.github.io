@@ -36,6 +36,11 @@ function mesh(g,geometry,color,x,y,z,cast=false){
 function box(g,x,y,z,w,h,d,c,cast=false){
  const m=mesh(g,cube,c,x,y,z,cast);m.scale.set(w,h,d);return m;
 }
+const shaded=new Map();
+function solid(c){
+ if(!shaded.has(c))shaded.set(c,new T.MeshLambertMaterial({color:c,flatShading:true}));
+ return shaded.get(c);
+}
 const road='#a9afb8', chalk='#f0f1ee', edge='#c7c9cc';
 box(base,0,-.6,8,60,1.2,64,road);
 const pink=flat(0xf57882,.25);
@@ -68,7 +73,8 @@ for(const sx of [-1,1])for(const sz of [-1,1]){
    const x=12.4+i*4.55,z=sz===1?13.4:11;
    box(block,x,1,z,.22,1.5,.22,'#7e8585',true);
    const tree=mesh(block,crown,i%2?'#a1b6ae':'#acbdb4',x,2,z,true);
-   tree.scale.set(1.2,1.7+i%2*.43,1.2);
+   tree.scale.set(1.3,1.35+i%2*.2,1.3);tree.position.y=2.35;
+   const low=mesh(block,crown,'#a1b6ae',x+.55,1.85,z+.4,true);low.scale.setScalar(.85);
  }
  for(let i=0;i<7;i++){
    box(block,.7+i, .025,9.4,.49,.05,2.3,chalk);
@@ -397,8 +403,9 @@ function scan(parent){
   const color=m.material.color.getHexString();
   const roadDetail=['a9afb8','f0f1ee','ffdc91','c7c9cc','eeece6','b5b3ac'].includes(color);
   if(roadDetail){
-    const shades={a9afb8:0x33393b,f0f1ee:0x817c89,ffdc91:0x988772,c7c9cc:0x252c2f,eeece6:0x394346,b5b3ac:0x3d4546};
-    m.material=flat(shades[color]);
+    const shades={a9afb8:0x343b3e,f0f1ee:0x9a9fa1,ffdc91:0xa8946f,c7c9cc:0x3b4447,eeece6:0x4b5659,b5b3ac:0x3f494c};
+    const ground=color==='a9afb8'||color==='c7c9cc'||color==='eeece6';
+    m.material=ground?solid(shades[color]):flat(shades[color]);m.receiveShadow=ground;
     return;
   }
   const geo=m.geometry,v=geo.attributes.position,idx=geo.index;
@@ -409,7 +416,7 @@ function scan(parent){
   for(let i=0;i<count;i+=3){
    point(a,i);point(b,i+1);point(c,i+2);
    b.sub(a);c.sub(a);
-   const n=Math.ceil(pt.crossVectors(b,c).length()*(leaf?18:6));
+   const n=Math.ceil(pt.crossVectors(b,c).length()*(leaf?9:1.6));
    for(let k=0;k<n;k++){
     const u=rand(),w=rand();
     pt.copy(a).addScaledVector(b,u+w>1?1-u:u).addScaledVector(c,u+w>1?1-w:w);
@@ -419,7 +426,9 @@ function scan(parent){
     tones.push(.34*power,(leaf?.41:.38)*power,(leaf?.4:.46)*power);
    }
   }
-  m.material=flat(leaf?0x252d31:0x1e2325);
+  const low=color==='d4ddd2';
+  m.material=solid(leaf?[0x4d6a5c,0x587565,0x456155][m.id%3]:low?0x31393c:color==='f4f4ed'?0x9a9fa1:0x5a666c);
+  m.receiveShadow=true;
  });
  const geometry=new T.BufferGeometry();
  geometry.setAttribute('position',new T.Float32BufferAttribute(coords,3));
@@ -463,15 +472,20 @@ function dot(x,y,z,brightness){
  brightness*=Math.max(.045,Math.min(1,(74-Math.hypot(x,z))/47));
  city.push(x,y,z);colors.push(.29*brightness,.37*brightness,.40*brightness);
 }
+const crowns=[];
+function crownAt(x,y,z,r){
+ for(const [dx,dy,dz,k] of [[0,0,0,1],[.62,-.35,.3,.72],[-.5,-.28,-.42,.68]])
+  crowns.push(new T.Matrix4().makeRotationY(rand()*6).scale(new T.Vector3(r*k,r*k*1.08,r*k)).setPosition(x+dx*r,y+dy*r,z+dz*r));
+}
 // The curb, footway, centerline and scan continue together in all four directions.
 const blocks=new Map();
 function masonry(x,y,z,w,h,d,color){
  if(!blocks.has(color))blocks.set(color,[]);
  blocks.get(color).push(new T.Matrix4().makeScale(w,h,d).setPosition(x,y,z));
 }
-masonry(0,-.14,0,380,.18,380,0x1e2325);
-masonry(0,-.064,0,16,.1,340,0x33393b);
-masonry(0,-.06,-3,340,.1,14,0x33393b);
+masonry(0,-.14,0,380,.18,380,0x283033);
+masonry(0,-.064,0,16,.1,340,0x343b3e);
+masonry(0,-.06,-3,340,.1,14,0x343b3e);
 for(const vertical of [true,false])for(const dir of [-1,1])for(const side of [-1,1]){
  const limit=vertical?8:7,start=vertical?(dir<0?24:40):30;
  const place=(along,off,y,length,width,h,color)=>{
@@ -482,18 +496,25 @@ for(const vertical of [true,false])for(const dir of [-1,1])for(const side of [-1
   const a=dir*along,b=side*off;
   dot(vertical?b:a,y,vertical?a:b-3,intensity);
  };
- place(start+54,limit+18,.16,108,36,.32,0x292f31);
- place(start+54,limit+1,.34,108,2,.1,0x394346);
- place(start+54,limit+.06,.38,108,.12,.12,0x62596c);
+ place(start+54,limit+18,.16,108,36,.32,0x3b4447);
+ place(start+54,limit+1,.34,108,2,.1,0x4b5659);
+ place(start+54,limit+.06,.38,108,.12,.12,0x7b8487);
  place(start+54,.14,.008,108,.09,.02,0x988772);
- for(let k=0;k<24;k++)place(start+1.56+4*k,vertical?3.85:3.45,.012,1.9,.12,.018,0x746d81);
+ for(let k=0;k<24;k++)place(start+1.56+4*k,vertical?3.85:3.45,.012,1.9,.12,.018,0x9a9fa1);
  for(let t=start;t<start+94;t+=.22){
    scanPt(t,limit+.22,.46,.65);
    scanPt(t,limit+2.3,.38,.48);
  }
  for(let a=start;a<start+79;){
-   const w=7+rand()*10,h=5+rand()*12,front=limit+4+rand()*4;
-   place(a+w/2,front+5,h/2,w,10,h,0x1e2325);
+   const near=vertical&&dir>0,w=7+rand()*10,h=near?3+rand()*2.4:5+rand()*10,front=limit+4+rand()*4;
+   const tone=[0x5a666c,0x656b6c,0x505f68][Math.floor(rand()*3)];
+   place(a+w/2,front+5,h/2,w,10,h,tone);
+   place(a+w/2,front+5,h+.12,w+.2,10.2,.24,0x747f84);
+   place(a+w/2,front+5,h+.27,w-.5,9.5,.08,0x4f5a5f);
+   place(a+w*.35,front+4,h+.75,2.4,1.8,.9,0x6b767b);
+   place(a+w*.68,front+7,h+.55,1.3,1.3,.5,0x6b767b);
+   for(let y=1.7;y<h-.5;y+=2.7)for(let q=1.1;q<w-.8;q+=1.9)place(a+q,front-.03,y,1.15,.06,1.2,rand()<.24?0xd9b06f:0x2b363c);
+   for(const end of [a-.02,a+w+.02])for(let y=1.7;y<h-.5;y+=2.7)for(let q=1.2;q<9.4;q+=2.1)place(end,front+q,y,.06,1.2,1.2,rand()<.24?0xd9b06f:0x2b363c);
    for(let y=.6;y<h;y+=.36)for(let x=0;x<w;x+=.35){
     const tint=(.25+.6*rand())*(Math.floor(x*.7)%3&&Math.floor(y*1.6)%4?.23:.8);
     scanPt(a+x,front-.05,y,tint);
@@ -503,26 +524,35 @@ for(const vertical of [true,false])for(const dir of [-1,1])for(const side of [-1
  }
  for(let t=start+2;t<start+65;t+=7.5){
    const center=limit+1.6;
-   place(t,center,1.6,.19,.19,2.6,0x655868);
+   place(t,center,1.6,.19,.19,2.6,0x5b5f5c);
+   crownAt(vertical?side*center:dir*t,3.2,vertical?dir*t:side*center-3,1.25);
    for(let n=0;n<380;n++){
     const v=2*rand()-1,phi=rand()*Math.PI*2,r=Math.sqrt(1-v*v)*1.15;
     scanPt(t+r*Math.cos(phi),center+r*Math.sin(phi),3.2+1.58*v,.18+rand()*.43);
    }
  }
 }
+const poolCanvas=document.createElement('canvas');poolCanvas.width=poolCanvas.height=128;
+{const g=poolCanvas.getContext('2d'),f=g.createRadialGradient(64,64,0,64,64,64);
+f.addColorStop(0,'#ffd9a0');f.addColorStop(.45,'#ffd9a066');f.addColorStop(1,'#ffd9a000');g.fillStyle=f;g.fillRect(0,0,128,128);}
+const poolMap=new T.CanvasTexture(poolCanvas);poolMap.colorSpace=T.SRGBColorSpace;
+const poolLight=new T.MeshBasicMaterial({map:poolMap,transparent:true,opacity:.17,depthWrite:false,blending:T.AdditiveBlending});
 // Continue the surveyed neighbourhood outside the tracking camera's usual crop.
 for(const sx of [-1,1])for(const sz of [-1,1]){
  const place=(x,y,z,w,h,d,c)=>masonry(sx*x,y,sz*z-3,w,h,d,c);
  for(let row=0;row<4;row++)for(let col=0;col<4;col++){
   const x=29+col*12,z=30+row*14,h=4+rand()*9;
   if(row===0&&col===0)continue;
-  place(x,h/2,z,10,h,11,0x22292c);
-  place(x,h+.1,z,10.15,.2,11.15,0x343b3e);
-  place(x-2,h+.65,z,2.8,1,2,0x2c3436);
+  place(x,h/2,z,10,h,11,(row+col)%2?0x5a666c:0x505f68);
+  place(x,h+.1,z,10.2,.24,11.2,0x747f84);
+  place(x,h+.24,z,9.6,.08,10.6,0x4f5a5f);
+  place(x-2,h+.72,z,2.8,1,2,0x6b767b);
+  place(x+2.4,h+.5,z+2.6,1.4,.5,1.4,0x6b767b);
   for(let y=1.6;y<h;y+=3){
    for(let k=-4;k<=4;k+=2){
-    place(x+k,y,z-5.52,1.2,.96,.05,0x354044);
-    place(x-5.02,y,z+k,.05,.96,1.2,0x354044);
+    const lit=()=>rand()<.22?0xd9b06f:0x2b363c;
+    place(x+k,y,z-5.52,1.2,1.1,.05,lit());place(x+k,y,z+5.52,1.2,1.1,.05,lit());
+    place(x-5.02,y,z+k,.05,1.1,1.2,lit());
    }
   }
  }
@@ -532,11 +562,11 @@ for(const sx of [-1,1])for(const sz of [-1,1]){
   place(8.3,.8,z,.12,.92,.12,0x717b7b);
   place(8.3,1.13,z,.13,.1,.13,0xc1af99);
  }
- place(8.3,1,16.3,.08,.08,6.6,0x786b81);
+ place(8.3,1,16.3,.08,.08,6.6,0x7d8688);
  // Traffic lights face the two north-south approaches.
  if(sx===sz){
-  place(9.4,2.94,11.5,.16,5.2,.16,0x837d8e);
-  place(7.4,5.5,11.5,4.18,.16,.17,0x94909e);
+  place(9.4,2.94,11.5,.16,5.2,.16,0x8a9193);
+  place(7.4,5.5,11.5,4.18,.16,.17,0x979ea0);
   place(5.55,4.82,11.5,.68,1.55,.4,0x14131b);
   for(let k=0;k<3;k++){
    mesh(base,new T.CircleGeometry(.175,16),[red,flat(0x413737),green][k],sx*5.55,5.26-k*.45,sz*11.72-3);
@@ -546,16 +576,64 @@ for(const sx of [-1,1])for(const sz of [-1,1]){
  for(const distance of [16,30,44,58]){
   for(const alongZ of [true,false]){
    const x=alongZ?8.6:distance,z=alongZ?distance:7.6;
-   place(x,3,z,.12,5.5,.12,0x756e80);
+   place(x,3,z,.12,5.5,.12,0x7d8486);
    place(x,.75,z,.27,.78,.27,0x52595a);
    const dx=alongZ?.63:0,dz=alongZ?0:.63;
-   place(x-dx,5.75,z-dz,2*dx+.16,.12,2*dz+.16,0x898193);
+   place(x-dx,5.75,z-dz,2*dx+.16,.12,2*dz+.16,0x90979a);
    place(x-2*dx,5.67,z-2*dz,.49,.13,.49,0xffdfb7);
-   const pool=mesh(base,new T.CircleGeometry(2.3,24),flat(0xffdda0,.044),sx*(x-2*dx),.058,sz*(z-2*dz)-3);
+   const pool=mesh(base,new T.CircleGeometry(4.2,28),poolLight,sx*(x-2*dx),.058,sz*(z-2*dz)-3);
    pool.rotation.x=-Math.PI/2;
   }
  }
 }
+// The strip between footway and buildings: lawns, hedges, paths, seats, a car park and a bus stop.
+const lawn=0x3f5548,hedge=0x4a6654,paving=0x596366,timber=0x9a7d5c,steel=0x7d8486;
+const parkedCars=[0x8b979c,0x8e8577,0x5f7f8f,0xb3b3aa,0x6c7a70];
+function smallCar(x,z,color){
+ masonry(x,1.06,z,4.3,.52,1.8,color);
+ masonry(x+.2,1.5,z,2.3,.44,1.58,0x222b30);
+ masonry(x+.2,1.76,z,2,.09,1.5,color);
+ for(const a of [-1.35,1.35])masonry(x+a,.86,z,.66,.44,1.9,0x14181a);
+}
+function seat(x,y,z){
+ masonry(x,y+.42,z,.5,.1,1.9,timber);masonry(x+Math.sign(x)*.27,y+.72,z,.08,.42,1.9,timber);
+ for(const k of [-.7,.7])masonry(x,y+.2,z+k,.42,.38,.08,steel);
+}
+function windows(x,z,w,d,h){
+ const lit=()=>rand()<.26?0xd9b06f:0x2b363c;
+ for(let y=1.75;y<h;y+=2.3){
+  for(let q=-w/2+1;q<w/2-.6;q+=1.7)for(const k of [-1,1])masonry(x+q,y,z+k*(d/2+.04),1,1.1,.07,lit());
+  for(let q=-d/2+1;q<d/2-.6;q+=1.7)for(const k of [-1,1])masonry(x+k*(w/2+.04),y,z+q,.07,1.1,1,lit());
+ }
+}
+for(const sx of [-1,1]){
+ windows(sx*24.5,35.5,10,8,3.4);windows(sx*15,19,6,9,4.9);windows(sx*24.5,-19.5,10,8,6.9);
+ // South blocks: planted verge, then the car park.
+ masonry(sx*14.2,.42,33.5,3.4,.16,8.6,lawn);
+ masonry(sx*12.65,.62,33.5,.4,.62,8.6,hedge);
+ masonry(sx*15.75,.62,33.5,.4,.62,8.6,hedge);
+ masonry(sx*18,.8,27.2,.45,.75,4.6,hedge);
+ for(const [k,z] of [[0,16.5],[1,19.5],[2,25.5]])smallCar(sx*(25.6-.3*k),z,parkedCars[(k+(sx>0?0:2))%5]);
+ masonry(sx*29.2,.8,21,.45,.75,17,hedge);
+ for(const [x,z,q] of [[14.2,31,1.25],[14.3,35.8,1.4],[29.4,14,1.3],[29.4,27.6,1.35]]){
+  masonry(sx*x,1.3,z,.2,1.9,.2,0x5b5f5c);crownAt(sx*x,2.9,z,q);
+ }
+ seat(sx*9.5,.44,14.6);seat(sx*9.5,.44,31.4);
+ // North blocks: a pocket park at the corner.
+ masonry(sx*15.2,.42,-19.4,8,.16,7.6,lawn);
+ masonry(sx*15.2,.52,-19.4,1.3,.06,7.8,paving);
+ masonry(sx*15.2,.53,-19.4,8.1,.06,1.3,paving);
+ for(const [x,z] of [[12.6,-21.6],[17.8,-21.8],[12.6,-17.3],[17.9,-17.2]]){
+  masonry(sx*x,1.3,z,.2,1.9,.2,0x5b5f5c);crownAt(sx*x,3,z,1.2);
+ }
+ for(let k=0;k<4;k++)masonry(sx*(11.7+k*2.3),.78,-23.5,2,.7,.4,hedge);
+}
+// Bus shelter on the cycle side, with its bay marked on the road.
+masonry(-9.75,2.75,24.4,1.7,.12,4.4,0x9aa3a6);
+for(const z of [22.4,26.4])for(const x of [-10.45,-9.05])masonry(x,1.58,z,.09,2.3,.09,steel);
+masonry(-10.5,1.6,24.4,.05,1.7,3.8,0x58707a);
+masonry(-10.1,.9,24.4,.42,.1,3,timber);
+masonry(-8.55,1.7,21.4,.1,2.6,.1,steel);masonry(-8.55,2.85,21.4,.1,.6,.62,0x3f78a6);
 const signCanvas=document.createElement('canvas');
 signCanvas.width=signCanvas.height=128;
 const ctx=signCanvas.getContext('2d');
@@ -575,8 +653,16 @@ for(const [x,z] of [[7.4,25.9],[7.06,25.5],[7.4,18.9],[15,3.65],[16.5,3.65],[18,
  mesh(base,new T.CylinderGeometry(.088,.119,.13,10),flat(0xffefdb),x,.547,z);
 }
 for(const [color,items] of blocks){
- const inst=new T.InstancedMesh(cube,flat(color),items.length);
+ const glowing=[0xd9b06f,0x2b363c,0xffdfb7,0x9a9fa1,0x988772].includes(color);
+ const inst=new T.InstancedMesh(cube,glowing?flat(color):solid(color),items.length);
  items.forEach((m,i)=>inst.setMatrixAt(i,m));base.add(inst);
+ inst.castShadow=!glowing&&![0x283033,0x343b3e,0x3b4447,0x4b5659].includes(color);inst.receiveShadow=!glowing;
+}
+{
+ const inst=new T.InstancedMesh(new T.IcosahedronGeometry(1,1),solid(0x4d6a5c),crowns.length);
+ const tint=new T.Color();
+ crowns.forEach((m,i)=>{inst.setMatrixAt(i,m);inst.setColorAt(i,tint.setScalar(.82+rand()*.4))});
+ inst.castShadow=inst.receiveShadow=true;base.add(inst);
 }
 for(let i=0;i<9600;i++){
  const z=rand()*82-42,x=rand()*56-28;
@@ -590,17 +676,17 @@ const cityGeo=new T.BufferGeometry();
 cityGeo.setAttribute('position',new T.Float32BufferAttribute(city,3));
 cityGeo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
 base.add(new T.Points(cityGeo,new T.PointsMaterial({size:.092,vertexColors:true,transparent:true,opacity:.55,blending:T.NormalBlending,depthWrite:false})));
-let angle=-.19,split=0,wide=0;
+let angle=-.19,split=0,wide=1;
 function render(){
  const aspect=host.clientWidth/host.clientHeight;
  if(!isFinite(aspect)||!aspect)return;
  const t=+scrub.value/100;
  const arc=smooth(Math.min(1,Math.max(0,(t-.68)/.30)));
  const theta=angle-arc*1.45;
- const radius=11+split*24+wide*10;
+ const radius=11+split*24+wide*12;
  const cx=ego.position.x*(1-split),cz=ego.position.z*(1-split)+split*8;
  cam.fov=60;cam.aspect=aspect;
- cam.position.set(cx+radius*Math.sin(theta),10+split*44+wide*14,cz+radius*Math.cos(theta));
+ cam.position.set(cx+radius*Math.sin(theta),10+split*44+wide*13,cz+radius*Math.cos(theta));
  cam.lookAt(cx-(8-8*split)*Math.sin(theta),split*8,cz-(8-8*split)*Math.cos(theta));cam.updateProjectionMatrix();
  for(const tag of tags){
    const wp=tag.getWorldPosition(new T.Vector3()),distance=cam.position.distanceTo(wp);
@@ -609,7 +695,7 @@ function render(){
    tag.scale.set(size*4.8,size,1);
    tag.visible=split<.35&&distance<52&&Math.abs(ndc.x)<.81&&Math.abs(ndc.y)<.85&&ndc.z<1;
  }
- root.fog.density=.028-split*.017-wide*(.009-.006*split);
+ root.fog.density=.028-split*.017-wide*(.0165-.0095*split);
  route.position.y=7*split;plan.position.y=14*split;
  films.forEach(m=>{m.visible=split>0;m.material.opacity=.26*split;});
  renderer.render(root,cam);
@@ -659,8 +745,7 @@ const zoom=document.querySelector('.view-width');
 let zoomFrame;
 zoom.onclick=()=>{
  cancelAnimationFrame(zoomFrame);
- const from=wide,to=zoom.getAttribute('aria-pressed')==='true'?0:1;
- zoom.setAttribute('aria-pressed',String(!!to));
+ const from=wide,to=zoom.textContent==='Zoom in'?0:1;
  zoom.textContent=to?'Zoom in':'Zoom out';
  const start=performance.now();
  function tick(now){
@@ -671,3 +756,14 @@ zoom.onclick=()=>{
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){wide=to;render()}
  else zoomFrame=requestAnimationFrame(tick);
 };
+
+// Runs once by itself when the card is in view. Any touch hands control over.
+const card=document.querySelector('.planner');
+let waiting=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+for(const type of ['pointerdown','keydown'])card.addEventListener(type,()=>{waiting=false},true);
+const watch=new IntersectionObserver(([entry])=>{
+ if(!entry.isIntersecting)return;
+ watch.disconnect();
+ setTimeout(()=>{if(waiting&&!playing&&!document.hidden)play.click();waiting=false},1400);
+},{threshold:.5});
+watch.observe(host);
